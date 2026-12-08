@@ -1,0 +1,763 @@
+{
+ "tool_version": "1.0.0",
+ "finished_at": "2026-12-08T23:37:29.362878+00:00",
+ "seeds": [
+  101,
+  202,
+  303
+ ],
+ "scale": "small",
+ "deploylens": {
+  "precision": 1.0,
+  "recall": 1.0,
+  "tp": 33,
+  "fp": 0,
+  "fn": 0,
+  "per_rule": {
+   "DL001": {
+    "tp": 3,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0
+   },
+   "DL003": {
+    "tp": 6,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0
+   },
+   "DL004": {
+    "tp": 3,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0
+   },
+   "DL005": {
+    "tp": 3,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0
+   },
+   "DL006": {
+    "tp": 6,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0
+   },
+   "DL007": {
+    "tp": 3,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0
+   },
+   "DL008": {
+    "tp": 3,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0
+   },
+   "DL009": {
+    "tp": 3,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0
+   },
+   "DL010": {
+    "tp": 3,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0
+   }
+  },
+  "false_positives_on_healthy": 0,
+  "scenarios": [
+   {
+    "sid": "S01",
+    "seed": 101,
+    "tp": [
+     [
+      "DL001",
+      "orders"
+     ]
+    ],
+    "fp": [],
+    "fn": [],
+    "keys_correct": 1,
+    "keys_expected": 1
+   },
+   {
+    "sid": "S02",
+    "seed": 101,
+    "tp": [
+     [
+      "DL004",
+      "orders"
+     ]
+    ],
+    "fp": [],
+    "fn": [],
+    "keys_correct": 0,
+    "keys_expected": 0
+   },
+   {
+    "sid": "S03",
+    "seed": 101,
+    "tp": [
+     [
+      "DL005",
+      "orders"
+     ]
+    ],
+    "fp": [],
+    "fn": [],
+    "keys_correct": 0,
+    "keys_expected": 0
+   },
+   {
+    "sid": "S04",
+    "seed": 101,
+    "tp": [
+     [
+      "DL008",
+      "posts"
+     ]
+    ],
+    "fp": [],
+    "fn": [],
+    "keys_correct": 0,
+    "keys_expected": 0
+   },
+   {
+    "sid": "S05",
+    "seed": 101,
+    "tp": [
+     [
+      "DL007",
+      "customers"
+     ]
+    ],
+    "fp": [],
+    "fn": [],
+    "keys_correct": 1,
+    "keys_expected": 1
+   },
+   {
+    "sid": "S06",
+    "seed": 101,
+    "tp": [
+     [
+      "DL006",
+      "products"
+     ]
+    ],
+    "fp": [],
+    "fn": [],
+    "keys_correct": 0,
+    "keys_expected": 0
+   },
+   {
+    "sid": "S07",
+    "seed": 101,
+    "tp": [
+     [
+      "DL006",
+      "customers"
+     ]
+    ],
+    "fp": [],
+    "fn": [],
+    "keys_correct": 0,
+    "keys_expected": 0
+   },
+   {
+    "sid": "S08",
+    "seed": 101,
+    "tp": [
+     [
+      "DL009",
+      "reports"
+     ]
+    ],
+    "fp": [],
+    "fn": [],
+    "keys_correct": 0,
+    "keys_expected": 0
+   },
+   {
+    "sid": "S09",
+    "seed": 101,
+    "tp": [
+     [
+      "DL003",
+      "orders"
+     ]
+    ],
+    "fp": [],
+    "fn": [],
+    "keys_correct": 1,
+    "keys_expected": 1
+   },
+   {
+    "sid": "S10",
+    "seed": 101,
+    "tp": [
+     [
+      "DL003",
+      "orders"
+     ]
+    ],
+    "fp": [],
+    "fn": [],
+    "keys_correct": 1,
+    "keys_expected": 1
+   },
+   {
+    "sid": "S11",
+    "seed": 101,
+    "tp": [
+     [
+      "DL010",
+      "events"
+     ]
+    ],
+    "fp": [],
+    "fn": [],
+    "keys_correct": 0,
+    "keys_expected": 0
+   },
+   {
+    "sid": "S12",
+    "seed": 101,
+    "tp": [],
+    "fp": [],
+    "fn": [],
+    "keys_correct": 0,
+    "keys_expected": 0
+   },
+   {
+    "sid": "S13",
+    "seed": 101,
+    "tp": [],
+    "fp": [],
+    "fn": [],
+    "keys_correct": 0,
+    "keys_expected": 0
+   },
+   {
+    "sid": "S01",
+    "seed": 202,
+    "tp": [
+     [
+      "DL001",
+      "orders"
+     ]
+    ],
+    "fp": [],
+    "fn": [],
+    "keys_correct": 1,
+    "keys_expected": 1
+   },
+   {
+    "sid": "S02",
+    "seed": 202,
+    "tp": [
+     [
+      "DL004",
+      "orders"
+     ]
+    ],
+    "fp": [],
+    "fn": [],
+    "keys_correct": 0,
+    "keys_expected": 0
+   },
+   {
+    "sid": "S03",
+    "seed": 202,
+    "tp": [
+     [
+      "DL005",
+      "orders"
+     ]
+    ],
+    "fp": [],
+    "fn": [],
+    "keys_correct": 0,
+    "keys_expected": 0
+   },
+   {
+    "sid": "S04",
+    "seed": 202,
+    "tp": [
+     [
+      "DL008",
+      "posts"
+     ]
+    ],
+    "fp": [],
+    "fn": [],
+    "keys_correct": 0,
+    "keys_expected": 0
+   },
+   {
+    "sid": "S05",
+    "seed": 202,
+    "tp": [
+     [
+      "DL007",
+      "customers"
+     ]
+    ],
+    "fp": [],
+    "fn": [],
+    "keys_correct": 1,
+    "keys_expected": 1
+   },
+   {
+    "sid": "S06",
+    "seed": 202,
+    "tp": [
+     [
+      "DL006",
+      "products"
+     ]
+    ],
+    "fp": [],
+    "fn": [],
+    "keys_correct": 0,
+    "keys_expected": 0
+   },
+   {
+    "sid": "S07",
+    "seed": 202,
+    "tp": [
+     [
+      "DL006",
+      "customers"
+     ]
+    ],
+    "fp": [],
+    "fn": [],
+    "keys_correct": 0,
+    "keys_expected": 0
+   },
+   {
+    "sid": "S08",
+    "seed": 202,
+    "tp": [
+     [
+      "DL009",
+      "reports"
+     ]
+    ],
+    "fp": [],
+    "fn": [],
+    "keys_correct": 0,
+    "keys_expected": 0
+   },
+   {
+    "sid": "S09",
+    "seed": 202,
+    "tp": [
+     [
+      "DL003",
+      "orders"
+     ]
+    ],
+    "fp": [],
+    "fn": [],
+    "keys_correct": 1,
+    "keys_expected": 1
+   },
+   {
+    "sid": "S10",
+    "seed": 202,
+    "tp": [
+     [
+      "DL003",
+      "orders"
+     ]
+    ],
+    "fp": [],
+    "fn": [],
+    "keys_correct": 1,
+    "keys_expected": 1
+   },
+   {
+    "sid": "S11",
+    "seed": 202,
+    "tp": [
+     [
+      "DL010",
+      "events"
+     ]
+    ],
+    "fp": [],
+    "fn": [],
+    "keys_correct": 0,
+    "keys_expected": 0
+   },
+   {
+    "sid": "S12",
+    "seed": 202,
+    "tp": [],
+    "fp": [],
+    "fn": [],
+    "keys_correct": 0,
+    "keys_expected": 0
+   },
+   {
+    "sid": "S13",
+    "seed": 202,
+    "tp": [],
+    "fp": [],
+    "fn": [],
+    "keys_correct": 0,
+    "keys_expected": 0
+   },
+   {
+    "sid": "S01",
+    "seed": 303,
+    "tp": [
+     [
+      "DL001",
+      "orders"
+     ]
+    ],
+    "fp": [],
+    "fn": [],
+    "keys_correct": 1,
+    "keys_expected": 1
+   },
+   {
+    "sid": "S02",
+    "seed": 303,
+    "tp": [
+     [
+      "DL004",
+      "orders"
+     ]
+    ],
+    "fp": [],
+    "fn": [],
+    "keys_correct": 0,
+    "keys_expected": 0
+   },
+   {
+    "sid": "S03",
+    "seed": 303,
+    "tp": [
+     [
+      "DL005",
+      "orders"
+     ]
+    ],
+    "fp": [],
+    "fn": [],
+    "keys_correct": 0,
+    "keys_expected": 0
+   },
+   {
+    "sid": "S04",
+    "seed": 303,
+    "tp": [
+     [
+      "DL008",
+      "posts"
+     ]
+    ],
+    "fp": [],
+    "fn": [],
+    "keys_correct": 0,
+    "keys_expected": 0
+   },
+   {
+    "sid": "S05",
+    "seed": 303,
+    "tp": [
+     [
+      "DL007",
+      "customers"
+     ]
+    ],
+    "fp": [],
+    "fn": [],
+    "keys_correct": 1,
+    "keys_expected": 1
+   },
+   {
+    "sid": "S06",
+    "seed": 303,
+    "tp": [
+     [
+      "DL006",
+      "products"
+     ]
+    ],
+    "fp": [],
+    "fn": [],
+    "keys_correct": 0,
+    "keys_expected": 0
+   },
+   {
+    "sid": "S07",
+    "seed": 303,
+    "tp": [
+     [
+      "DL006",
+      "customers"
+     ]
+    ],
+    "fp": [],
+    "fn": [],
+    "keys_correct": 0,
+    "keys_expected": 0
+   },
+   {
+    "sid": "S08",
+    "seed": 303,
+    "tp": [
+     [
+      "DL009",
+      "reports"
+     ]
+    ],
+    "fp": [],
+    "fn": [],
+    "keys_correct": 0,
+    "keys_expected": 0
+   },
+   {
+    "sid": "S09",
+    "seed": 303,
+    "tp": [
+     [
+      "DL003",
+      "orders"
+     ]
+    ],
+    "fp": [],
+    "fn": [],
+    "keys_correct": 1,
+    "keys_expected": 1
+   },
+   {
+    "sid": "S10",
+    "seed": 303,
+    "tp": [
+     [
+      "DL003",
+      "orders"
+     ]
+    ],
+    "fp": [],
+    "fn": [],
+    "keys_correct": 1,
+    "keys_expected": 1
+   },
+   {
+    "sid": "S11",
+    "seed": 303,
+    "tp": [
+     [
+      "DL010",
+      "events"
+     ]
+    ],
+    "fp": [],
+    "fn": [],
+    "keys_correct": 0,
+    "keys_expected": 0
+   },
+   {
+    "sid": "S12",
+    "seed": 303,
+    "tp": [],
+    "fp": [],
+    "fn": [],
+    "keys_correct": 0,
+    "keys_expected": 0
+   },
+   {
+    "sid": "S13",
+    "seed": 303,
+    "tp": [],
+    "fp": [],
+    "fn": [],
+    "keys_correct": 0,
+    "keys_expected": 0
+   }
+  ]
+ },
+ "index_keys_correct": {
+  "correct": 12,
+  "expected": 12
+ },
+ "verification": {
+  "fixes": 18,
+  "verified": 17,
+  "verified_share": 0.9444444444444444,
+  "median_p95_change_pct_index_fixes": -77.74,
+  "verdicts": [
+   {
+    "sid": "S01",
+    "seed": 101,
+    "rec_id": "R-06caad50",
+    "kind": "create_index",
+    "verdict": "verified",
+    "p95_change_pct": -77.74
+   },
+   {
+    "sid": "S02",
+    "seed": 101,
+    "rec_id": "R-789463b9",
+    "kind": "hide_index",
+    "verdict": "verified",
+    "p95_change_pct": null
+   },
+   {
+    "sid": "S03",
+    "seed": 101,
+    "rec_id": "R-02fed71c",
+    "kind": "hide_index",
+    "verdict": "verified",
+    "p95_change_pct": null
+   },
+   {
+    "sid": "S05",
+    "seed": 101,
+    "rec_id": "R-d2cd5ba2",
+    "kind": "create_index",
+    "verdict": "verified",
+    "p95_change_pct": -87.44
+   },
+   {
+    "sid": "S09",
+    "seed": 101,
+    "rec_id": "R-bdd74dde",
+    "kind": "create_index",
+    "verdict": "verified",
+    "p95_change_pct": -77.5
+   },
+   {
+    "sid": "S10",
+    "seed": 101,
+    "rec_id": "R-16dae7a4",
+    "kind": "create_index",
+    "verdict": "verified",
+    "p95_change_pct": -75.12
+   },
+   {
+    "sid": "S01",
+    "seed": 202,
+    "rec_id": "R-06caad50",
+    "kind": "create_index",
+    "verdict": "verified",
+    "p95_change_pct": -79.05
+   },
+   {
+    "sid": "S02",
+    "seed": 202,
+    "rec_id": "R-789463b9",
+    "kind": "hide_index",
+    "verdict": "verified",
+    "p95_change_pct": null
+   },
+   {
+    "sid": "S03",
+    "seed": 202,
+    "rec_id": "R-02fed71c",
+    "kind": "hide_index",
+    "verdict": "verified",
+    "p95_change_pct": null
+   },
+   {
+    "sid": "S05",
+    "seed": 202,
+    "rec_id": "R-d2cd5ba2",
+    "kind": "create_index",
+    "verdict": "verified",
+    "p95_change_pct": -87.94
+   },
+   {
+    "sid": "S09",
+    "seed": 202,
+    "rec_id": "R-bdd74dde",
+    "kind": "create_index",
+    "verdict": "verified",
+    "p95_change_pct": -78.92
+   },
+   {
+    "sid": "S10",
+    "seed": 202,
+    "rec_id": "R-16dae7a4",
+    "kind": "create_index",
+    "verdict": "verified",
+    "p95_change_pct": -48.93
+   },
+   {
+    "sid": "S01",
+    "seed": 303,
+    "rec_id": "R-06caad50",
+    "kind": "create_index",
+    "verdict": "verified",
+    "p95_change_pct": -79.8
+   },
+   {
+    "sid": "S02",
+    "seed": 303,
+    "rec_id": "R-789463b9",
+    "kind": "hide_index",
+    "verdict": "verified",
+    "p95_change_pct": null
+   },
+   {
+    "sid": "S03",
+    "seed": 303,
+    "rec_id": "R-02fed71c",
+    "kind": "hide_index",
+    "verdict": "verified",
+    "p95_change_pct": null
+   },
+   {
+    "sid": "S05",
+    "seed": 303,
+    "rec_id": "R-d2cd5ba2",
+    "kind": "create_index",
+    "verdict": "verified",
+    "p95_change_pct": -65.16
+   },
+   {
+    "sid": "S09",
+    "seed": 303,
+    "rec_id": "R-bdd74dde",
+    "kind": "create_index",
+    "verdict": "inconclusive",
+    "p95_change_pct": -65.05
+   },
+   {
+    "sid": "S10",
+    "seed": 303,
+    "rec_id": "R-16dae7a4",
+    "kind": "create_index",
+    "verdict": "verified",
+    "p95_change_pct": -64.17
+   }
+  ]
+ },
+ "baseline": null,
+ "timings_s": {
+  "scan_s": 1.8,
+  "verify_s": 5.4,
+  "baseline_s": 0.0
+ }
+}
