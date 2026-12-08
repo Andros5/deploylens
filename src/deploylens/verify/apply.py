@@ -82,7 +82,9 @@ def plan_changes(
     return planned, skipped
 
 
-def _planned(rec: Recommendation, keys: list[tuple[str, int]] | None, verdict: str) -> PlannedChange:
+def _planned(
+    rec: Recommendation, keys: list[tuple[str, int]] | None, verdict: str
+) -> PlannedChange:
     db, coll = rec.ns.split(".", 1)
     if rec.kind == "create_index":
         assert keys is not None

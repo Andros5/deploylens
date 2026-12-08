@@ -24,8 +24,9 @@ h1{font-size:26px;margin:0 0 4px}h2{font-size:19px;margin:40px 0 12px}h3{font-si
 table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
 th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}th{font-weight:600;color:var(--muted);font-size:13px}
 td.n,th.n{text-align:right}
-.ev{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:4px 16px;margin:10px 0}
-.ev div{display:flex;justify-content:space-between;gap:8px;border-bottom:1px dashed var(--line);font-size:13px}
+.ev{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:4px 24px;margin:10px 0}
+.ev div{display:flex;justify-content:space-between;gap:12px;min-width:0;border-bottom:1px dashed var(--line);font-size:13px}
+.ev .mono{text-align:right;overflow-wrap:anywhere}
 .rec{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
 .bars{display:grid;grid-template-columns:70px 1fr 90px;gap:4px 10px;align-items:center;margin:8px 0;font-size:13px}
 .bar{height:10px;border-radius:5px;background:var(--bar)}.bar.after{background:var(--accent)}
@@ -62,14 +63,14 @@ footer{margin-top:48px;font-size:13px}
     {% if r.alternatives %}<div class="muted">Alternative{{ "s" if r.alternatives|length > 1 }}: {% for a in r.alternatives %}<code>{{ fmt(a) }}</code>{% if not loop.last %}, {% endif %}{% endfor %}</div>{% endif %}
     {% set v = results.get(rid) %}
     {% if v %}
-      <div>Verification: <span class="verdict {{ v.verdict }}">{{ v.verdict.replace("_", " ") }}</span>{% if v.chosen_keys %} with <code>{{ fmt(v.chosen_keys) }}</code>{% endif %}. <span class="muted">{{ v.reason }}</span></div>
+      <div>Verification: <span class="verdict {{ v.verdict }}">{{ v.verdict.replace("_", " ") }}</span>. <span class="muted">{{ v.reason }}</span></div>
       {% for c in v.comparisons %}{% set top = [c.before.p95_ms, c.after.p95_ms, 0.001]|max %}
       <div class="bars">
         <span class="muted">before</span><div class="bar" style="width:{{ (100 * c.before.p95_ms / top)|round(1) }}%"></div><span class="mono">{{ c.before.p95_ms }} ms</span>
         <span class="muted">after</span><div class="bar after" style="width:{{ [100 * c.after.p95_ms / top, 0.5]|max|round(1) }}%"></div><span class="mono">{{ c.after.p95_ms }} ms</span>
       </div>
-      <table><tr><th>P95 shape {{ c.shape_id }}</th><th class="n">change</th><th class="n">95% CI</th><th class="n">docs examined</th><th>plan after</th></tr>
-      <tr><td></td><td class="n">{{ "%+.1f"|format(c.p95_change_pct) }}%</td><td class="n">{{ "%+.1f"|format(c.ci95_low_pct) }}% … {{ "%+.1f"|format(c.ci95_high_pct) }}%</td>
+      <table><tr><th>shape</th><th class="n">P95 change</th><th class="n">95% CI</th><th class="n">docs examined</th><th>plan after</th></tr>
+      <tr><td class="mono">{{ c.shape_id }}</td><td class="n">{{ "%+.1f"|format(c.p95_change_pct) }}%</td><td class="n">{{ "%+.1f"|format(c.ci95_low_pct) }}% … {{ "%+.1f"|format(c.ci95_high_pct) }}%</td>
       <td class="n">{{ c.before.docs_examined }} → {{ c.after.docs_examined }}</td><td class="mono">{{ c.after.plan }}</td></tr></table>
       {% endfor %}
     {% elif r.verifiable %}<div class="muted">Not verified yet: run <code>deploylens verify</code>.</div>

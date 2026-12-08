@@ -1,0 +1,78 @@
+# DeployLens lab. Sized for an 8 GB laptop: each mongod gets a 0.25 GB WiredTiger
+# cache and a 1 GB memory limit (DEPLOYLENS_LAB_MEM).
+#   default:            mongo1 (single-node replica set, port 27017) + shadow (27030)
+#   --profile replica:  adds mongo2 and mongo3 and joins them to rs0
+# MONGO_VERSION selects the image tag (8.0 or 9.0, default 9.0).
+name: deploylens-lab
+
+x-mongod: &mongod
+  image: mongo:${MONGO_VERSION:-9.0}
+  mem_limit: ${DEPLOYLENS_LAB_MEM:-1g}
+  restart: unless-stopped
+
+services:
+  mongo1:
+    <<: *mongod
+    hostname: mongo1
+    command: ["mongod", "--replSet", "rs0", "--bind_ip_all", "--wiredTigerCacheSizeGB", "0.25"]
+    ports: ["${DEPLOYLENS_LAB_PORT:-27017}:27017"]
+    volumes: ["mongo1:/data/db"]
+    healthcheck:
+      test:
+        - CMD
+        - mongosh
+        - --quiet
+        - --eval
+        - >-
+          try { rs.status().ok } catch (e) {
+          rs.initiate({_id: 'rs0', members: [{_id: 0, host: 'mongo1:27017', priority: 2}]}).ok }
+      interval: 5s
+      timeout: 10s
+      retries: 30
+      start_period: 5s
+
+  mongo2:
+    <<: *mongod
+    profiles: [replica]
+    hostname: mongo2
+    command: ["mongod", "--replSet", "rs0", "--bind_ip_all", "--wiredTigerCacheSizeGB", "0.25"]
+    volumes: ["mongo2:/data/db"]
+
+  mongo3:
+    <<: *mongod
+    profiles: [replica]
+    hostname: mongo3
+    command: ["mongod", "--replSet", "rs0", "--bind_ip_all", "--wiredTigerCacheSizeGB", "0.25"]
+    volumes: ["mongo3:/data/db"]
+
+  rs-init:
+    image: mongo:${MONGO_VERSION:-9.0}
+    profiles: [replica]
+    depends_on:
+      mongo1: {condition: service_healthy}
+      mongo2: {condition: service_started}
+      mongo3: {condition: service_started}
+    restart: "no"
+    entrypoint:
+      - mongosh
+      - --host
+      - mongo1
+      - --quiet
+      - --eval
+      - >-
+        const have = rs.conf().members.map(m => m.host);
+        for (const h of ['mongo2:27017', 'mongo3:27017']) { if (!have.includes(h)) rs.add({host: h, priority: 1}) }
+        print('rs0 members: ' + rs.conf().members.length)
+
+  shadow:
+    <<: *mongod
+    hostname: shadow
+    command: ["mongod", "--bind_ip_all", "--wiredTigerCacheSizeGB", "0.25"]
+    ports: ["${DEPLOYLENS_SHADOW_PORT:-27030}:27017"]
+    volumes: ["shadow:/data/db"]
+
+volumes:
+  mongo1:
+  mongo2:
+  mongo3:
+  shadow:
