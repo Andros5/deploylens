@@ -197,6 +197,7 @@ def test_run_baseline_with_fake_model() -> None:
     from deploylens.evaluation.harness import EvalOptions, run_baseline
 
     packs = [{"sid": "S01", "seed": 1, "profile": [], "indexes": {}, "collections": {}}]
+
     class Fake:
         calls = 0
 
