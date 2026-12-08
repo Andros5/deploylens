@@ -106,3 +106,15 @@ def test_extract_parts_for_each_command() -> None:
     assert f == {"a": 1}
     _, _, _, pl = extract_parts("aggregate", {"pipeline": [{"$match": {"a": 1}}]})
     assert pl == [{"$match": {"a": 1}}]
+
+
+def test_dollar_strings_are_literals_in_filters_but_paths_in_expressions() -> None:
+    a = shape_of("db.c", "find", {"find": "c", "filter": {"price": "$5"}})
+    b = shape_of("db.c", "find", {"find": "c", "filter": {"price": "$9"}})
+    assert a.shape_id == b.shape_id  # string literals, found by a property test
+    c = shape_of("db.c", "find", {"find": "c", "filter": {"$expr": {"$gt": ["$a", "$b"]}}})
+    d = shape_of("db.c", "find", {"find": "c", "filter": {"$expr": {"$gt": ["$a", "$c"]}}})
+    assert c.shape_id != d.shape_id
+    m = shape_of("db.c", "aggregate", {"aggregate": "c", "pipeline": [{"$match": {"t": "$x"}}]})
+    n = shape_of("db.c", "aggregate", {"aggregate": "c", "pipeline": [{"$match": {"t": "$y"}}]})
+    assert m.shape_id == n.shape_id

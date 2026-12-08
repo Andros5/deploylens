@@ -13,7 +13,13 @@ from deploylens.analysis.stats import percentile
 from deploylens.verify.stats import bootstrap_p95_change
 
 fields = st.text(alphabet=string.ascii_lowercase, min_size=1, max_size=6)
-scalars = st.one_of(st.integers(-1000, 1000), st.text(max_size=8), st.booleans(), st.none())
+scalars = st.one_of(
+    st.integers(-1000, 1000),
+    st.text(max_size=8),
+    st.text(max_size=4).map(lambda s: "$" + s),
+    st.booleans(),
+    st.none(),
+)
 range_ops = st.sampled_from(["$gt", "$gte", "$lt", "$lte", "$ne"])
 predicate = st.one_of(scalars, st.builds(lambda op, v: {op: v}, range_ops, scalars))
 filters = st.dictionaries(fields, predicate, max_size=6)

@@ -55,7 +55,9 @@ def type_token(value: Any) -> str:
     return "?" + type(value).__name__.lower()
 
 
-def _normalize(value: Any, *, parent_key: str | None = None) -> Any:
+def _normalize(value: Any, *, parent_key: str | None = None, expr: bool = False) -> Any:
+    """`expr` is true inside aggregation expressions, where "$name" strings are field paths.
+    In query filters they are ordinary string literals."""
     if isinstance(value, Mapping):
         keep_numbers = parent_key in _KEEP_NUMBERS
         items = [
@@ -63,7 +65,7 @@ def _normalize(value: Any, *, parent_key: str | None = None) -> Any:
                 str(k),
                 int(v)
                 if keep_numbers and isinstance(v, int | float) and not isinstance(v, bool)
-                else _normalize(v, parent_key=str(k)),
+                else _normalize(v, parent_key=str(k), expr=expr or str(k) == "$expr"),
             )
             for k, v in value.items()
         ]
@@ -74,14 +76,16 @@ def _normalize(value: Any, *, parent_key: str | None = None) -> Any:
         if parent_key in ("$and", "$or", "$nor") or (
             (parent_key or "").startswith("$") and any(isinstance(v, Mapping) for v in value)
         ):
-            normalized = [_normalize(v) for v in value]
+            normalized = [_normalize(v, expr=expr) for v in value]
             if parent_key in ("$and", "$or", "$nor"):
                 normalized.sort(key=lambda v: json.dumps(v, sort_keys=True))
             return normalized
         if parent_key == "pipeline":
-            return [_normalize(stage) for stage in value]
+            return _normalize_pipeline(list(value))
+        if expr:
+            return [_normalize(v, expr=True) for v in value]  # positional operator arguments
         return sorted({type_token(v) if not isinstance(v, Mapping) else "?doc" for v in value})
-    if isinstance(value, str) and value.startswith("$"):
+    if expr and isinstance(value, str) and value.startswith("$"):
         return value  # a field path or variable in an aggregation expression
     return type_token(value)
 
@@ -106,7 +110,8 @@ def _normalize_pipeline(pipeline: list[Any]) -> list[dict[str, Any]]:
     for stage in pipeline:
         if not isinstance(stage, Mapping):
             continue
-        normalized = _normalize(stage)
+        # Every stage but $match holds expressions; $match is a query filter.
+        normalized = _normalize(stage, expr="$match" not in stage)
         assert isinstance(normalized, dict)
         # $lookup names collections and fields: keep them verbatim, they define the shape.
         if "$lookup" in stage and isinstance(stage["$lookup"], Mapping):
