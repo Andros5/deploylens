@@ -15,3 +15,4 @@ out/
 deploylens-out/
 *.audit.jsonl
 .env
+eval/results/baseline_packs/

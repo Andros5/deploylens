@@ -189,3 +189,23 @@ def test_baseline_parse_and_prompt() -> None:
         {"o": [{"name": "_id_", "key": {"_id": 1}}]},
     )
     assert "lsid" not in prompt and "_id_" in prompt
+
+
+def test_run_baseline_with_fake_model() -> None:
+    from rich.console import Console
+
+    from deploylens.evaluation.harness import EvalOptions, run_baseline
+
+    packs = [{"sid": "S01", "seed": 1, "profile": [], "indexes": {}, "collections": {}}]
+    class Fake:
+        calls = 0
+
+        def complete(self, system: str, user: str) -> str:
+            Fake.calls += 1
+            assert "Profiler entries" in user
+            return '[{"problem": "collection_scan", "collection": "orders"}]'
+
+    fake = Fake()
+    scores = run_baseline(packs, EvalOptions(), lambda m: None, Console(), client=fake)
+    assert scores[0].tp == [("DL001", "orders")] and fake.calls == 1
+    assert "seconds" in packs[0]

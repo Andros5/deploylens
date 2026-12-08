@@ -150,21 +150,41 @@ def run_evaluation(
 
 
 def _baseline_pack(target: Any, database: str, sid: str, seed: int) -> dict[str, Any]:
+    """What a person would paste into a chatbot: the slowest profiler entries, the index
+    lists, and per collection its size and one example document."""
     db = target[database]
-    profile = list(db["system.profile"].find({"ns": {"$not": {"$regex": r"\.system\."}}}))
-    indexes = {
-        c: list(db[c].list_indexes())
-        for c in db.list_collection_names()
-        if not c.startswith("system.")
+    profile = list(
+        db["system.profile"]
+        .find({"ns": {"$not": {"$regex": r"\.system\."}}}, {"command.documents": 0})
+        .sort("millis", -1)
+        .limit(300)
+    )
+    collections = [c for c in db.list_collection_names() if not c.startswith("system.")]
+    indexes = {c: list(db[c].list_indexes()) for c in collections}
+    stats: dict[str, Any] = {}
+    for c in collections:
+        row: dict[str, Any] = next(db[c].aggregate([{"$collStats": {"storageStats": {}}}]), {})
+        storage = row.get("storageStats", {})
+        sample = db[c].find_one({}, sort=[("$natural", -1)]) or {}
+        stats[c] = {
+            "count": storage.get("count"),
+            "avgObjSize": storage.get("avgObjSize"),
+            "example": json_util.dumps(sample)[:1500],
+        }
+    return {
+        "sid": sid,
+        "seed": seed,
+        "profile": profile,
+        "indexes": indexes,
+        "collections": stats,
     }
-    return {"sid": sid, "seed": seed, "profile": profile, "indexes": indexes}
 
 
 def _write_packs(folder: Path, packs: list[dict[str, Any]]) -> None:
     folder.mkdir(parents=True, exist_ok=True)
     for p in packs:
         name = f"{p['sid']}_{p['seed']}.json"
-        body = {k: p[k] for k in ("sid", "seed", "profile", "indexes")}
+        body = {k: p[k] for k in ("sid", "seed", "profile", "indexes", "collections")}
         (folder / name).write_text(json_util.dumps(body), encoding="utf-8")
 
 
@@ -194,7 +214,9 @@ def run_baseline(
         say(f"baseline: {options.llm_model} reads {p['sid']} seed {p['seed']}")
         t = time.perf_counter()
         try:
-            predicted = llm_baseline.diagnose(client, p["profile"], p["indexes"])
+            predicted = llm_baseline.diagnose(
+                client, p["profile"], p["indexes"], p.get("collections", {})
+            )
         except Exception as exc:
             say(f"baseline error: {exc}")
             predicted = []

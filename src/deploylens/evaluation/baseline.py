@@ -1,7 +1,8 @@
 """Baseline: ask an LLM to diagnose straight from raw profiler entries.
 
 The model gets the same profiler entries DeployLens reads (most expensive
-first, truncated to fit a small context) plus each collection's index list,
+first, truncated to fit a small context), each collection's index list, size
+and newest document,
 and must answer with problems from the same taxonomy DeployLens uses. This is
 the "just paste the logs into a chatbot" approach DeployLens is compared to.
 """
@@ -56,6 +57,7 @@ _KEEP = (
 def build_prompt(
     profile_docs: Sequence[Mapping[str, Any]],
     indexes: Mapping[str, Sequence[Mapping[str, Any]]],
+    collections: Mapping[str, Mapping[str, Any]] | None = None,
     max_chars: int = 12_000,
 ) -> str:
     docs = sorted(profile_docs, key=lambda d: -float(d.get("millis", 0)))
@@ -76,7 +78,9 @@ def build_prompt(
         coll: [{"name": i.get("name"), "key": dict(i.get("key", {}))} for i in specs]
         for coll, specs in indexes.items()
     }
+    colls = json.dumps(collections or {}, default=str)
     return (
+        f"Collections (document count, average size in bytes, newest document):\n{colls}\n\n"
         f"Indexes per collection:\n{json.dumps(idx)}\n\n"
         f"Profiler entries (most expensive first, {len(lines)} of {len(docs)}):\n"
         + "\n".join(lines)
@@ -107,5 +111,6 @@ def diagnose(
     client: ChatClient,
     profile_docs: Sequence[Mapping[str, Any]],
     indexes: Mapping[str, Sequence[Mapping[str, Any]]],
+    collections: Mapping[str, Mapping[str, Any]] | None = None,
 ) -> list[tuple[str, str]]:
-    return parse_answer(client.complete(SYSTEM, build_prompt(profile_docs, indexes)))
+    return parse_answer(client.complete(SYSTEM, build_prompt(profile_docs, indexes, collections)))
