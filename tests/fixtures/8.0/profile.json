@@ -1,0 +1,1144 @@
+[
+ {
+  "op": "command",
+  "ns": "shop.orders",
+  "command": {
+   "createIndexes": "orders",
+   "indexes": [
+    {
+     "name": "status_1",
+     "key": {
+      "status": 1
+     }
+    }
+   ],
+   "lsid": {
+    "id": {
+     "$binary": {
+      "base64": "XOsS2OauQP2d4/3N1XZoAg==",
+      "subType": "04"
+     }
+    }
+   },
+   "$clusterTime": {
+    "clusterTime": {
+     "$timestamp": {
+      "t": 1796770584,
+      "i": 43
+     }
+    },
+    "signature": {
+     "hash": {
+      "$binary": {
+       "base64": "AAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+       "subType": "00"
+      }
+     },
+     "keyId": 0
+    }
+   },
+   "$db": "shop"
+  },
+  "numYield": 0,
+  "locks": {
+   "ReplicationStateTransition": {
+    "acquireCount": {
+     "w": 6
+    }
+   },
+   "Global": {
+    "acquireCount": {
+     "r": 4,
+     "w": 3
+    }
+   },
+   "Database": {
+    "acquireCount": {
+     "w": 2
+    }
+   },
+   "Collection": {
+    "acquireCount": {
+     "w": 1,
+     "W": 1
+    }
+   },
+   "Mutex": {
+    "acquireCount": {
+     "r": 1
+    }
+   }
+  },
+  "flowControl": {
+   "acquireCount": 3
+  },
+  "readConcern": {
+   "level": "local",
+   "provenance": "implicitDefault"
+  },
+  "writeConcern": {
+   "w": "majority",
+   "wtimeout": 0,
+   "provenance": "implicitDefault"
+  },
+  "storage": {},
+  "responseLength": 271,
+  "protocol": "op_msg",
+  "cpuNanos": 682714,
+  "millis": 124,
+  "ts": {
+   "$date": "2026-12-08T22:56:24.675Z"
+  },
+  "client": "172.17.0.1",
+  "allUsers": [],
+  "user": ""
+ },
+ {
+  "op": "command",
+  "ns": "shop.orders",
+  "command": {
+   "createIndexes": "orders",
+   "indexes": [
+    {
+     "name": "status_1_createdAt_-1",
+     "key": {
+      "status": 1,
+      "createdAt": -1
+     }
+    }
+   ],
+   "lsid": {
+    "id": {
+     "$binary": {
+      "base64": "XOsS2OauQP2d4/3N1XZoAg==",
+      "subType": "04"
+     }
+    }
+   },
+   "$clusterTime": {
+    "clusterTime": {
+     "$timestamp": {
+      "t": 1796770584,
+      "i": 48
+     }
+    },
+    "signature": {
+     "hash": {
+      "$binary": {
+       "base64": "AAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+       "subType": "00"
+      }
+     },
+     "keyId": 0
+    }
+   },
+   "$db": "shop"
+  },
+  "numYield": 0,
+  "locks": {
+   "ReplicationStateTransition": {
+    "acquireCount": {
+     "w": 6
+    }
+   },
+   "Global": {
+    "acquireCount": {
+     "r": 4,
+     "w": 3
+    }
+   },
+   "Database": {
+    "acquireCount": {
+     "w": 2
+    }
+   },
+   "Collection": {
+    "acquireCount": {
+     "w": 1,
+     "W": 1
+    }
+   },
+   "Mutex": {
+    "acquireCount": {
+     "r": 1
+    }
+   }
+  },
+  "flowControl": {
+   "acquireCount": 3
+  },
+  "readConcern": {
+   "level": "local",
+   "provenance": "implicitDefault"
+  },
+  "writeConcern": {
+   "w": "majority",
+   "wtimeout": 0,
+   "provenance": "implicitDefault"
+  },
+  "storage": {},
+  "responseLength": 271,
+  "protocol": "op_msg",
+  "cpuNanos": 525942,
+  "millis": 134,
+  "ts": {
+   "$date": "2026-12-08T22:56:24.811Z"
+  },
+  "client": "172.17.0.1",
+  "allUsers": [],
+  "user": ""
+ },
+ {
+  "op": "query",
+  "ns": "shop.orders",
+  "command": {
+   "find": "orders",
+   "filter": {
+    "customerId": 42
+   },
+   "lsid": {
+    "id": {
+     "$binary": {
+      "base64": "XOsS2OauQP2d4/3N1XZoAg==",
+      "subType": "04"
+     }
+    }
+   },
+   "$clusterTime": {
+    "clusterTime": {
+     "$timestamp": {
+      "t": 1796770584,
+      "i": 53
+     }
+    },
+    "signature": {
+     "hash": {
+      "$binary": {
+       "base64": "AAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+       "subType": "00"
+      }
+     },
+     "keyId": 0
+    }
+   },
+   "$db": "shop",
+   "$readPreference": {
+    "mode": "primaryPreferred"
+   }
+  },
+  "keysExamined": 0,
+  "docsExamined": 20000,
+  "nBatches": 1,
+  "cursorExhausted": true,
+  "numYield": 0,
+  "nreturned": 40,
+  "planCacheShapeHash": "DB05110E",
+  "queryHash": "DB05110E",
+  "planCacheKey": "D3D8488E",
+  "queryShapeHash": "6C6B5D8D89DA51AFEB6AA5C60846A2E98276A9A7EF7382C977AC0D2DDD6D04E2",
+  "queryFramework": "classic",
+  "locks": {
+   "Global": {
+    "acquireCount": {
+     "r": 2
+    }
+   }
+  },
+  "flowControl": {},
+  "readConcern": {
+   "level": "local",
+   "provenance": "implicitDefault"
+  },
+  "storage": {},
+  "responseLength": 7733,
+  "protocol": "op_msg",
+  "cpuNanos": 10465921,
+  "millis": 10,
+  "planSummary": "COLLSCAN",
+  "planningTimeMicros": 252,
+  "execStats": {
+   "isCached": false,
+   "stage": "COLLSCAN",
+   "filter": {
+    "customerId": {
+     "$eq": 42
+    }
+   },
+   "nReturned": 40,
+   "executionTimeMillisEstimate": 5,
+   "works": 20001,
+   "advanced": 40,
+   "needTime": 19960,
+   "needYield": 0,
+   "saveState": 0,
+   "restoreState": 0,
+   "isEOF": 1,
+   "direction": "forward",
+   "docsExamined": 20000
+  },
+  "ts": {
+   "$date": "2026-12-08T22:56:24.823Z"
+  },
+  "client": "172.17.0.1",
+  "allUsers": [],
+  "user": ""
+ },
+ {
+  "op": "query",
+  "ns": "shop.orders",
+  "command": {
+   "find": "orders",
+   "filter": {
+    "status": "paid",
+    "total": {
+     "$gt": 100
+    }
+   },
+   "sort": {
+    "createdAt": -1
+   },
+   "limit": 10,
+   "lsid": {
+    "id": {
+     "$binary": {
+      "base64": "XOsS2OauQP2d4/3N1XZoAg==",
+      "subType": "04"
+     }
+    }
+   },
+   "$clusterTime": {
+    "clusterTime": {
+     "$timestamp": {
+      "t": 1796770584,
+      "i": 53
+     }
+    },
+    "signature": {
+     "hash": {
+      "$binary": {
+       "base64": "AAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+       "subType": "00"
+      }
+     },
+     "keyId": 0
+    }
+   },
+   "$db": "shop",
+   "$readPreference": {
+    "mode": "primaryPreferred"
+   }
+  },
+  "keysExamined": 11,
+  "docsExamined": 11,
+  "fromMultiPlanner": true,
+  "nBatches": 1,
+  "cursorExhausted": true,
+  "numYield": 0,
+  "nreturned": 10,
+  "planCacheShapeHash": "BF1B13B8",
+  "queryHash": "BF1B13B8",
+  "planCacheKey": "6ABE8C8C",
+  "queryShapeHash": "2049DEDB8D65B358139A56075452580C331AF69018F9D2C8F5CB81B55D069249",
+  "queryFramework": "classic",
+  "locks": {
+   "Global": {
+    "acquireCount": {
+     "r": 2
+    }
+   }
+  },
+  "flowControl": {},
+  "readConcern": {
+   "level": "local",
+   "provenance": "implicitDefault"
+  },
+  "storage": {
+   "data": {
+    "bytesRead": 281599,
+    "timeReadingMicros": 117
+   }
+  },
+  "responseLength": 2095,
+  "protocol": "op_msg",
+  "cpuNanos": 2315237,
+  "millis": 3,
+  "planSummary": "IXSCAN { status: 1, createdAt: -1 }",
+  "planningTimeMicros": 3345,
+  "execStats": {
+   "isCached": false,
+   "stage": "LIMIT",
+   "nReturned": 10,
+   "executionTimeMillisEstimate": 3,
+   "works": 12,
+   "advanced": 10,
+   "needTime": 1,
+   "needYield": 0,
+   "saveState": 0,
+   "restoreState": 0,
+   "isEOF": 1,
+   "limitAmount": 10,
+   "inputStage": {
+    "stage": "FETCH",
+    "filter": {
+     "total": {
+      "$gt": 100
+     }
+    },
+    "nReturned": 10,
+    "executionTimeMillisEstimate": 3,
+    "works": 11,
+    "advanced": 10,
+    "needTime": 1,
+    "needYield": 0,
+    "saveState": 0,
+    "restoreState": 0,
+    "isEOF": 0,
+    "docsExamined": 11,
+    "alreadyHasObj": 0,
+    "inputStage": {
+     "stage": "IXSCAN",
+     "nReturned": 11,
+     "executionTimeMillisEstimate": 3,
+     "works": 11,
+     "advanced": 11,
+     "needTime": 0,
+     "needYield": 0,
+     "saveState": 0,
+     "restoreState": 0,
+     "isEOF": 0,
+     "keyPattern": {
+      "status": 1,
+      "createdAt": -1
+     },
+     "indexName": "status_1_createdAt_-1",
+     "isMultiKey": false,
+     "multiKeyPaths": {
+      "status": [],
+      "createdAt": []
+     },
+     "isUnique": false,
+     "isSparse": false,
+     "isPartial": false,
+     "indexVersion": 2,
+     "direction": "forward",
+     "indexBounds": {
+      "status": [
+       "[\"paid\", \"paid\"]"
+      ],
+      "createdAt": [
+       "[MaxKey, MinKey]"
+      ]
+     },
+     "keysExamined": 11,
+     "seeks": 1,
+     "dupsTested": 0,
+     "dupsDropped": 0
+    }
+   }
+  },
+  "ts": {
+   "$date": "2026-12-08T22:56:24.828Z"
+  },
+  "client": "172.17.0.1",
+  "allUsers": [],
+  "user": ""
+ },
+ {
+  "op": "query",
+  "ns": "shop.orders",
+  "command": {
+   "find": "orders",
+   "filter": {
+    "email": {
+     "$regex": "user1",
+     "$options": "i"
+    }
+   },
+   "lsid": {
+    "id": {
+     "$binary": {
+      "base64": "XOsS2OauQP2d4/3N1XZoAg==",
+      "subType": "04"
+     }
+    }
+   },
+   "$clusterTime": {
+    "clusterTime": {
+     "$timestamp": {
+      "t": 1796770584,
+      "i": 53
+     }
+    },
+    "signature": {
+     "hash": {
+      "$binary": {
+       "base64": "AAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+       "subType": "00"
+      }
+     },
+     "keyId": 0
+    }
+   },
+   "$db": "shop",
+   "$readPreference": {
+    "mode": "primaryPreferred"
+   }
+  },
+  "cursorid": 7820819478886446312,
+  "keysExamined": 0,
+  "docsExamined": 190,
+  "nBatches": 1,
+  "numYield": 0,
+  "nreturned": 101,
+  "planCacheShapeHash": "F2A85258",
+  "queryHash": "F2A85258",
+  "planCacheKey": "050D4548",
+  "queryShapeHash": "1D53736AFE9C81481C72B74E24791A7EE5B1F5F19091598601C1D7F5CFE95852",
+  "queryFramework": "classic",
+  "locks": {
+   "Global": {
+    "acquireCount": {
+     "r": 2
+    }
+   }
+  },
+  "flowControl": {},
+  "readConcern": {
+   "level": "local",
+   "provenance": "implicitDefault"
+  },
+  "storage": {},
+  "responseLength": 19067,
+  "protocol": "op_msg",
+  "cpuNanos": 452956,
+  "millis": 0,
+  "planSummary": "COLLSCAN",
+  "planningTimeMicros": 187,
+  "execStats": {
+   "isCached": false,
+   "stage": "COLLSCAN",
+   "filter": {
+    "email": {
+     "$regex": "user1",
+     "$options": "i"
+    }
+   },
+   "nReturned": 101,
+   "executionTimeMillisEstimate": 0,
+   "works": 190,
+   "advanced": 101,
+   "needTime": 89,
+   "needYield": 0,
+   "saveState": 1,
+   "restoreState": 0,
+   "isEOF": 0,
+   "direction": "forward",
+   "docsExamined": 190
+  },
+  "ts": {
+   "$date": "2026-12-08T22:56:24.830Z"
+  },
+  "client": "172.17.0.1",
+  "allUsers": [],
+  "user": ""
+ },
+ {
+  "op": "getmore",
+  "ns": "shop.orders",
+  "command": {
+   "getMore": 7820819478886446312,
+   "collection": "orders",
+   "lsid": {
+    "id": {
+     "$binary": {
+      "base64": "XOsS2OauQP2d4/3N1XZoAg==",
+      "subType": "04"
+     }
+    }
+   },
+   "$clusterTime": {
+    "clusterTime": {
+     "$timestamp": {
+      "t": 1796770584,
+      "i": 53
+     }
+    },
+    "signature": {
+     "hash": {
+      "$binary": {
+       "base64": "AAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+       "subType": "00"
+      }
+     },
+     "keyId": 0
+    }
+   },
+   "$db": "shop"
+  },
+  "originatingCommand": {
+   "find": "orders",
+   "filter": {
+    "email": {
+     "$regex": "user1",
+     "$options": "i"
+    }
+   },
+   "lsid": {
+    "id": {
+     "$binary": {
+      "base64": "XOsS2OauQP2d4/3N1XZoAg==",
+      "subType": "04"
+     }
+    }
+   },
+   "$clusterTime": {
+    "clusterTime": {
+     "$timestamp": {
+      "t": 1796770584,
+      "i": 53
+     }
+    },
+    "signature": {
+     "hash": {
+      "$binary": {
+       "base64": "AAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+       "subType": "00"
+      }
+     },
+     "keyId": 0
+    }
+   },
+   "$db": "shop",
+   "$readPreference": {
+    "mode": "primaryPreferred"
+   }
+  },
+  "cursorid": 7820819478886446312,
+  "keysExamined": 0,
+  "docsExamined": 19810,
+  "nBatches": 1,
+  "cursorExhausted": true,
+  "numYield": 1,
+  "nreturned": 11010,
+  "planCacheShapeHash": "F2A85258",
+  "queryHash": "F2A85258",
+  "planCacheKey": "050D4548",
+  "queryFramework": "classic",
+  "locks": {
+   "Global": {
+    "acquireCount": {
+     "r": 3
+    }
+   }
+  },
+  "flowControl": {},
+  "readConcern": {
+   "level": "local",
+   "provenance": "implicitDefault"
+  },
+  "storage": {},
+  "responseLength": 2098339,
+  "protocol": "op_msg",
+  "cpuNanos": 21134032,
+  "millis": 21,
+  "planSummary": "COLLSCAN",
+  "execStats": {
+   "isCached": false,
+   "stage": "COLLSCAN",
+   "filter": {
+    "email": {
+     "$regex": "user1",
+     "$options": "i"
+    }
+   },
+   "nReturned": 11111,
+   "executionTimeMillisEstimate": 10,
+   "works": 20001,
+   "advanced": 11111,
+   "needTime": 8889,
+   "needYield": 0,
+   "saveState": 2,
+   "restoreState": 2,
+   "isEOF": 1,
+   "direction": "forward",
+   "docsExamined": 20000
+  },
+  "ts": {
+   "$date": "2026-12-08T22:56:24.853Z"
+  },
+  "client": "172.17.0.1",
+  "allUsers": [],
+  "user": ""
+ },
+ {
+  "op": "query",
+  "ns": "shop.orders",
+  "command": {
+   "find": "orders",
+   "filter": {
+    "total": {
+     "$gt": 400
+    }
+   },
+   "sort": {
+    "total": 1
+   },
+   "lsid": {
+    "id": {
+     "$binary": {
+      "base64": "XOsS2OauQP2d4/3N1XZoAg==",
+      "subType": "04"
+     }
+    }
+   },
+   "$clusterTime": {
+    "clusterTime": {
+     "$timestamp": {
+      "t": 1796770584,
+      "i": 53
+     }
+    },
+    "signature": {
+     "hash": {
+      "$binary": {
+       "base64": "AAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+       "subType": "00"
+      }
+     },
+     "keyId": 0
+    }
+   },
+   "$db": "shop",
+   "$readPreference": {
+    "mode": "primaryPreferred"
+   }
+  },
+  "cursorid": 2682506701468820158,
+  "keysExamined": 0,
+  "docsExamined": 20000,
+  "hasSortStage": true,
+  "nBatches": 1,
+  "numYield": 0,
+  "nreturned": 101,
+  "planCacheShapeHash": "DC779812",
+  "queryHash": "DC779812",
+  "planCacheKey": "4A6891DA",
+  "queryShapeHash": "11DDE9929BAAC03234F5A75005EAC7153B1253C4110C3A8F9F21DAC79475F3D3",
+  "queryFramework": "classic",
+  "locks": {
+   "Global": {
+    "acquireCount": {
+     "r": 2
+    }
+   }
+  },
+  "flowControl": {},
+  "readConcern": {
+   "level": "local",
+   "provenance": "implicitDefault"
+  },
+  "storage": {},
+  "responseLength": 19208,
+  "protocol": "op_msg",
+  "cpuNanos": 9911237,
+  "millis": 9,
+  "planSummary": "COLLSCAN",
+  "planningTimeMicros": 265,
+  "execStats": {
+   "isCached": false,
+   "stage": "SORT",
+   "nReturned": 101,
+   "executionTimeMillisEstimate": 10,
+   "works": 20102,
+   "advanced": 101,
+   "needTime": 20001,
+   "needYield": 0,
+   "saveState": 1,
+   "restoreState": 0,
+   "isEOF": 0,
+   "sortPattern": {
+    "total": 1
+   },
+   "memLimit": 104857600,
+   "type": "simple",
+   "totalDataSizeSorted": 872441,
+   "usedDisk": false,
+   "spills": 0,
+   "spilledDataStorageSize": 0,
+   "inputStage": {
+    "stage": "COLLSCAN",
+    "filter": {
+     "total": {
+      "$gt": 400
+     }
+    },
+    "nReturned": 4037,
+    "executionTimeMillisEstimate": 0,
+    "works": 20001,
+    "advanced": 4037,
+    "needTime": 15963,
+    "needYield": 0,
+    "saveState": 1,
+    "restoreState": 0,
+    "isEOF": 1,
+    "direction": "forward",
+    "docsExamined": 20000
+   }
+  },
+  "ts": {
+   "$date": "2026-12-08T22:56:24.908Z"
+  },
+  "client": "172.17.0.1",
+  "allUsers": [],
+  "user": ""
+ },
+ {
+  "op": "getmore",
+  "ns": "shop.orders",
+  "command": {
+   "getMore": 2682506701468820158,
+   "collection": "orders",
+   "lsid": {
+    "id": {
+     "$binary": {
+      "base64": "XOsS2OauQP2d4/3N1XZoAg==",
+      "subType": "04"
+     }
+    }
+   },
+   "$clusterTime": {
+    "clusterTime": {
+     "$timestamp": {
+      "t": 1796770584,
+      "i": 53
+     }
+    },
+    "signature": {
+     "hash": {
+      "$binary": {
+       "base64": "AAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+       "subType": "00"
+      }
+     },
+     "keyId": 0
+    }
+   },
+   "$db": "shop"
+  },
+  "originatingCommand": {
+   "find": "orders",
+   "filter": {
+    "total": {
+     "$gt": 400
+    }
+   },
+   "sort": {
+    "total": 1
+   },
+   "lsid": {
+    "id": {
+     "$binary": {
+      "base64": "XOsS2OauQP2d4/3N1XZoAg==",
+      "subType": "04"
+     }
+    }
+   },
+   "$clusterTime": {
+    "clusterTime": {
+     "$timestamp": {
+      "t": 1796770584,
+      "i": 53
+     }
+    },
+    "signature": {
+     "hash": {
+      "$binary": {
+       "base64": "AAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+       "subType": "00"
+      }
+     },
+     "keyId": 0
+    }
+   },
+   "$db": "shop",
+   "$readPreference": {
+    "mode": "primaryPreferred"
+   }
+  },
+  "cursorid": 2682506701468820158,
+  "keysExamined": 0,
+  "docsExamined": 0,
+  "hasSortStage": true,
+  "nBatches": 1,
+  "cursorExhausted": true,
+  "numYield": 0,
+  "nreturned": 3936,
+  "planCacheShapeHash": "DC779812",
+  "queryHash": "DC779812",
+  "planCacheKey": "4A6891DA",
+  "queryFramework": "classic",
+  "locks": {
+   "Global": {
+    "acquireCount": {
+     "r": 2
+    }
+   }
+  },
+  "flowControl": {},
+  "readConcern": {
+   "level": "local",
+   "provenance": "implicitDefault"
+  },
+  "storage": {},
+  "responseLength": 747399,
+  "protocol": "op_msg",
+  "cpuNanos": 1958463,
+  "millis": 1,
+  "planSummary": "COLLSCAN",
+  "execStats": {
+   "isCached": false,
+   "stage": "SORT",
+   "nReturned": 4037,
+   "executionTimeMillisEstimate": 10,
+   "works": 24039,
+   "advanced": 4037,
+   "needTime": 20001,
+   "needYield": 0,
+   "saveState": 1,
+   "restoreState": 1,
+   "isEOF": 1,
+   "sortPattern": {
+    "total": 1
+   },
+   "memLimit": 104857600,
+   "type": "simple",
+   "totalDataSizeSorted": 872441,
+   "usedDisk": false,
+   "spills": 0,
+   "spilledDataStorageSize": 0,
+   "inputStage": {
+    "stage": "COLLSCAN",
+    "filter": {
+     "total": {
+      "$gt": 400
+     }
+    },
+    "nReturned": 4037,
+    "executionTimeMillisEstimate": 0,
+    "works": 20001,
+    "advanced": 4037,
+    "needTime": 15963,
+    "needYield": 0,
+    "saveState": 1,
+    "restoreState": 1,
+    "isEOF": 1,
+    "direction": "forward",
+    "docsExamined": 20000
+   }
+  },
+  "ts": {
+   "$date": "2026-12-08T22:56:24.912Z"
+  },
+  "client": "172.17.0.1",
+  "allUsers": [],
+  "user": ""
+ },
+ {
+  "op": "command",
+  "ns": "shop.customers",
+  "command": {
+   "aggregate": "customers",
+   "pipeline": [
+    {
+     "$match": {
+      "_id": {
+       "$lt": 5
+      }
+     }
+    },
+    {
+     "$lookup": {
+      "from": "orders",
+      "localField": "_id",
+      "foreignField": "customerId",
+      "as": "o"
+     }
+    }
+   ],
+   "cursor": {},
+   "lsid": {
+    "id": {
+     "$binary": {
+      "base64": "XOsS2OauQP2d4/3N1XZoAg==",
+      "subType": "04"
+     }
+    }
+   },
+   "$clusterTime": {
+    "clusterTime": {
+     "$timestamp": {
+      "t": 1796770584,
+      "i": 53
+     }
+    },
+    "signature": {
+     "hash": {
+      "$binary": {
+       "base64": "AAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+       "subType": "00"
+      }
+     },
+     "keyId": 0
+    }
+   },
+   "$db": "shop",
+   "$readPreference": {
+    "mode": "primaryPreferred"
+   }
+  },
+  "keysExamined": 5,
+  "docsExamined": 100005,
+  "cursorExhausted": true,
+  "numYield": 1,
+  "nreturned": 5,
+  "planCacheShapeHash": "E98A4608",
+  "queryHash": "E98A4608",
+  "planCacheKey": "935804E0",
+  "queryShapeHash": "5FFC3F8A55D7B65759ECD7864915003B017CF4B62D0345C7251D2A3DDE1F8F56",
+  "queryFramework": "sbe",
+  "locks": {
+   "Global": {
+    "acquireCount": {
+     "r": 3
+    }
+   }
+  },
+  "flowControl": {},
+  "readConcern": {
+   "level": "local",
+   "provenance": "implicitDefault"
+  },
+  "writeConcern": {
+   "w": "majority",
+   "wtimeout": 0,
+   "provenance": "implicitDefault"
+  },
+  "storage": {},
+  "responseLength": 37999,
+  "protocol": "op_msg",
+  "cpuNanos": 33991784,
+  "millis": 33,
+  "planSummary": "IXSCAN { _id: 1 }",
+  "planningTimeMicros": 415,
+  "ts": {
+   "$date": "2026-12-08T22:56:24.972Z"
+  },
+  "client": "172.17.0.1",
+  "allUsers": [],
+  "user": ""
+ },
+ {
+  "op": "update",
+  "ns": "shop.orders",
+  "command": {
+   "q": {
+    "customerId": 7
+   },
+   "u": {
+    "$set": {
+     "x": 1
+    }
+   },
+   "multi": true,
+   "upsert": false
+  },
+  "keysExamined": 0,
+  "docsExamined": 20000,
+  "nMatched": 40,
+  "nModified": 40,
+  "nUpserted": 0,
+  "keysInserted": 0,
+  "keysDeleted": 0,
+  "numYield": 0,
+  "planCacheShapeHash": "DB05110E",
+  "queryHash": "DB05110E",
+  "planCacheKey": "D3D8488E",
+  "locks": {
+   "ReplicationStateTransition": {
+    "acquireCount": {
+     "w": 1
+    }
+   },
+   "Global": {
+    "acquireCount": {
+     "r": 1,
+     "w": 1
+    }
+   },
+   "Database": {
+    "acquireCount": {
+     "w": 1
+    }
+   },
+   "Collection": {
+    "acquireCount": {
+     "w": 1
+    }
+   }
+  },
+  "flowControl": {
+   "acquireCount": 1
+  },
+  "readConcern": {
+   "level": "local",
+   "provenance": "implicitDefault"
+  },
+  "storage": {},
+  "cpuNanos": 8571182,
+  "millis": 8,
+  "planSummary": "COLLSCAN",
+  "planningTimeMicros": 154,
+  "totalOplogSlotDurationMicros": 252,
+  "execStats": {
+   "isCached": false,
+   "stage": "UPDATE",
+   "nReturned": 0,
+   "executionTimeMillisEstimate": 4,
+   "works": 20001,
+   "advanced": 0,
+   "needTime": 20000,
+   "needYield": 0,
+   "saveState": 0,
+   "restoreState": 0,
+   "isEOF": 1,
+   "nMatched": 40,
+   "nWouldModify": 40,
+   "nWouldUpsert": 0,
+   "inputStage": {
+    "stage": "COLLSCAN",
+    "filter": {
+     "customerId": {
+      "$eq": 7
+     }
+    },
+    "nReturned": 40,
+    "executionTimeMillisEstimate": 4,
+    "works": 20001,
+    "advanced": 40,
+    "needTime": 19960,
+    "needYield": 0,
+    "saveState": 40,
+    "restoreState": 40,
+    "isEOF": 1,
+    "direction": "forward",
+    "docsExamined": 20000
+   }
+  },
+  "ts": {
+   "$date": "2026-12-08T22:56:24.983Z"
+  },
+  "client": "172.17.0.1",
+  "allUsers": [],
+  "user": ""
+ }
+]
