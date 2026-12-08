@@ -1,0 +1,4930 @@
+{
+ "schema_version": 1,
+ "tool_version": "1.0.0",
+ "analyzed_at": "2026-12-08T23:20:17.098637Z",
+ "server": {
+  "version": "9.0.8",
+  "topology": "replica_set",
+  "host": "mongo1:27017",
+  "wt_cache_max_bytes": 268435456,
+  "wt_cache_used_bytes": 174553425,
+  "wt_cache_dirty_bytes": 3178976,
+  "profiler_levels": {
+   "dl_s01": 0,
+   "dl_s02": 0,
+   "dl_s03": 0,
+   "dl_s04": 0,
+   "dl_s05": 0,
+   "dl_s06": 0,
+   "dl_s07": 0,
+   "dl_s08": 0,
+   "dl_s09": 0,
+   "dl_s10": 0,
+   "dl_s11": 0,
+   "dl_s12": 0,
+   "dl_s13": 0
+  }
+ },
+ "shapes": [
+  {
+   "shape": {
+    "shape_id": "c64eda6c6c447b1b",
+    "ns": "dl_s09.orders",
+    "command_name": "find",
+    "filter": {
+     "status": "?str"
+    },
+    "sort": [
+     [
+      "createdAt",
+      -1
+     ]
+    ],
+    "projection": [],
+    "pipeline": null,
+    "server_hashes": [
+     "6ECC98AE0EEADBEB422C8B003520F147F640C82EC12EB68A80A33CAF1D4E0AED"
+    ]
+   },
+   "count": 300,
+   "p50_ms": 12.811,
+   "p95_ms": 17.757,
+   "max_ms": 28.163,
+   "total_ms": 3338.356,
+   "keys_examined": 3828445,
+   "docs_examined": 3828445,
+   "n_returned": 15000,
+   "plans": {
+    "IXSCAN { status: 1 }": 300
+   },
+   "sort_stage_count": 300,
+   "used_disk_count": 0,
+   "samples": [
+    {
+     "find": "orders",
+     "filter": {
+      "status": "new"
+     },
+     "sort": {
+      "createdAt": -1
+     },
+     "limit": 50
+    },
+    {
+     "find": "orders",
+     "filter": {
+      "status": "paid"
+     },
+     "sort": {
+      "createdAt": -1
+     },
+     "limit": 50
+    },
+    {
+     "find": "orders",
+     "filter": {
+      "status": "paid"
+     },
+     "sort": {
+      "createdAt": -1
+     },
+     "limit": 50
+    },
+    {
+     "find": "orders",
+     "filter": {
+      "status": "new"
+     },
+     "sort": {
+      "createdAt": -1
+     },
+     "limit": 50
+    },
+    {
+     "find": "orders",
+     "filter": {
+      "status": "new"
+     },
+     "sort": {
+      "createdAt": -1
+     },
+     "limit": 50
+    },
+    {
+     "find": "orders",
+     "filter": {
+      "status": "paid"
+     },
+     "sort": {
+      "createdAt": -1
+     },
+     "limit": 50
+    },
+    {
+     "find": "orders",
+     "filter": {
+      "status": "paid"
+     },
+     "sort": {
+      "createdAt": -1
+     },
+     "limit": 50
+    },
+    {
+     "find": "orders",
+     "filter": {
+      "status": "new"
+     },
+     "sort": {
+      "createdAt": -1
+     },
+     "limit": 50
+    },
+    {
+     "find": "orders",
+     "filter": {
+      "status": "new"
+     },
+     "sort": {
+      "createdAt": -1
+     },
+     "limit": 50
+    },
+    {
+     "find": "orders",
+     "filter": {
+      "status": "paid"
+     },
+     "sort": {
+      "createdAt": -1
+     },
+     "limit": 50
+    },
+    {
+     "find": "orders",
+     "filter": {
+      "status": "new"
+     },
+     "sort": {
+      "createdAt": -1
+     },
+     "limit": 50
+    },
+    {
+     "find": "orders",
+     "filter": {
+      "status": "new"
+     },
+     "sort": {
+      "createdAt": -1
+     },
+     "limit": 50
+    },
+    {
+     "find": "orders",
+     "filter": {
+      "status": "paid"
+     },
+     "sort": {
+      "createdAt": -1
+     },
+     "limit": 50
+    },
+    {
+     "find": "orders",
+     "filter": {
+      "status": "paid"
+     },
+     "sort": {
+      "createdAt": -1
+     },
+     "limit": 50
+    },
+    {
+     "find": "orders",
+     "filter": {
+      "status": "paid"
+     },
+     "sort": {
+      "createdAt": -1
+     },
+     "limit": 50
+    },
+    {
+     "find": "orders",
+     "filter": {
+      "status": "new"
+     },
+     "sort": {
+      "createdAt": -1
+     },
+     "limit": 50
+    },
+    {
+     "find": "orders",
+     "filter": {
+      "status": "new"
+     },
+     "sort": {
+      "createdAt": -1
+     },
+     "limit": 50
+    },
+    {
+     "find": "orders",
+     "filter": {
+      "status": "new"
+     },
+     "sort": {
+      "createdAt": -1
+     },
+     "limit": 50
+    },
+    {
+     "find": "orders",
+     "filter": {
+      "status": "paid"
+     },
+     "sort": {
+      "createdAt": -1
+     },
+     "limit": 50
+    },
+    {
+     "find": "orders",
+     "filter": {
+      "status": "paid"
+     },
+     "sort": {
+      "createdAt": -1
+     },
+     "limit": 50
+    }
+   ]
+  },
+  {
+   "shape": {
+    "shape_id": "77491eec4bd11986",
+    "ns": "dl_s01.orders",
+    "command_name": "find",
+    "filter": {
+     "customerId": "?num"
+    },
+    "sort": [],
+    "projection": [],
+    "pipeline": null,
+    "server_hashes": [
+     "6770B80252259BBBA6ACE62B02B1D00B31A2E16677C4EA4E649A9A02A99867A2"
+    ]
+   },
+   "count": 300,
+   "p50_ms": 10.231,
+   "p95_ms": 17.244,
+   "max_ms": 22.381,
+   "total_ms": 3283.443,
+   "keys_examined": 0,
+   "docs_examined": 15000000,
+   "n_returned": 7532,
+   "plans": {
+    "COLLSCAN": 300
+   },
+   "sort_stage_count": 0,
+   "used_disk_count": 0,
+   "samples": [
+    {
+     "find": "orders",
+     "filter": {
+      "customerId": 578
+     }
+    },
+    {
+     "find": "orders",
+     "filter": {
+      "customerId": 1836
+     }
+    },
+    {
+     "find": "orders",
+     "filter": {
+      "customerId": 586
+     }
+    },
+    {
+     "find": "orders",
+     "filter": {
+      "customerId": 872
+     }
+    },
+    {
+     "find": "orders",
+     "filter": {
+      "customerId": 485
+     }
+    },
+    {
+     "find": "orders",
+     "filter": {
+      "customerId": 183
+     }
+    },
+    {
+     "find": "orders",
+     "filter": {
+      "customerId": 266
+     }
+    },
+    {
+     "find": "orders",
+     "filter": {
+      "customerId": 1812
+     }
+    },
+    {
+     "find": "orders",
+     "filter": {
+      "customerId": 21
+     }
+    },
+    {
+     "find": "orders",
+     "filter": {
+      "customerId": 1254
+     }
+    },
+    {
+     "find": "orders",
+     "filter": {
+      "customerId": 569
+     }
+    },
+    {
+     "find": "orders",
+     "filter": {
+      "customerId": 1455
+     }
+    },
+    {
+     "find": "orders",
+     "filter": {
+      "customerId": 1080
+     }
+    },
+    {
+     "find": "orders",
+     "filter": {
+      "customerId": 658
+     }
+    },
+    {
+     "find": "orders",
+     "filter": {
+      "customerId": 298
+     }
+    },
+    {
+     "find": "orders",
+     "filter": {
+      "customerId": 970
+     }
+    },
+    {
+     "find": "orders",
+     "filter": {
+      "customerId": 712
+     }
+    },
+    {
+     "find": "orders",
+     "filter": {
+      "customerId": 1723
+     }
+    },
+    {
+     "find": "orders",
+     "filter": {
+      "customerId": 792
+     }
+    },
+    {
+     "find": "orders",
+     "filter": {
+      "customerId": 1596
+     }
+    }
+   ]
+  },
+  {
+   "shape": {
+    "shape_id": "92b9272224b30213",
+    "ns": "dl_s10.orders",
+    "command_name": "find",
+    "filter": {
+     "status": "?str",
+     "total": {
+      "$gte": "?num"
+     }
+    },
+    "sort": [
+     [
+      "createdAt",
+      -1
+     ]
+    ],
+    "projection": [],
+    "pipeline": null,
+    "server_hashes": [
+     "10852D95E69BC893AAB31205B6C03358F55A378C7C1029EDD79E3A80625E0919"
+    ]
+   },
+   "count": 300,
+   "p50_ms": 9.626,
+   "p95_ms": 15.382,
+   "max_ms": 20.178,
+   "total_ms": 3065.623,
+   "keys_examined": 6368819,
+   "docs_examined": 6000,
+   "n_returned": 6000,
+   "plans": {
+    "IXSCAN { status: 1, total: 1, createdAt: -1 }": 300
+   },
+   "sort_stage_count": 300,
+   "used_disk_count": 0,
+   "samples": [
+    {
+     "find": "orders",
+     "filter": {
+      "status": "shipped",
+      "total": {
+       "$gte": 84.53683350488146
+      }
+     },
+     "sort": {
+      "createdAt": -1
+     },
+     "limit": 20
+    },
+    {
+     "find": "orders",
+     "filter": {
+      "status": "shipped",
+      "total": {
+       "$gte": 121.51711938660303
+      }
+     },
+     "sort": {
+      "createdAt": -1
+     },
+     "limit": 20
+    },
+    {
+     "find": "orders",
+     "filter": {
+      "status": "shipped",
+      "total": {
+       "$gte": 141.43319650222008
+      }
+     },
+     "sort": {
+      "createdAt": -1
+     },
+     "limit": 20
+    },
+    {
+     "find": "orders",
+     "filter": {
+      "status": "shipped",
+      "total": {
+       "$gte": 125.13973469607573
+      }
+     },
+     "sort": {
+      "createdAt": -1
+     },
+     "limit": 20
+    },
+    {
+     "find": "orders",
+     "filter": {
+      "status": "shipped",
+      "total": {
+       "$gte": 56.78542931557028
+      }
+     },
+     "sort": {
+      "createdAt": -1
+     },
+     "limit": 20
+    },
+    {
+     "find": "orders",
+     "filter": {
+      "status": "shipped",
+      "total": {
+       "$gte": 52.62690072266301
+      }
+     },
+     "sort": {
+      "createdAt": -1
+     },
+     "limit": 20
+    },
+    {
+     "find": "orders",
+     "filter": {
+      "status": "shipped",
+      "total": {
+       "$gte": 86.3162681957895
+      }
+     },
+     "sort": {
+      "createdAt": -1
+     },
+     "limit": 20
+    },
+    {
+     "find": "orders",
+     "filter": {
+      "status": "shipped",
+      "total": {
+       "$gte": 64.87377242926937
+      }
+     },
+     "sort": {
+      "createdAt": -1
+     },
+     "limit": 20
+    },
+    {
+     "find": "orders",
+     "filter": {
+      "status": "shipped",
+      "total": {
+       "$gte": 79.1607596492143
+      }
+     },
+     "sort": {
+      "createdAt": -1
+     },
+     "limit": 20
+    },
+    {
+     "find": "orders",
+     "filter": {
+      "status": "shipped",
+      "total": {
+       "$gte": 67.79118984609569
+      }
+     },
+     "sort": {
+      "createdAt": -1
+     },
+     "limit": 20
+    },
+    {
+     "find": "orders",
+     "filter": {
+      "status": "shipped",
+      "total": {
+       "$gte": 121.45277042882617
+      }
+     },
+     "sort": {
+      "createdAt": -1
+     },
+     "limit": 20
+    },
+    {
+     "find": "orders",
+     "filter": {
+      "status": "shipped",
+      "total": {
+       "$gte": 84.504752190434
+      }
+     },
+     "sort": {
+      "createdAt": -1
+     },
+     "limit": 20
+    },
+    {
+     "find": "orders",
+     "filter": {
+      "status": "shipped",
+      "total": {
+       "$gte": 88.42693165991653
+      }
+     },
+     "sort": {
+      "createdAt": -1
+     },
+     "limit": 20
+    },
+    {
+     "find": "orders",
+     "filter": {
+      "status": "shipped",
+      "total": {
+       "$gte": 66.87238332258437
+      }
+     },
+     "sort": {
+      "createdAt": -1
+     },
+     "limit": 20
+    },
+    {
+     "find": "orders",
+     "filter": {
+      "status": "shipped",
+      "total": {
+       "$gte": 111.93455121903366
+      }
+     },
+     "sort": {
+      "createdAt": -1
+     },
+     "limit": 20
+    },
+    {
+     "find": "orders",
+     "filter": {
+      "status": "shipped",
+      "total": {
+       "$gte": 62.37081960480842
+      }
+     },
+     "sort": {
+      "createdAt": -1
+     },
+     "limit": 20
+    },
+    {
+     "find": "orders",
+     "filter": {
+      "status": "shipped",
+      "total": {
+       "$gte": 72.08899526573855
+      }
+     },
+     "sort": {
+      "createdAt": -1
+     },
+     "limit": 20
+    },
+    {
+     "find": "orders",
+     "filter": {
+      "status": "shipped",
+      "total": {
+       "$gte": 65.54457332670589
+      }
+     },
+     "sort": {
+      "createdAt": -1
+     },
+     "limit": 20
+    },
+    {
+     "find": "orders",
+     "filter": {
+      "status": "shipped",
+      "total": {
+       "$gte": 114.36597033269373
+      }
+     },
+     "sort": {
+      "createdAt": -1
+     },
+     "limit": 20
+    },
+    {
+     "find": "orders",
+     "filter": {
+      "status": "shipped",
+      "total": {
+       "$gte": 100.41700980400554
+      }
+     },
+     "sort": {
+      "createdAt": -1
+     },
+     "limit": 20
+    }
+   ]
+  },
+  {
+   "shape": {
+    "shape_id": "ca3c2688262d0593",
+    "ns": "dl_s06.products",
+    "command_name": "find",
+    "filter": {
+     "name": {
+      "$regex": "?str"
+     }
+    },
+    "sort": [],
+    "projection": [
+     "name"
+    ],
+    "pipeline": null,
+    "server_hashes": [
+     "68DB34D940922AE7B8B062BB3F8B4DBD058C42B445A66C6A7F680C2F37EDB4B8"
+    ]
+   },
+   "count": 300,
+   "p50_ms": 8.923,
+   "p95_ms": 16.11,
+   "max_ms": 21.118000000000002,
+   "total_ms": 2909.63,
+   "keys_examined": 6000000,
+   "docs_examined": 481330,
+   "n_returned": 481330,
+   "plans": {
+    "IXSCAN { name: 1 }": 300
+   },
+   "sort_stage_count": 0,
+   "used_disk_count": 0,
+   "samples": [
+    {
+     "find": "products",
+     "filter": {
+      "name": {
+       "$regex": "bottle"
+      }
+     },
+     "projection": {
+      "name": 1
+     }
+    },
+    {
+     "find": "products",
+     "filter": {
+      "name": {
+       "$regex": "drone"
+      }
+     },
+     "projection": {
+      "name": 1
+     }
+    },
+    {
+     "find": "products",
+     "filter": {
+      "name": {
+       "$regex": "bottle"
+      }
+     },
+     "projection": {
+      "name": 1
+     }
+    },
+    {
+     "find": "products",
+     "filter": {
+      "name": {
+       "$regex": "drone"
+      }
+     },
+     "projection": {
+      "name": 1
+     }
+    },
+    {
+     "find": "products",
+     "filter": {
+      "name": {
+       "$regex": "lamp"
+      }
+     },
+     "projection": {
+      "name": 1
+     }
+    },
+    {
+     "find": "products",
+     "filter": {
+      "name": {
+       "$regex": "speaker"
+      }
+     },
+     "projection": {
+      "name": 1
+     }
+    },
+    {
+     "find": "products",
+     "filter": {
+      "name": {
+       "$regex": "bottle"
+      }
+     },
+     "projection": {
+      "name": 1
+     }
+    },
+    {
+     "find": "products",
+     "filter": {
+      "name": {
+       "$regex": "drone"
+      }
+     },
+     "projection": {
+      "name": 1
+     }
+    },
+    {
+     "find": "products",
+     "filter": {
+      "name": {
+       "$regex": "lamp"
+      }
+     },
+     "projection": {
+      "name": 1
+     }
+    },
+    {
+     "find": "products",
+     "filter": {
+      "name": {
+       "$regex": "drone"
+      }
+     },
+     "projection": {
+      "name": 1
+     }
+    },
+    {
+     "find": "products",
+     "filter": {
+      "name": {
+       "$regex": "phone"
+      }
+     },
+     "projection": {
+      "name": 1
+     }
+    },
+    {
+     "find": "products",
+     "filter": {
+      "name": {
+       "$regex": "drone"
+      }
+     },
+     "projection": {
+      "name": 1
+     }
+    },
+    {
+     "find": "products",
+     "filter": {
+      "name": {
+       "$regex": "speaker"
+      }
+     },
+     "projection": {
+      "name": 1
+     }
+    },
+    {
+     "find": "products",
+     "filter": {
+      "name": {
+       "$regex": "bottle"
+      }
+     },
+     "projection": {
+      "name": 1
+     }
+    },
+    {
+     "find": "products",
+     "filter": {
+      "name": {
+       "$regex": "lamp"
+      }
+     },
+     "projection": {
+      "name": 1
+     }
+    },
+    {
+     "find": "products",
+     "filter": {
+      "name": {
+       "$regex": "bottle"
+      }
+     },
+     "projection": {
+      "name": 1
+     }
+    },
+    {
+     "find": "products",
+     "filter": {
+      "name": {
+       "$regex": "phone"
+      }
+     },
+     "projection": {
+      "name": 1
+     }
+    },
+    {
+     "find": "products",
+     "filter": {
+      "name": {
+       "$regex": "bottle"
+      }
+     },
+     "projection": {
+      "name": 1
+     }
+    },
+    {
+     "find": "products",
+     "filter": {
+      "name": {
+       "$regex": "phone"
+      }
+     },
+     "projection": {
+      "name": 1
+     }
+    },
+    {
+     "find": "products",
+     "filter": {
+      "name": {
+       "$regex": "phone"
+      }
+     },
+     "projection": {
+      "name": 1
+     }
+    }
+   ]
+  },
+  {
+   "shape": {
+    "shape_id": "8cdc5c9c28cf7062",
+    "ns": "dl_s07.customers",
+    "command_name": "find",
+    "filter": {
+     "email": {
+      "$options": "?str",
+      "$regex": "?str"
+     }
+    },
+    "sort": [],
+    "projection": [],
+    "pipeline": null,
+    "server_hashes": [
+     "36838924FB269BC77333C87DC7B5C5F19C76E4B004A415D340FE74D2F22686BE"
+    ]
+   },
+   "count": 300,
+   "p50_ms": 7.551,
+   "p95_ms": 9.669,
+   "max_ms": 16.714,
+   "total_ms": 2332.609,
+   "keys_examined": 6000000,
+   "docs_examined": 300,
+   "n_returned": 300,
+   "plans": {
+    "IXSCAN { email: 1 }": 300
+   },
+   "sort_stage_count": 0,
+   "used_disk_count": 0,
+   "samples": [
+    {
+     "find": "customers",
+     "filter": {
+      "email": {
+       "$regex": "^user11892@",
+       "$options": "i"
+      }
+     }
+    },
+    {
+     "find": "customers",
+     "filter": {
+      "email": {
+       "$regex": "^user8472@",
+       "$options": "i"
+      }
+     }
+    },
+    {
+     "find": "customers",
+     "filter": {
+      "email": {
+       "$regex": "^user845@",
+       "$options": "i"
+      }
+     }
+    },
+    {
+     "find": "customers",
+     "filter": {
+      "email": {
+       "$regex": "^user17909@",
+       "$options": "i"
+      }
+     }
+    },
+    {
+     "find": "customers",
+     "filter": {
+      "email": {
+       "$regex": "^user7525@",
+       "$options": "i"
+      }
+     }
+    },
+    {
+     "find": "customers",
+     "filter": {
+      "email": {
+       "$regex": "^user19221@",
+       "$options": "i"
+      }
+     }
+    },
+    {
+     "find": "customers",
+     "filter": {
+      "email": {
+       "$regex": "^user5701@",
+       "$options": "i"
+      }
+     }
+    },
+    {
+     "find": "customers",
+     "filter": {
+      "email": {
+       "$regex": "^user5320@",
+       "$options": "i"
+      }
+     }
+    },
+    {
+     "find": "customers",
+     "filter": {
+      "email": {
+       "$regex": "^user449@",
+       "$options": "i"
+      }
+     }
+    },
+    {
+     "find": "customers",
+     "filter": {
+      "email": {
+       "$regex": "^user2874@",
+       "$options": "i"
+      }
+     }
+    },
+    {
+     "find": "customers",
+     "filter": {
+      "email": {
+       "$regex": "^user7646@",
+       "$options": "i"
+      }
+     }
+    },
+    {
+     "find": "customers",
+     "filter": {
+      "email": {
+       "$regex": "^user4975@",
+       "$options": "i"
+      }
+     }
+    },
+    {
+     "find": "customers",
+     "filter": {
+      "email": {
+       "$regex": "^user5204@",
+       "$options": "i"
+      }
+     }
+    },
+    {
+     "find": "customers",
+     "filter": {
+      "email": {
+       "$regex": "^user6942@",
+       "$options": "i"
+      }
+     }
+    },
+    {
+     "find": "customers",
+     "filter": {
+      "email": {
+       "$regex": "^user1361@",
+       "$options": "i"
+      }
+     }
+    },
+    {
+     "find": "customers",
+     "filter": {
+      "email": {
+       "$regex": "^user12344@",
+       "$options": "i"
+      }
+     }
+    },
+    {
+     "find": "customers",
+     "filter": {
+      "email": {
+       "$regex": "^user11127@",
+       "$options": "i"
+      }
+     }
+    },
+    {
+     "find": "customers",
+     "filter": {
+      "email": {
+       "$regex": "^user13634@",
+       "$options": "i"
+      }
+     }
+    },
+    {
+     "find": "customers",
+     "filter": {
+      "email": {
+       "$regex": "^user19877@",
+       "$options": "i"
+      }
+     }
+    },
+    {
+     "find": "customers",
+     "filter": {
+      "email": {
+       "$regex": "^user348@",
+       "$options": "i"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "shape": {
+    "shape_id": "6b5726fe8fc83189",
+    "ns": "dl_s05.customers",
+    "command_name": "aggregate",
+    "filter": {},
+    "sort": [],
+    "projection": [],
+    "pipeline": [
+     {
+      "$match": {
+       "_id": {
+        "$in": [
+         "?num"
+        ]
+       }
+      }
+     },
+     {
+      "$lookup": {
+       "as": "orders",
+       "foreignField": "customerId",
+       "from": "orders",
+       "localField": "_id"
+      }
+     },
+     {
+      "$project": {
+       "name": 1,
+       "orders.total": 1
+      }
+     }
+    ],
+    "server_hashes": [
+     "4C9553AAAC1FDEE3527DF5309C1ED66C8127E6825F3E516CAE13F1902DAB45D8"
+    ]
+   },
+   "count": 75,
+   "p50_ms": 29.432,
+   "p95_ms": 37.887,
+   "max_ms": 52.92,
+   "total_ms": 2283.248,
+   "keys_examined": 225,
+   "docs_examined": 11250225,
+   "n_returned": 225,
+   "plans": {
+    "COLLSCAN, IXSCAN { _id: 1 }": 75
+   },
+   "sort_stage_count": 0,
+   "used_disk_count": 0,
+   "samples": [
+    {
+     "aggregate": "customers",
+     "pipeline": [
+      {
+       "$match": {
+        "_id": {
+         "$in": [
+          1364,
+          1352,
+          1679
+         ]
+        }
+       }
+      },
+      {
+       "$lookup": {
+        "from": "orders",
+        "localField": "_id",
+        "foreignField": "customerId",
+        "as": "orders"
+       }
+      },
+      {
+       "$project": {
+        "name": 1,
+        "orders.total": 1
+       }
+      }
+     ]
+    },
+    {
+     "aggregate": "customers",
+     "pipeline": [
+      {
+       "$match": {
+        "_id": {
+         "$in": [
+          1749,
+          1056,
+          1352
+         ]
+        }
+       }
+      },
+      {
+       "$lookup": {
+        "from": "orders",
+        "localField": "_id",
+        "foreignField": "customerId",
+        "as": "orders"
+       }
+      },
+      {
+       "$project": {
+        "name": 1,
+        "orders.total": 1
+       }
+      }
+     ]
+    },
+    {
+     "aggregate": "customers",
+     "pipeline": [
+      {
+       "$match": {
+        "_id": {
+         "$in": [
+          648,
+          1045,
+          344
+         ]
+        }
+       }
+      },
+      {
+       "$lookup": {
+        "from": "orders",
+        "localField": "_id",
+        "foreignField": "customerId",
+        "as": "orders"
+       }
+      },
+      {
+       "$project": {
+        "name": 1,
+        "orders.total": 1
+       }
+      }
+     ]
+    },
+    {
+     "aggregate": "customers",
+     "pipeline": [
+      {
+       "$match": {
+        "_id": {
+         "$in": [
+          330,
+          1191,
+          1374
+         ]
+        }
+       }
+      },
+      {
+       "$lookup": {
+        "from": "orders",
+        "localField": "_id",
+        "foreignField": "customerId",
+        "as": "orders"
+       }
+      },
+      {
+       "$project": {
+        "name": 1,
+        "orders.total": 1
+       }
+      }
+     ]
+    },
+    {
+     "aggregate": "customers",
+     "pipeline": [
+      {
+       "$match": {
+        "_id": {
+         "$in": [
+          927,
+          1944,
+          455
+         ]
+        }
+       }
+      },
+      {
+       "$lookup": {
+        "from": "orders",
+        "localField": "_id",
+        "foreignField": "customerId",
+        "as": "orders"
+       }
+      },
+      {
+       "$project": {
+        "name": 1,
+        "orders.total": 1
+       }
+      }
+     ]
+    },
+    {
+     "aggregate": "customers",
+     "pipeline": [
+      {
+       "$match": {
+        "_id": {
+         "$in": [
+          43,
+          1762,
+          1591
+         ]
+        }
+       }
+      },
+      {
+       "$lookup": {
+        "from": "orders",
+        "localField": "_id",
+        "foreignField": "customerId",
+        "as": "orders"
+       }
+      },
+      {
+       "$project": {
+        "name": 1,
+        "orders.total": 1
+       }
+      }
+     ]
+    },
+    {
+     "aggregate": "customers",
+     "pipeline": [
+      {
+       "$match": {
+        "_id": {
+         "$in": [
+          24,
+          838,
+          1528
+         ]
+        }
+       }
+      },
+      {
+       "$lookup": {
+        "from": "orders",
+        "localField": "_id",
+        "foreignField": "customerId",
+        "as": "orders"
+       }
+      },
+      {
+       "$project": {
+        "name": 1,
+        "orders.total": 1
+       }
+      }
+     ]
+    },
+    {
+     "aggregate": "customers",
+     "pipeline": [
+      {
+       "$match": {
+        "_id": {
+         "$in": [
+          1784,
+          1604,
+          945
+         ]
+        }
+       }
+      },
+      {
+       "$lookup": {
+        "from": "orders",
+        "localField": "_id",
+        "foreignField": "customerId",
+        "as": "orders"
+       }
+      },
+      {
+       "$project": {
+        "name": 1,
+        "orders.total": 1
+       }
+      }
+     ]
+    },
+    {
+     "aggregate": "customers",
+     "pipeline": [
+      {
+       "$match": {
+        "_id": {
+         "$in": [
+          1816,
+          1597,
+          559
+         ]
+        }
+       }
+      },
+      {
+       "$lookup": {
+        "from": "orders",
+        "localField": "_id",
+        "foreignField": "customerId",
+        "as": "orders"
+       }
+      },
+      {
+       "$project": {
+        "name": 1,
+        "orders.total": 1
+       }
+      }
+     ]
+    },
+    {
+     "aggregate": "customers",
+     "pipeline": [
+      {
+       "$match": {
+        "_id": {
+         "$in": [
+          282,
+          1642,
+          1972
+         ]
+        }
+       }
+      },
+      {
+       "$lookup": {
+        "from": "orders",
+        "localField": "_id",
+        "foreignField": "customerId",
+        "as": "orders"
+       }
+      },
+      {
+       "$project": {
+        "name": 1,
+        "orders.total": 1
+       }
+      }
+     ]
+    },
+    {
+     "aggregate": "customers",
+     "pipeline": [
+      {
+       "$match": {
+        "_id": {
+         "$in": [
+          1776,
+          246,
+          51
+         ]
+        }
+       }
+      },
+      {
+       "$lookup": {
+        "from": "orders",
+        "localField": "_id",
+        "foreignField": "customerId",
+        "as": "orders"
+       }
+      },
+      {
+       "$project": {
+        "name": 1,
+        "orders.total": 1
+       }
+      }
+     ]
+    },
+    {
+     "aggregate": "customers",
+     "pipeline": [
+      {
+       "$match": {
+        "_id": {
+         "$in": [
+          1426,
+          340,
+          266
+         ]
+        }
+       }
+      },
+      {
+       "$lookup": {
+        "from": "orders",
+        "localField": "_id",
+        "foreignField": "customerId",
+        "as": "orders"
+       }
+      },
+      {
+       "$project": {
+        "name": 1,
+        "orders.total": 1
+       }
+      }
+     ]
+    },
+    {
+     "aggregate": "customers",
+     "pipeline": [
+      {
+       "$match": {
+        "_id": {
+         "$in": [
+          481,
+          312,
+          1492
+         ]
+        }
+       }
+      },
+      {
+       "$lookup": {
+        "from": "orders",
+        "localField": "_id",
+        "foreignField": "customerId",
+        "as": "orders"
+       }
+      },
+      {
+       "$project": {
+        "name": 1,
+        "orders.total": 1
+       }
+      }
+     ]
+    },
+    {
+     "aggregate": "customers",
+     "pipeline": [
+      {
+       "$match": {
+        "_id": {
+         "$in": [
+          1157,
+          540,
+          407
+         ]
+        }
+       }
+      },
+      {
+       "$lookup": {
+        "from": "orders",
+        "localField": "_id",
+        "foreignField": "customerId",
+        "as": "orders"
+       }
+      },
+      {
+       "$project": {
+        "name": 1,
+        "orders.total": 1
+       }
+      }
+     ]
+    },
+    {
+     "aggregate": "customers",
+     "pipeline": [
+      {
+       "$match": {
+        "_id": {
+         "$in": [
+          491,
+          190,
+          54
+         ]
+        }
+       }
+      },
+      {
+       "$lookup": {
+        "from": "orders",
+        "localField": "_id",
+        "foreignField": "customerId",
+        "as": "orders"
+       }
+      },
+      {
+       "$project": {
+        "name": 1,
+        "orders.total": 1
+       }
+      }
+     ]
+    },
+    {
+     "aggregate": "customers",
+     "pipeline": [
+      {
+       "$match": {
+        "_id": {
+         "$in": [
+          1239,
+          1176,
+          1063
+         ]
+        }
+       }
+      },
+      {
+       "$lookup": {
+        "from": "orders",
+        "localField": "_id",
+        "foreignField": "customerId",
+        "as": "orders"
+       }
+      },
+      {
+       "$project": {
+        "name": 1,
+        "orders.total": 1
+       }
+      }
+     ]
+    },
+    {
+     "aggregate": "customers",
+     "pipeline": [
+      {
+       "$match": {
+        "_id": {
+         "$in": [
+          1,
+          1794,
+          163
+         ]
+        }
+       }
+      },
+      {
+       "$lookup": {
+        "from": "orders",
+        "localField": "_id",
+        "foreignField": "customerId",
+        "as": "orders"
+       }
+      },
+      {
+       "$project": {
+        "name": 1,
+        "orders.total": 1
+       }
+      }
+     ]
+    },
+    {
+     "aggregate": "customers",
+     "pipeline": [
+      {
+       "$match": {
+        "_id": {
+         "$in": [
+          1654,
+          269,
+          543
+         ]
+        }
+       }
+      },
+      {
+       "$lookup": {
+        "from": "orders",
+        "localField": "_id",
+        "foreignField": "customerId",
+        "as": "orders"
+       }
+      },
+      {
+       "$project": {
+        "name": 1,
+        "orders.total": 1
+       }
+      }
+     ]
+    },
+    {
+     "aggregate": "customers",
+     "pipeline": [
+      {
+       "$match": {
+        "_id": {
+         "$in": [
+          556,
+          1390,
+          1447
+         ]
+        }
+       }
+      },
+      {
+       "$lookup": {
+        "from": "orders",
+        "localField": "_id",
+        "foreignField": "customerId",
+        "as": "orders"
+       }
+      },
+      {
+       "$project": {
+        "name": 1,
+        "orders.total": 1
+       }
+      }
+     ]
+    },
+    {
+     "aggregate": "customers",
+     "pipeline": [
+      {
+       "$match": {
+        "_id": {
+         "$in": [
+          1000,
+          685,
+          511
+         ]
+        }
+       }
+      },
+      {
+       "$lookup": {
+        "from": "orders",
+        "localField": "_id",
+        "foreignField": "customerId",
+        "as": "orders"
+       }
+      },
+      {
+       "$project": {
+        "name": 1,
+        "orders.total": 1
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "shape": {
+    "shape_id": "c7093ae48b6e65e9",
+    "ns": "dl_s13.products",
+    "command_name": "aggregate",
+    "filter": {},
+    "sort": [],
+    "projection": [],
+    "pipeline": [
+     {
+      "$match": {
+       "category": "?str"
+      }
+     },
+     {
+      "$group": {
+       "_id": "$brand",
+       "n": {
+        "$sum": "?num"
+       }
+      }
+     }
+    ],
+    "server_hashes": [
+     "AE1769AAF1E1D2FC45FD90176A8F891D102369350AC7DAA9FFE359AEC1F51481"
+    ]
+   },
+   "count": 39,
+   "p50_ms": 1.445,
+   "p95_ms": 1.914,
+   "max_ms": 3.521,
+   "total_ms": 58.222,
+   "keys_examined": 39167,
+   "docs_examined": 39167,
+   "n_returned": 312,
+   "plans": {
+    "IXSCAN { category: 1, price: 1 }": 39
+   },
+   "sort_stage_count": 0,
+   "used_disk_count": 0,
+   "samples": [
+    {
+     "aggregate": "products",
+     "pipeline": [
+      {
+       "$match": {
+        "category": "shoes"
+       }
+      },
+      {
+       "$group": {
+        "_id": "$brand",
+        "n": {
+         "$sum": 1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "aggregate": "products",
+     "pipeline": [
+      {
+       "$match": {
+        "category": "garden"
+       }
+      },
+      {
+       "$group": {
+        "_id": "$brand",
+        "n": {
+         "$sum": 1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "aggregate": "products",
+     "pipeline": [
+      {
+       "$match": {
+        "category": "cameras"
+       }
+      },
+      {
+       "$group": {
+        "_id": "$brand",
+        "n": {
+         "$sum": 1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "aggregate": "products",
+     "pipeline": [
+      {
+       "$match": {
+        "category": "gaming"
+       }
+      },
+      {
+       "$group": {
+        "_id": "$brand",
+        "n": {
+         "$sum": 1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "aggregate": "products",
+     "pipeline": [
+      {
+       "$match": {
+        "category": "sports"
+       }
+      },
+      {
+       "$group": {
+        "_id": "$brand",
+        "n": {
+         "$sum": 1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "aggregate": "products",
+     "pipeline": [
+      {
+       "$match": {
+        "category": "shoes"
+       }
+      },
+      {
+       "$group": {
+        "_id": "$brand",
+        "n": {
+         "$sum": 1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "aggregate": "products",
+     "pipeline": [
+      {
+       "$match": {
+        "category": "laptops"
+       }
+      },
+      {
+       "$group": {
+        "_id": "$brand",
+        "n": {
+         "$sum": 1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "aggregate": "products",
+     "pipeline": [
+      {
+       "$match": {
+        "category": "office"
+       }
+      },
+      {
+       "$group": {
+        "_id": "$brand",
+        "n": {
+         "$sum": 1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "aggregate": "products",
+     "pipeline": [
+      {
+       "$match": {
+        "category": "auto"
+       }
+      },
+      {
+       "$group": {
+        "_id": "$brand",
+        "n": {
+         "$sum": 1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "aggregate": "products",
+     "pipeline": [
+      {
+       "$match": {
+        "category": "home"
+       }
+      },
+      {
+       "$group": {
+        "_id": "$brand",
+        "n": {
+         "$sum": 1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "aggregate": "products",
+     "pipeline": [
+      {
+       "$match": {
+        "category": "garden"
+       }
+      },
+      {
+       "$group": {
+        "_id": "$brand",
+        "n": {
+         "$sum": 1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "aggregate": "products",
+     "pipeline": [
+      {
+       "$match": {
+        "category": "phones"
+       }
+      },
+      {
+       "$group": {
+        "_id": "$brand",
+        "n": {
+         "$sum": 1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "aggregate": "products",
+     "pipeline": [
+      {
+       "$match": {
+        "category": "pets"
+       }
+      },
+      {
+       "$group": {
+        "_id": "$brand",
+        "n": {
+         "$sum": 1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "aggregate": "products",
+     "pipeline": [
+      {
+       "$match": {
+        "category": "phones"
+       }
+      },
+      {
+       "$group": {
+        "_id": "$brand",
+        "n": {
+         "$sum": 1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "aggregate": "products",
+     "pipeline": [
+      {
+       "$match": {
+        "category": "music"
+       }
+      },
+      {
+       "$group": {
+        "_id": "$brand",
+        "n": {
+         "$sum": 1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "aggregate": "products",
+     "pipeline": [
+      {
+       "$match": {
+        "category": "cameras"
+       }
+      },
+      {
+       "$group": {
+        "_id": "$brand",
+        "n": {
+         "$sum": 1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "aggregate": "products",
+     "pipeline": [
+      {
+       "$match": {
+        "category": "books"
+       }
+      },
+      {
+       "$group": {
+        "_id": "$brand",
+        "n": {
+         "$sum": 1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "aggregate": "products",
+     "pipeline": [
+      {
+       "$match": {
+        "category": "tools"
+       }
+      },
+      {
+       "$group": {
+        "_id": "$brand",
+        "n": {
+         "$sum": 1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "aggregate": "products",
+     "pipeline": [
+      {
+       "$match": {
+        "category": "pets"
+       }
+      },
+      {
+       "$group": {
+        "_id": "$brand",
+        "n": {
+         "$sum": 1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "aggregate": "products",
+     "pipeline": [
+      {
+       "$match": {
+        "category": "shoes"
+       }
+      },
+      {
+       "$group": {
+        "_id": "$brand",
+        "n": {
+         "$sum": 1
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "shape": {
+    "shape_id": "224651c39ca4bb8a",
+    "ns": "dl_s03.orders",
+    "command_name": "find",
+    "filter": {
+     "customerId": "?num"
+    },
+    "sort": [],
+    "projection": [],
+    "pipeline": null,
+    "server_hashes": [
+     "DC2DB62751D406301E8A9E91246E3DF8D74C445D1B3E526D81469675BBB277B7"
+    ]
+   },
+   "count": 300,
+   "p50_ms": 0.16,
+   "p95_ms": 0.26,
+   "max_ms": 1.769,
+   "total_ms": 52.992,
+   "keys_examined": 7666,
+   "docs_examined": 7666,
+   "n_returned": 7666,
+   "plans": {
+    "IXSCAN { customerId: 1 }": 300
+   },
+   "sort_stage_count": 0,
+   "used_disk_count": 0,
+   "samples": [
+    {
+     "find": "orders",
+     "filter": {
+      "customerId": 744
+     }
+    },
+    {
+     "find": "orders",
+     "filter": {
+      "customerId": 947
+     }
+    },
+    {
+     "find": "orders",
+     "filter": {
+      "customerId": 43
+     }
+    },
+    {
+     "find": "orders",
+     "filter": {
+      "customerId": 544
+     }
+    },
+    {
+     "find": "orders",
+     "filter": {
+      "customerId": 321
+     }
+    },
+    {
+     "find": "orders",
+     "filter": {
+      "customerId": 555
+     }
+    },
+    {
+     "find": "orders",
+     "filter": {
+      "customerId": 1662
+     }
+    },
+    {
+     "find": "orders",
+     "filter": {
+      "customerId": 681
+     }
+    },
+    {
+     "find": "orders",
+     "filter": {
+      "customerId": 1422
+     }
+    },
+    {
+     "find": "orders",
+     "filter": {
+      "customerId": 474
+     }
+    },
+    {
+     "find": "orders",
+     "filter": {
+      "customerId": 455
+     }
+    },
+    {
+     "find": "orders",
+     "filter": {
+      "customerId": 1328
+     }
+    },
+    {
+     "find": "orders",
+     "filter": {
+      "customerId": 1894
+     }
+    },
+    {
+     "find": "orders",
+     "filter": {
+      "customerId": 690
+     }
+    },
+    {
+     "find": "orders",
+     "filter": {
+      "customerId": 1428
+     }
+    },
+    {
+     "find": "orders",
+     "filter": {
+      "customerId": 1900
+     }
+    },
+    {
+     "find": "orders",
+     "filter": {
+      "customerId": 693
+     }
+    },
+    {
+     "find": "orders",
+     "filter": {
+      "customerId": 1024
+     }
+    },
+    {
+     "find": "orders",
+     "filter": {
+      "customerId": 1958
+     }
+    },
+    {
+     "find": "orders",
+     "filter": {
+      "customerId": 880
+     }
+    }
+   ]
+  },
+  {
+   "shape": {
+    "shape_id": "294dd3cc93a03014",
+    "ns": "dl_s02.orders",
+    "command_name": "find",
+    "filter": {
+     "status": "?str"
+    },
+    "sort": [
+     [
+      "createdAt",
+      -1
+     ]
+    ],
+    "projection": [],
+    "pipeline": null,
+    "server_hashes": [
+     "0C4A6B1159BC2265C3C53A61B24DCB697E29E6356E917ED92FBFA28CDE632F4C"
+    ]
+   },
+   "count": 300,
+   "p50_ms": 0.115,
+   "p95_ms": 0.161,
+   "max_ms": 1.186,
+   "total_ms": 37.161,
+   "keys_examined": 6000,
+   "docs_examined": 6000,
+   "n_returned": 6000,
+   "plans": {
+    "IXSCAN { status: 1, createdAt: -1 }": 300
+   },
+   "sort_stage_count": 0,
+   "used_disk_count": 0,
+   "samples": [
+    {
+     "find": "orders",
+     "filter": {
+      "status": "new"
+     },
+     "sort": {
+      "createdAt": -1
+     },
+     "limit": 20
+    },
+    {
+     "find": "orders",
+     "filter": {
+      "status": "new"
+     },
+     "sort": {
+      "createdAt": -1
+     },
+     "limit": 20
+    },
+    {
+     "find": "orders",
+     "filter": {
+      "status": "cancelled"
+     },
+     "sort": {
+      "createdAt": -1
+     },
+     "limit": 20
+    },
+    {
+     "find": "orders",
+     "filter": {
+      "status": "paid"
+     },
+     "sort": {
+      "createdAt": -1
+     },
+     "limit": 20
+    },
+    {
+     "find": "orders",
+     "filter": {
+      "status": "paid"
+     },
+     "sort": {
+      "createdAt": -1
+     },
+     "limit": 20
+    },
+    {
+     "find": "orders",
+     "filter": {
+      "status": "new"
+     },
+     "sort": {
+      "createdAt": -1
+     },
+     "limit": 20
+    },
+    {
+     "find": "orders",
+     "filter": {
+      "status": "new"
+     },
+     "sort": {
+      "createdAt": -1
+     },
+     "limit": 20
+    },
+    {
+     "find": "orders",
+     "filter": {
+      "status": "shipped"
+     },
+     "sort": {
+      "createdAt": -1
+     },
+     "limit": 20
+    },
+    {
+     "find": "orders",
+     "filter": {
+      "status": "new"
+     },
+     "sort": {
+      "createdAt": -1
+     },
+     "limit": 20
+    },
+    {
+     "find": "orders",
+     "filter": {
+      "status": "cancelled"
+     },
+     "sort": {
+      "createdAt": -1
+     },
+     "limit": 20
+    },
+    {
+     "find": "orders",
+     "filter": {
+      "status": "new"
+     },
+     "sort": {
+      "createdAt": -1
+     },
+     "limit": 20
+    },
+    {
+     "find": "orders",
+     "filter": {
+      "status": "shipped"
+     },
+     "sort": {
+      "createdAt": -1
+     },
+     "limit": 20
+    },
+    {
+     "find": "orders",
+     "filter": {
+      "status": "new"
+     },
+     "sort": {
+      "createdAt": -1
+     },
+     "limit": 20
+    },
+    {
+     "find": "orders",
+     "filter": {
+      "status": "shipped"
+     },
+     "sort": {
+      "createdAt": -1
+     },
+     "limit": 20
+    },
+    {
+     "find": "orders",
+     "filter": {
+      "status": "new"
+     },
+     "sort": {
+      "createdAt": -1
+     },
+     "limit": 20
+    },
+    {
+     "find": "orders",
+     "filter": {
+      "status": "paid"
+     },
+     "sort": {
+      "createdAt": -1
+     },
+     "limit": 20
+    },
+    {
+     "find": "orders",
+     "filter": {
+      "status": "shipped"
+     },
+     "sort": {
+      "createdAt": -1
+     },
+     "limit": 20
+    },
+    {
+     "find": "orders",
+     "filter": {
+      "status": "paid"
+     },
+     "sort": {
+      "createdAt": -1
+     },
+     "limit": 20
+    },
+    {
+     "find": "orders",
+     "filter": {
+      "status": "paid"
+     },
+     "sort": {
+      "createdAt": -1
+     },
+     "limit": 20
+    },
+    {
+     "find": "orders",
+     "filter": {
+      "status": "new"
+     },
+     "sort": {
+      "createdAt": -1
+     },
+     "limit": 20
+    }
+   ]
+  },
+  {
+   "shape": {
+    "shape_id": "bc31d481f9fcd699",
+    "ns": "dl_s04.posts",
+    "command_name": "update",
+    "filter": {
+     "_id": "?num"
+    },
+    "sort": [],
+    "projection": [],
+    "pipeline": null,
+    "server_hashes": []
+   },
+   "count": 164,
+   "p50_ms": 0.117,
+   "p95_ms": 0.667,
+   "max_ms": 5.459,
+   "total_ms": 33.592,
+   "keys_examined": 164,
+   "docs_examined": 164,
+   "n_returned": 163,
+   "plans": {
+    "EXPRESS_IXSCAN { _id: 1 },EXPRESS_UPDATE": 164
+   },
+   "sort_stage_count": 0,
+   "used_disk_count": 0,
+   "samples": [
+    {
+     "q": {
+      "_id": 770
+     },
+     "u": {
+      "$push": {
+       "comments": {
+        "u": 63,
+        "t": "+1",
+        "likes": 0
+       }
+      }
+     },
+     "multi": false,
+     "upsert": false
+    },
+    {
+     "q": {
+      "_id": 1051
+     },
+     "u": {
+      "$push": {
+       "comments": {
+        "u": 6940,
+        "t": "+1",
+        "likes": 0
+       }
+      }
+     },
+     "multi": false,
+     "upsert": false
+    },
+    {
+     "q": {
+      "_id": 1714
+     },
+     "u": {
+      "$push": {
+       "comments": {
+        "u": 2904,
+        "t": "+1",
+        "likes": 0
+       }
+      }
+     },
+     "multi": false,
+     "upsert": false
+    },
+    {
+     "q": {
+      "_id": 1630
+     },
+     "u": {
+      "$push": {
+       "comments": {
+        "u": 7304,
+        "t": "+1",
+        "likes": 0
+       }
+      }
+     },
+     "multi": false,
+     "upsert": false
+    },
+    {
+     "q": {
+      "_id": 904
+     },
+     "u": {
+      "$push": {
+       "comments": {
+        "u": 1775,
+        "t": "+1",
+        "likes": 0
+       }
+      }
+     },
+     "multi": false,
+     "upsert": false
+    },
+    {
+     "q": {
+      "_id": 470
+     },
+     "u": {
+      "$push": {
+       "comments": {
+        "u": 5421,
+        "t": "+1",
+        "likes": 0
+       }
+      }
+     },
+     "multi": false,
+     "upsert": false
+    },
+    {
+     "q": {
+      "_id": 810
+     },
+     "u": {
+      "$push": {
+       "comments": {
+        "u": 5332,
+        "t": "+1",
+        "likes": 0
+       }
+      }
+     },
+     "multi": false,
+     "upsert": false
+    },
+    {
+     "q": {
+      "_id": 241
+     },
+     "u": {
+      "$push": {
+       "comments": {
+        "u": 8109,
+        "t": "+1",
+        "likes": 0
+       }
+      }
+     },
+     "multi": false,
+     "upsert": false
+    },
+    {
+     "q": {
+      "_id": 1368
+     },
+     "u": {
+      "$push": {
+       "comments": {
+        "u": 4969,
+        "t": "+1",
+        "likes": 0
+       }
+      }
+     },
+     "multi": false,
+     "upsert": false
+    },
+    {
+     "q": {
+      "_id": 930
+     },
+     "u": {
+      "$push": {
+       "comments": {
+        "u": 8162,
+        "t": "+1",
+        "likes": 0
+       }
+      }
+     },
+     "multi": false,
+     "upsert": false
+    },
+    {
+     "q": {
+      "_id": 1744
+     },
+     "u": {
+      "$push": {
+       "comments": {
+        "u": 5002,
+        "t": "+1",
+        "likes": 0
+       }
+      }
+     },
+     "multi": false,
+     "upsert": false
+    },
+    {
+     "q": {
+      "_id": 1069
+     },
+     "u": {
+      "$push": {
+       "comments": {
+        "u": 6917,
+        "t": "+1",
+        "likes": 0
+       }
+      }
+     },
+     "multi": false,
+     "upsert": false
+    },
+    {
+     "q": {
+      "_id": 688
+     },
+     "u": {
+      "$push": {
+       "comments": {
+        "u": 3488,
+        "t": "+1",
+        "likes": 0
+       }
+      }
+     },
+     "multi": false,
+     "upsert": false
+    },
+    {
+     "q": {
+      "_id": 1793
+     },
+     "u": {
+      "$push": {
+       "comments": {
+        "u": 9297,
+        "t": "+1",
+        "likes": 0
+       }
+      }
+     },
+     "multi": false,
+     "upsert": false
+    },
+    {
+     "q": {
+      "_id": 47
+     },
+     "u": {
+      "$push": {
+       "comments": {
+        "u": 7478,
+        "t": "+1",
+        "likes": 0
+       }
+      }
+     },
+     "multi": false,
+     "upsert": false
+    },
+    {
+     "q": {
+      "_id": 1912
+     },
+     "u": {
+      "$push": {
+       "comments": {
+        "u": 5232,
+        "t": "+1",
+        "likes": 0
+       }
+      }
+     },
+     "multi": false,
+     "upsert": false
+    },
+    {
+     "q": {
+      "_id": 110
+     },
+     "u": {
+      "$push": {
+       "comments": {
+        "u": 3571,
+        "t": "+1",
+        "likes": 0
+       }
+      }
+     },
+     "multi": false,
+     "upsert": false
+    },
+    {
+     "q": {
+      "_id": 1464
+     },
+     "u": {
+      "$push": {
+       "comments": {
+        "u": 337,
+        "t": "+1",
+        "likes": 0
+       }
+      }
+     },
+     "multi": false,
+     "upsert": false
+    },
+    {
+     "q": {
+      "_id": 899
+     },
+     "u": {
+      "$push": {
+       "comments": {
+        "u": 6330,
+        "t": "+1",
+        "likes": 0
+       }
+      }
+     },
+     "multi": false,
+     "upsert": false
+    },
+    {
+     "q": {
+      "_id": 638
+     },
+     "u": {
+      "$push": {
+       "comments": {
+        "u": 2443,
+        "t": "+1",
+        "likes": 0
+       }
+      }
+     },
+     "multi": false,
+     "upsert": false
+    }
+   ]
+  },
+  {
+   "shape": {
+    "shape_id": "2bc54508bacb966a",
+    "ns": "dl_s12.orders",
+    "command_name": "find",
+    "filter": {
+     "customerId": "?num"
+    },
+    "sort": [
+     [
+      "createdAt",
+      -1
+     ]
+    ],
+    "projection": [],
+    "pipeline": null,
+    "server_hashes": [
+     "62A2B96E9CC75D340D4725EADED8C2BD54B32CDA73C00F0A977CA69B67AA6165"
+    ]
+   },
+   "count": 211,
+   "p50_ms": 0.14,
+   "p95_ms": 0.202,
+   "max_ms": 0.824,
+   "total_ms": 32.927,
+   "keys_examined": 4140,
+   "docs_examined": 4140,
+   "n_returned": 4140,
+   "plans": {
+    "IXSCAN { customerId: 1, createdAt: -1 }": 211
+   },
+   "sort_stage_count": 0,
+   "used_disk_count": 0,
+   "samples": [
+    {
+     "find": "orders",
+     "filter": {
+      "customerId": 526
+     },
+     "sort": {
+      "createdAt": -1
+     },
+     "limit": 20
+    },
+    {
+     "find": "orders",
+     "filter": {
+      "customerId": 406
+     },
+     "sort": {
+      "createdAt": -1
+     },
+     "limit": 20
+    },
+    {
+     "find": "orders",
+     "filter": {
+      "customerId": 1207
+     },
+     "sort": {
+      "createdAt": -1
+     },
+     "limit": 20
+    },
+    {
+     "find": "orders",
+     "filter": {
+      "customerId": 1751
+     },
+     "sort": {
+      "createdAt": -1
+     },
+     "limit": 20
+    },
+    {
+     "find": "orders",
+     "filter": {
+      "customerId": 1679
+     },
+     "sort": {
+      "createdAt": -1
+     },
+     "limit": 20
+    },
+    {
+     "find": "orders",
+     "filter": {
+      "customerId": 1841
+     },
+     "sort": {
+      "createdAt": -1
+     },
+     "limit": 20
+    },
+    {
+     "find": "orders",
+     "filter": {
+      "customerId": 370
+     },
+     "sort": {
+      "createdAt": -1
+     },
+     "limit": 20
+    },
+    {
+     "find": "orders",
+     "filter": {
+      "customerId": 1192
+     },
+     "sort": {
+      "createdAt": -1
+     },
+     "limit": 20
+    },
+    {
+     "find": "orders",
+     "filter": {
+      "customerId": 78
+     },
+     "sort": {
+      "createdAt": -1
+     },
+     "limit": 20
+    },
+    {
+     "find": "orders",
+     "filter": {
+      "customerId": 1246
+     },
+     "sort": {
+      "createdAt": -1
+     },
+     "limit": 20
+    },
+    {
+     "find": "orders",
+     "filter": {
+      "customerId": 275
+     },
+     "sort": {
+      "createdAt": -1
+     },
+     "limit": 20
+    },
+    {
+     "find": "orders",
+     "filter": {
+      "customerId": 264
+     },
+     "sort": {
+      "createdAt": -1
+     },
+     "limit": 20
+    },
+    {
+     "find": "orders",
+     "filter": {
+      "customerId": 1161
+     },
+     "sort": {
+      "createdAt": -1
+     },
+     "limit": 20
+    },
+    {
+     "find": "orders",
+     "filter": {
+      "customerId": 443
+     },
+     "sort": {
+      "createdAt": -1
+     },
+     "limit": 20
+    },
+    {
+     "find": "orders",
+     "filter": {
+      "customerId": 113
+     },
+     "sort": {
+      "createdAt": -1
+     },
+     "limit": 20
+    },
+    {
+     "find": "orders",
+     "filter": {
+      "customerId": 1742
+     },
+     "sort": {
+      "createdAt": -1
+     },
+     "limit": 20
+    },
+    {
+     "find": "orders",
+     "filter": {
+      "customerId": 1530
+     },
+     "sort": {
+      "createdAt": -1
+     },
+     "limit": 20
+    },
+    {
+     "find": "orders",
+     "filter": {
+      "customerId": 1242
+     },
+     "sort": {
+      "createdAt": -1
+     },
+     "limit": 20
+    },
+    {
+     "find": "orders",
+     "filter": {
+      "customerId": 1771
+     },
+     "sort": {
+      "createdAt": -1
+     },
+     "limit": 20
+    },
+    {
+     "find": "orders",
+     "filter": {
+      "customerId": 212
+     },
+     "sort": {
+      "createdAt": -1
+     },
+     "limit": 20
+    }
+   ]
+  },
+  {
+   "shape": {
+    "shape_id": "60a7c02eac14e947",
+    "ns": "dl_s13.products",
+    "command_name": "find",
+    "filter": {
+     "category": "?str",
+     "price": {
+      "$lt": "?num"
+     }
+    },
+    "sort": [
+     [
+      "price",
+      1
+     ]
+    ],
+    "projection": [],
+    "pipeline": null,
+    "server_hashes": [
+     "852D67671E8810186F96F7A078CE8C51D0D8BFFBFB2F38E98B742416AA785FF9"
+    ]
+   },
+   "count": 97,
+   "p50_ms": 0.155,
+   "p95_ms": 0.238,
+   "max_ms": 2.702,
+   "total_ms": 18.665,
+   "keys_examined": 970,
+   "docs_examined": 970,
+   "n_returned": 970,
+   "plans": {
+    "IXSCAN { category: 1, price: 1 }": 97
+   },
+   "sort_stage_count": 0,
+   "used_disk_count": 0,
+   "samples": [
+    {
+     "find": "products",
+     "filter": {
+      "category": "sports",
+      "price": {
+       "$lt": 117.05819353294041
+      }
+     },
+     "sort": {
+      "price": 1
+     },
+     "limit": 10
+    },
+    {
+     "find": "products",
+     "filter": {
+      "category": "toys",
+      "price": {
+       "$lt": 70.3199515530643
+      }
+     },
+     "sort": {
+      "price": 1
+     },
+     "limit": 10
+    },
+    {
+     "find": "products",
+     "filter": {
+      "category": "music",
+      "price": {
+       "$lt": 25.984493512504358
+      }
+     },
+     "sort": {
+      "price": 1
+     },
+     "limit": 10
+    },
+    {
+     "find": "products",
+     "filter": {
+      "category": "auto",
+      "price": {
+       "$lt": 38.80350713304969
+      }
+     },
+     "sort": {
+      "price": 1
+     },
+     "limit": 10
+    },
+    {
+     "find": "products",
+     "filter": {
+      "category": "books",
+      "price": {
+       "$lt": 51.82116461630538
+      }
+     },
+     "sort": {
+      "price": 1
+     },
+     "limit": 10
+    },
+    {
+     "find": "products",
+     "filter": {
+      "category": "kitchen",
+      "price": {
+       "$lt": 70.1454938269735
+      }
+     },
+     "sort": {
+      "price": 1
+     },
+     "limit": 10
+    },
+    {
+     "find": "products",
+     "filter": {
+      "category": "kitchen",
+      "price": {
+       "$lt": 90.7623309282103
+      }
+     },
+     "sort": {
+      "price": 1
+     },
+     "limit": 10
+    },
+    {
+     "find": "products",
+     "filter": {
+      "category": "shoes",
+      "price": {
+       "$lt": 130.10792911606498
+      }
+     },
+     "sort": {
+      "price": 1
+     },
+     "limit": 10
+    },
+    {
+     "find": "products",
+     "filter": {
+      "category": "home",
+      "price": {
+       "$lt": 65.54027493637025
+      }
+     },
+     "sort": {
+      "price": 1
+     },
+     "limit": 10
+    },
+    {
+     "find": "products",
+     "filter": {
+      "category": "shoes",
+      "price": {
+       "$lt": 34.42451114212555
+      }
+     },
+     "sort": {
+      "price": 1
+     },
+     "limit": 10
+    },
+    {
+     "find": "products",
+     "filter": {
+      "category": "tools",
+      "price": {
+       "$lt": 95.54251227192968
+      }
+     },
+     "sort": {
+      "price": 1
+     },
+     "limit": 10
+    },
+    {
+     "find": "products",
+     "filter": {
+      "category": "audio",
+      "price": {
+       "$lt": 168.267522054084
+      }
+     },
+     "sort": {
+      "price": 1
+     },
+     "limit": 10
+    },
+    {
+     "find": "products",
+     "filter": {
+      "category": "home",
+      "price": {
+       "$lt": 84.00599853438563
+      }
+     },
+     "sort": {
+      "price": 1
+     },
+     "limit": 10
+    },
+    {
+     "find": "products",
+     "filter": {
+      "category": "garden",
+      "price": {
+       "$lt": 121.14725916605497
+      }
+     },
+     "sort": {
+      "price": 1
+     },
+     "limit": 10
+    },
+    {
+     "find": "products",
+     "filter": {
+      "category": "kitchen",
+      "price": {
+       "$lt": 140.46325749233145
+      }
+     },
+     "sort": {
+      "price": 1
+     },
+     "limit": 10
+    },
+    {
+     "find": "products",
+     "filter": {
+      "category": "cameras",
+      "price": {
+       "$lt": 111.49625058299804
+      }
+     },
+     "sort": {
+      "price": 1
+     },
+     "limit": 10
+    },
+    {
+     "find": "products",
+     "filter": {
+      "category": "music",
+      "price": {
+       "$lt": 49.64386950778173
+      }
+     },
+     "sort": {
+      "price": 1
+     },
+     "limit": 10
+    },
+    {
+     "find": "products",
+     "filter": {
+      "category": "shoes",
+      "price": {
+       "$lt": 188.1830622629452
+      }
+     },
+     "sort": {
+      "price": 1
+     },
+     "limit": 10
+    },
+    {
+     "find": "products",
+     "filter": {
+      "category": "auto",
+      "price": {
+       "$lt": 82.36797202749995
+      }
+     },
+     "sort": {
+      "price": 1
+     },
+     "limit": 10
+    },
+    {
+     "find": "products",
+     "filter": {
+      "category": "gaming",
+      "price": {
+       "$lt": 106.755493950057
+      }
+     },
+     "sort": {
+      "price": 1
+     },
+     "limit": 10
+    }
+   ]
+  },
+  {
+   "shape": {
+    "shape_id": "b56c1b86ffce42f0",
+    "ns": "dl_s08.reports",
+    "command_name": "find",
+    "filter": {
+     "customerId": "?num"
+    },
+    "sort": [],
+    "projection": [],
+    "pipeline": null,
+    "server_hashes": [
+     "FA518D534B77E57545B37FCBADDD92C7D3047A4A9AC8D0C573FB74CC66619230"
+    ]
+   },
+   "count": 150,
+   "p50_ms": 0.086,
+   "p95_ms": 0.143,
+   "max_ms": 1.124,
+   "total_ms": 15.296,
+   "keys_examined": 9,
+   "docs_examined": 9,
+   "n_returned": 9,
+   "plans": {
+    "IXSCAN { customerId: 1 }": 150
+   },
+   "sort_stage_count": 0,
+   "used_disk_count": 0,
+   "samples": [
+    {
+     "find": "reports",
+     "filter": {
+      "customerId": 1041
+     }
+    },
+    {
+     "find": "reports",
+     "filter": {
+      "customerId": 1779
+     }
+    },
+    {
+     "find": "reports",
+     "filter": {
+      "customerId": 54
+     }
+    },
+    {
+     "find": "reports",
+     "filter": {
+      "customerId": 326
+     }
+    },
+    {
+     "find": "reports",
+     "filter": {
+      "customerId": 282
+     }
+    },
+    {
+     "find": "reports",
+     "filter": {
+      "customerId": 1406
+     }
+    },
+    {
+     "find": "reports",
+     "filter": {
+      "customerId": 946
+     }
+    },
+    {
+     "find": "reports",
+     "filter": {
+      "customerId": 1708
+     }
+    },
+    {
+     "find": "reports",
+     "filter": {
+      "customerId": 517
+     }
+    },
+    {
+     "find": "reports",
+     "filter": {
+      "customerId": 1436
+     }
+    },
+    {
+     "find": "reports",
+     "filter": {
+      "customerId": 692
+     }
+    },
+    {
+     "find": "reports",
+     "filter": {
+      "customerId": 1461
+     }
+    },
+    {
+     "find": "reports",
+     "filter": {
+      "customerId": 1079
+     }
+    },
+    {
+     "find": "reports",
+     "filter": {
+      "customerId": 794
+     }
+    },
+    {
+     "find": "reports",
+     "filter": {
+      "customerId": 751
+     }
+    },
+    {
+     "find": "reports",
+     "filter": {
+      "customerId": 972
+     }
+    },
+    {
+     "find": "reports",
+     "filter": {
+      "customerId": 829
+     }
+    },
+    {
+     "find": "reports",
+     "filter": {
+      "customerId": 1622
+     }
+    },
+    {
+     "find": "reports",
+     "filter": {
+      "customerId": 452
+     }
+    },
+    {
+     "find": "reports",
+     "filter": {
+      "customerId": 1844
+     }
+    }
+   ]
+  },
+  {
+   "shape": {
+    "shape_id": "2f0b1ba474c70fd8",
+    "ns": "dl_s11.events",
+    "command_name": "find",
+    "filter": {
+     "deviceId": "?str"
+    },
+    "sort": [
+     [
+      "ts",
+      -1
+     ]
+    ],
+    "projection": [],
+    "pipeline": null,
+    "server_hashes": [
+     "EBF6FD136D96519DDBDB268DA783496CAC4E614199D3AFC1E9BC7F13F1F50BE5"
+    ]
+   },
+   "count": 120,
+   "p50_ms": 0.101,
+   "p95_ms": 0.151,
+   "max_ms": 0.196,
+   "total_ms": 12.989,
+   "keys_examined": 30,
+   "docs_examined": 30,
+   "n_returned": 30,
+   "plans": {
+    "IXSCAN { deviceId: 1, ts: -1 }": 120
+   },
+   "sort_stage_count": 0,
+   "used_disk_count": 0,
+   "samples": [
+    {
+     "find": "events",
+     "filter": {
+      "deviceId": "dev-0051"
+     },
+     "sort": {
+      "ts": -1
+     },
+     "limit": 10
+    },
+    {
+     "find": "events",
+     "filter": {
+      "deviceId": "dev-0468"
+     },
+     "sort": {
+      "ts": -1
+     },
+     "limit": 10
+    },
+    {
+     "find": "events",
+     "filter": {
+      "deviceId": "dev-0173"
+     },
+     "sort": {
+      "ts": -1
+     },
+     "limit": 10
+    },
+    {
+     "find": "events",
+     "filter": {
+      "deviceId": "dev-0589"
+     },
+     "sort": {
+      "ts": -1
+     },
+     "limit": 10
+    },
+    {
+     "find": "events",
+     "filter": {
+      "deviceId": "dev-0040"
+     },
+     "sort": {
+      "ts": -1
+     },
+     "limit": 10
+    },
+    {
+     "find": "events",
+     "filter": {
+      "deviceId": "dev-0141"
+     },
+     "sort": {
+      "ts": -1
+     },
+     "limit": 10
+    },
+    {
+     "find": "events",
+     "filter": {
+      "deviceId": "dev-0442"
+     },
+     "sort": {
+      "ts": -1
+     },
+     "limit": 10
+    },
+    {
+     "find": "events",
+     "filter": {
+      "deviceId": "dev-0188"
+     },
+     "sort": {
+      "ts": -1
+     },
+     "limit": 10
+    },
+    {
+     "find": "events",
+     "filter": {
+      "deviceId": "dev-0930"
+     },
+     "sort": {
+      "ts": -1
+     },
+     "limit": 10
+    },
+    {
+     "find": "events",
+     "filter": {
+      "deviceId": "dev-0497"
+     },
+     "sort": {
+      "ts": -1
+     },
+     "limit": 10
+    },
+    {
+     "find": "events",
+     "filter": {
+      "deviceId": "dev-0930"
+     },
+     "sort": {
+      "ts": -1
+     },
+     "limit": 10
+    },
+    {
+     "find": "events",
+     "filter": {
+      "deviceId": "dev-0605"
+     },
+     "sort": {
+      "ts": -1
+     },
+     "limit": 10
+    },
+    {
+     "find": "events",
+     "filter": {
+      "deviceId": "dev-0749"
+     },
+     "sort": {
+      "ts": -1
+     },
+     "limit": 10
+    },
+    {
+     "find": "events",
+     "filter": {
+      "deviceId": "dev-0484"
+     },
+     "sort": {
+      "ts": -1
+     },
+     "limit": 10
+    },
+    {
+     "find": "events",
+     "filter": {
+      "deviceId": "dev-0026"
+     },
+     "sort": {
+      "ts": -1
+     },
+     "limit": 10
+    },
+    {
+     "find": "events",
+     "filter": {
+      "deviceId": "dev-0682"
+     },
+     "sort": {
+      "ts": -1
+     },
+     "limit": 10
+    },
+    {
+     "find": "events",
+     "filter": {
+      "deviceId": "dev-0428"
+     },
+     "sort": {
+      "ts": -1
+     },
+     "limit": 10
+    },
+    {
+     "find": "events",
+     "filter": {
+      "deviceId": "dev-0817"
+     },
+     "sort": {
+      "ts": -1
+     },
+     "limit": 10
+    },
+    {
+     "find": "events",
+     "filter": {
+      "deviceId": "dev-0413"
+     },
+     "sort": {
+      "ts": -1
+     },
+     "limit": 10
+    },
+    {
+     "find": "events",
+     "filter": {
+      "deviceId": "dev-0499"
+     },
+     "sort": {
+      "ts": -1
+     },
+     "limit": 10
+    }
+   ]
+  },
+  {
+   "shape": {
+    "shape_id": "3fa231d83dc0690c",
+    "ns": "dl_s13.products",
+    "command_name": "find",
+    "filter": {
+     "sku": "?str"
+    },
+    "sort": [],
+    "projection": [],
+    "pipeline": null,
+    "server_hashes": [
+     "92838AB1F6C4A841984EAB8AED356B1C4BC8FE4269BB219DB79CBFB581378D24"
+    ]
+   },
+   "count": 164,
+   "p50_ms": 0.066,
+   "p95_ms": 0.104,
+   "max_ms": 0.787,
+   "total_ms": 11.933,
+   "keys_examined": 164,
+   "docs_examined": 164,
+   "n_returned": 164,
+   "plans": {
+    "EXPRESS_IXSCAN { sku: 1 }": 164
+   },
+   "sort_stage_count": 0,
+   "used_disk_count": 0,
+   "samples": [
+    {
+     "find": "products",
+     "filter": {
+      "sku": "SKU-008626"
+     }
+    },
+    {
+     "find": "products",
+     "filter": {
+      "sku": "SKU-009447"
+     }
+    },
+    {
+     "find": "products",
+     "filter": {
+      "sku": "SKU-018572"
+     }
+    },
+    {
+     "find": "products",
+     "filter": {
+      "sku": "SKU-010993"
+     }
+    },
+    {
+     "find": "products",
+     "filter": {
+      "sku": "SKU-003745"
+     }
+    },
+    {
+     "find": "products",
+     "filter": {
+      "sku": "SKU-006530"
+     }
+    },
+    {
+     "find": "products",
+     "filter": {
+      "sku": "SKU-012298"
+     }
+    },
+    {
+     "find": "products",
+     "filter": {
+      "sku": "SKU-000314"
+     }
+    },
+    {
+     "find": "products",
+     "filter": {
+      "sku": "SKU-000864"
+     }
+    },
+    {
+     "find": "products",
+     "filter": {
+      "sku": "SKU-017287"
+     }
+    },
+    {
+     "find": "products",
+     "filter": {
+      "sku": "SKU-011258"
+     }
+    },
+    {
+     "find": "products",
+     "filter": {
+      "sku": "SKU-005712"
+     }
+    },
+    {
+     "find": "products",
+     "filter": {
+      "sku": "SKU-009794"
+     }
+    },
+    {
+     "find": "products",
+     "filter": {
+      "sku": "SKU-009877"
+     }
+    },
+    {
+     "find": "products",
+     "filter": {
+      "sku": "SKU-004125"
+     }
+    },
+    {
+     "find": "products",
+     "filter": {
+      "sku": "SKU-001688"
+     }
+    },
+    {
+     "find": "products",
+     "filter": {
+      "sku": "SKU-006411"
+     }
+    },
+    {
+     "find": "products",
+     "filter": {
+      "sku": "SKU-018619"
+     }
+    },
+    {
+     "find": "products",
+     "filter": {
+      "sku": "SKU-007896"
+     }
+    },
+    {
+     "find": "products",
+     "filter": {
+      "sku": "SKU-000687"
+     }
+    }
+   ]
+  },
+  {
+   "shape": {
+    "shape_id": "211be113e76decb4",
+    "ns": "dl_s04.posts",
+    "command_name": "find",
+    "filter": {
+     "_id": "?num"
+    },
+    "sort": [],
+    "projection": [],
+    "pipeline": null,
+    "server_hashes": []
+   },
+   "count": 136,
+   "p50_ms": 0.054,
+   "p95_ms": 0.143,
+   "max_ms": 0.189,
+   "total_ms": 8.892,
+   "keys_examined": 136,
+   "docs_examined": 136,
+   "n_returned": 136,
+   "plans": {
+    "EXPRESS_IXSCAN { _id: 1 }": 136
+   },
+   "sort_stage_count": 0,
+   "used_disk_count": 0,
+   "samples": [
+    {
+     "find": "posts",
+     "filter": {
+      "_id": 747
+     }
+    },
+    {
+     "find": "posts",
+     "filter": {
+      "_id": 1395
+     }
+    },
+    {
+     "find": "posts",
+     "filter": {
+      "_id": 1299
+     }
+    },
+    {
+     "find": "posts",
+     "filter": {
+      "_id": 323
+     }
+    },
+    {
+     "find": "posts",
+     "filter": {
+      "_id": 964
+     }
+    },
+    {
+     "find": "posts",
+     "filter": {
+      "_id": 581
+     }
+    },
+    {
+     "find": "posts",
+     "filter": {
+      "_id": 367
+     }
+    },
+    {
+     "find": "posts",
+     "filter": {
+      "_id": 1882
+     }
+    },
+    {
+     "find": "posts",
+     "filter": {
+      "_id": 1558
+     }
+    },
+    {
+     "find": "posts",
+     "filter": {
+      "_id": 1612
+     }
+    },
+    {
+     "find": "posts",
+     "filter": {
+      "_id": 561
+     }
+    },
+    {
+     "find": "posts",
+     "filter": {
+      "_id": 780
+     }
+    },
+    {
+     "find": "posts",
+     "filter": {
+      "_id": 1605
+     }
+    },
+    {
+     "find": "posts",
+     "filter": {
+      "_id": 1489
+     }
+    },
+    {
+     "find": "posts",
+     "filter": {
+      "_id": 1232
+     }
+    },
+    {
+     "find": "posts",
+     "filter": {
+      "_id": 36
+     }
+    },
+    {
+     "find": "posts",
+     "filter": {
+      "_id": 1829
+     }
+    },
+    {
+     "find": "posts",
+     "filter": {
+      "_id": 1900
+     }
+    },
+    {
+     "find": "posts",
+     "filter": {
+      "_id": 1944
+     }
+    },
+    {
+     "find": "posts",
+     "filter": {
+      "_id": 1354
+     }
+    }
+   ]
+  },
+  {
+   "shape": {
+    "shape_id": "1ee79e2970005226",
+    "ns": "dl_s12.orders",
+    "command_name": "find",
+    "filter": {
+     "_id": "?num"
+    },
+    "sort": [],
+    "projection": [],
+    "pipeline": null,
+    "server_hashes": []
+   },
+   "count": 89,
+   "p50_ms": 0.05,
+   "p95_ms": 0.086,
+   "max_ms": 0.106,
+   "total_ms": 4.795,
+   "keys_examined": 89,
+   "docs_examined": 89,
+   "n_returned": 89,
+   "plans": {
+    "EXPRESS_IXSCAN { _id: 1 }": 89
+   },
+   "sort_stage_count": 0,
+   "used_disk_count": 0,
+   "samples": [
+    {
+     "find": "orders",
+     "filter": {
+      "_id": 40221
+     }
+    },
+    {
+     "find": "orders",
+     "filter": {
+      "_id": 34488
+     }
+    },
+    {
+     "find": "orders",
+     "filter": {
+      "_id": 21676
+     }
+    },
+    {
+     "find": "orders",
+     "filter": {
+      "_id": 34657
+     }
+    },
+    {
+     "find": "orders",
+     "filter": {
+      "_id": 28326
+     }
+    },
+    {
+     "find": "orders",
+     "filter": {
+      "_id": 12574
+     }
+    },
+    {
+     "find": "orders",
+     "filter": {
+      "_id": 18863
+     }
+    },
+    {
+     "find": "orders",
+     "filter": {
+      "_id": 25246
+     }
+    },
+    {
+     "find": "orders",
+     "filter": {
+      "_id": 34229
+     }
+    },
+    {
+     "find": "orders",
+     "filter": {
+      "_id": 9034
+     }
+    },
+    {
+     "find": "orders",
+     "filter": {
+      "_id": 6149
+     }
+    },
+    {
+     "find": "orders",
+     "filter": {
+      "_id": 7159
+     }
+    },
+    {
+     "find": "orders",
+     "filter": {
+      "_id": 1397
+     }
+    },
+    {
+     "find": "orders",
+     "filter": {
+      "_id": 9126
+     }
+    },
+    {
+     "find": "orders",
+     "filter": {
+      "_id": 28250
+     }
+    },
+    {
+     "find": "orders",
+     "filter": {
+      "_id": 49064
+     }
+    },
+    {
+     "find": "orders",
+     "filter": {
+      "_id": 39138
+     }
+    },
+    {
+     "find": "orders",
+     "filter": {
+      "_id": 39037
+     }
+    },
+    {
+     "find": "orders",
+     "filter": {
+      "_id": 11756
+     }
+    },
+    {
+     "find": "orders",
+     "filter": {
+      "_id": 9343
+     }
+    }
+   ]
+  }
+ ],
+ "findings": [
+  {
+   "finding_id": "DL002-b32f50c7",
+   "rule_id": "DL002",
+   "title": "Index examines far more than it returns",
+   "severity": "medium",
+   "impact": 0.1908,
+   "ns": "dl_s09.orders",
+   "shape_id": "c64eda6c6c447b1b",
+   "index_name": null,
+   "summary": "The index used (IXSCAN { status: 1 }) examines 255 entries per document returned.",
+   "evidence": {
+    "executions": 300,
+    "p50_ms": 12.81,
+    "p95_ms": 17.76,
+    "total_ms": 3338.4,
+    "share_of_query_time_pct": 19.1,
+    "avg_docs_examined": 12761.5,
+    "avg_keys_examined": 12761.5,
+    "avg_returned": 50.0,
+    "docs_examined_per_returned": 255.2,
+    "plan": "IXSCAN { status: 1 }"
+   },
+   "recommendation_ids": [
+    "R-bdd74dde"
+   ]
+  },
+  {
+   "finding_id": "DL003-e66539f6",
+   "rule_id": "DL003",
+   "title": "Blocking in-memory sort",
+   "severity": "medium",
+   "impact": 0.1908,
+   "ns": "dl_s09.orders",
+   "shape_id": "c64eda6c6c447b1b",
+   "index_name": null,
+   "summary": "100% of executions sort results in memory after examining 12761 index keys or documents on average; no index returns them in the requested order.",
+   "evidence": {
+    "executions": 300,
+    "p50_ms": 12.81,
+    "p95_ms": 17.76,
+    "total_ms": 3338.4,
+    "share_of_query_time_pct": 19.1,
+    "avg_docs_examined": 12761.5,
+    "avg_keys_examined": 12761.5,
+    "avg_returned": 50.0,
+    "docs_examined_per_returned": 255.2,
+    "plan": "IXSCAN { status: 1 }",
+    "sort_stage_share_pct": 100.0,
+    "spilled_to_disk": 0
+   },
+   "recommendation_ids": [
+    "R-bdd74dde"
+   ]
+  },
+  {
+   "finding_id": "DL001-72afe5df",
+   "rule_id": "DL001",
+   "title": "Collection scan on a frequent query",
+   "severity": "medium",
+   "impact": 0.1876,
+   "ns": "dl_s01.orders",
+   "shape_id": "77491eec4bd11986",
+   "index_name": null,
+   "summary": "This query shape reads every document of dl_s01.orders: on average 50000 documents examined to return 25.1.",
+   "evidence": {
+    "executions": 300,
+    "p50_ms": 10.23,
+    "p95_ms": 17.24,
+    "total_ms": 3283.4,
+    "share_of_query_time_pct": 18.8,
+    "avg_docs_examined": 50000.0,
+    "avg_keys_examined": 0.0,
+    "avg_returned": 25.1,
+    "docs_examined_per_returned": 1991.5,
+    "plan": "COLLSCAN"
+   },
+   "recommendation_ids": [
+    "R-06caad50"
+   ]
+  },
+  {
+   "finding_id": "DL002-4917a445",
+   "rule_id": "DL002",
+   "title": "Index examines far more than it returns",
+   "severity": "medium",
+   "impact": 0.1752,
+   "ns": "dl_s10.orders",
+   "shape_id": "92b9272224b30213",
+   "index_name": null,
+   "summary": "The index used (IXSCAN { status: 1, total: 1, createdAt: -1 }) examines 1061 entries per document returned.",
+   "evidence": {
+    "executions": 300,
+    "p50_ms": 9.63,
+    "p95_ms": 15.38,
+    "total_ms": 3065.6,
+    "share_of_query_time_pct": 17.5,
+    "avg_docs_examined": 20.0,
+    "avg_keys_examined": 21229.4,
+    "avg_returned": 20.0,
+    "docs_examined_per_returned": 1.0,
+    "plan": "IXSCAN { status: 1, total: 1, createdAt: -1 }"
+   },
+   "recommendation_ids": [
+    "R-16dae7a4"
+   ]
+  },
+  {
+   "finding_id": "DL003-05c96d24",
+   "rule_id": "DL003",
+   "title": "Blocking in-memory sort",
+   "severity": "medium",
+   "impact": 0.1752,
+   "ns": "dl_s10.orders",
+   "shape_id": "92b9272224b30213",
+   "index_name": null,
+   "summary": "100% of executions sort results in memory after examining 21229 index keys or documents on average; no index returns them in the requested order.",
+   "evidence": {
+    "executions": 300,
+    "p50_ms": 9.63,
+    "p95_ms": 15.38,
+    "total_ms": 3065.6,
+    "share_of_query_time_pct": 17.5,
+    "avg_docs_examined": 20.0,
+    "avg_keys_examined": 21229.4,
+    "avg_returned": 20.0,
+    "docs_examined_per_returned": 1.0,
+    "plan": "IXSCAN { status: 1, total: 1, createdAt: -1 }",
+    "sort_stage_share_pct": 100.0,
+    "spilled_to_disk": 0
+   },
+   "recommendation_ids": [
+    "R-16dae7a4"
+   ]
+  },
+  {
+   "finding_id": "DL002-1fbcae7c",
+   "rule_id": "DL002",
+   "title": "Index examines far more than it returns",
+   "severity": "medium",
+   "impact": 0.1663,
+   "ns": "dl_s06.products",
+   "shape_id": "ca3c2688262d0593",
+   "index_name": null,
+   "summary": "The index used (IXSCAN { name: 1 }) examines 12 entries per document returned.",
+   "evidence": {
+    "executions": 300,
+    "p50_ms": 8.92,
+    "p95_ms": 16.11,
+    "total_ms": 2909.6,
+    "share_of_query_time_pct": 16.6,
+    "avg_docs_examined": 1604.4,
+    "avg_keys_examined": 20000.0,
+    "avg_returned": 1604.4,
+    "docs_examined_per_returned": 1.0,
+    "plan": "IXSCAN { name: 1 }"
+   },
+   "recommendation_ids": []
+  },
+  {
+   "finding_id": "DL006-f36112d8",
+   "rule_id": "DL006",
+   "title": "Unanchored regular expression",
+   "severity": "medium",
+   "impact": 0.1663,
+   "ns": "dl_s06.products",
+   "shape_id": "ca3c2688262d0593",
+   "index_name": null,
+   "summary": "Filter on name uses a unanchored regex (/bottle/), so it examines 20000 entries per execution.",
+   "evidence": {
+    "field": "name",
+    "regex_kind": "unanchored",
+    "executions": 300,
+    "p95_ms": 16.11,
+    "share_of_query_time_pct": 16.6,
+    "avg_examined": 20000.0,
+    "plan": "IXSCAN { name: 1 }"
+   },
+   "recommendation_ids": [
+    "R-a82c391e"
+   ]
+  },
+  {
+   "finding_id": "DL002-94da6333",
+   "rule_id": "DL002",
+   "title": "Index examines far more than it returns",
+   "severity": "medium",
+   "impact": 0.1333,
+   "ns": "dl_s07.customers",
+   "shape_id": "8cdc5c9c28cf7062",
+   "index_name": null,
+   "summary": "The index used (IXSCAN { email: 1 }) examines 20000 entries per document returned.",
+   "evidence": {
+    "executions": 300,
+    "p50_ms": 7.55,
+    "p95_ms": 9.67,
+    "total_ms": 2332.6,
+    "share_of_query_time_pct": 13.3,
+    "avg_docs_examined": 1.0,
+    "avg_keys_examined": 20000.0,
+    "avg_returned": 1.0,
+    "docs_examined_per_returned": 1.0,
+    "plan": "IXSCAN { email: 1 }"
+   },
+   "recommendation_ids": []
+  },
+  {
+   "finding_id": "DL006-291806c6",
+   "rule_id": "DL006",
+   "title": "Case-insensitive regular expression",
+   "severity": "medium",
+   "impact": 0.1333,
+   "ns": "dl_s07.customers",
+   "shape_id": "8cdc5c9c28cf7062",
+   "index_name": null,
+   "summary": "Filter on email uses a case-insensitive regex (/^user11892@/i), so it examines 20000 entries per execution.",
+   "evidence": {
+    "field": "email",
+    "regex_kind": "case-insensitive",
+    "executions": 300,
+    "p95_ms": 9.67,
+    "share_of_query_time_pct": 13.3,
+    "avg_examined": 20000.0,
+    "plan": "IXSCAN { email: 1 }"
+   },
+   "recommendation_ids": [
+    "R-2a4ec527"
+   ]
+  },
+  {
+   "finding_id": "DL001-1ca45c83",
+   "rule_id": "DL001",
+   "title": "Collection scan on a frequent query",
+   "severity": "medium",
+   "impact": 0.1305,
+   "ns": "dl_s05.customers",
+   "shape_id": "6b5726fe8fc83189",
+   "index_name": null,
+   "summary": "This query shape reads every document of dl_s05.customers: on average 150003 documents examined to return 3.0.",
+   "evidence": {
+    "executions": 75,
+    "p50_ms": 29.43,
+    "p95_ms": 37.89,
+    "total_ms": 2283.2,
+    "share_of_query_time_pct": 13.0,
+    "avg_docs_examined": 150003.0,
+    "avg_keys_examined": 3.0,
+    "avg_returned": 3.0,
+    "docs_examined_per_returned": 50001.0,
+    "plan": "COLLSCAN, IXSCAN { _id: 1 }"
+   },
+   "recommendation_ids": []
+  },
+  {
+   "finding_id": "DL007-0bfce176",
+   "rule_id": "DL007",
+   "title": "$lookup without an index on the foreign field",
+   "severity": "medium",
+   "impact": 0.1305,
+   "ns": "dl_s05.customers",
+   "shape_id": "6b5726fe8fc83189",
+   "index_name": null,
+   "summary": "Each input document of this pipeline scans dl_s05.orders (50000 documents) because customerId is not indexed.",
+   "evidence": {
+    "executions": 75,
+    "p50_ms": 29.43,
+    "p95_ms": 37.89,
+    "total_ms": 2283.2,
+    "share_of_query_time_pct": 13.0,
+    "avg_docs_examined": 150003.0,
+    "avg_keys_examined": 3.0,
+    "avg_returned": 3.0,
+    "docs_examined_per_returned": 50001.0,
+    "plan": "COLLSCAN, IXSCAN { _id: 1 }",
+    "foreign_collection": "dl_s05.orders",
+    "foreign_collection_docs": 50000
+   },
+   "recommendation_ids": [
+    "R-d2cd5ba2"
+   ]
+  },
+  {
+   "finding_id": "DL008-771f29b1",
+   "rule_id": "DL008",
+   "title": "Unbounded array growth",
+   "severity": "medium",
+   "impact": 0.0024,
+   "ns": "dl_s04.posts",
+   "shape_id": null,
+   "index_name": null,
+   "summary": "Array comments reaches 3611 elements (P95 20) in sampled documents. Large, growing arrays make every update rewrite a bigger document and push documents toward the 16 MB limit.",
+   "evidence": {
+    "field": "comments",
+    "array_len_p50": 11.0,
+    "array_len_p95": 20.0,
+    "array_len_max": 3611,
+    "sampled_docs": 200,
+    "avg_doc_bytes": 7325
+   },
+   "recommendation_ids": [
+    "R-5e055218"
+   ]
+  },
+  {
+   "finding_id": "DL009-cfb21ac1",
+   "rule_id": "DL009",
+   "title": "Oversized documents",
+   "severity": "medium",
+   "impact": 0.0009,
+   "ns": "dl_s08.reports",
+   "shape_id": null,
+   "index_name": null,
+   "summary": "Documents in dl_s08.reports average 333 KB (P95 361 KB, max 364 KB). Every read of a document loads all of it into the cache, so fewer documents fit in memory.",
+   "evidence": {
+    "avg_doc_kb": 332.7,
+    "p95_doc_kb": 360.8,
+    "max_doc_kb": 364.0,
+    "collection_docs": 150,
+    "collection_size_mb": 48.7
+   },
+   "recommendation_ids": [
+    "R-bb777405"
+   ]
+  },
+  {
+   "finding_id": "DL010-a1a51578",
+   "rule_id": "DL010",
+   "title": "Monotonically increasing key (shard-key hot spot)",
+   "severity": "low",
+   "impact": 0.8333,
+   "ns": "dl_s11.events",
+   "shape_id": null,
+   "index_name": null,
+   "summary": "83% of operations on dl_s11.events are inserts and ts, seq only increase. As a range shard key, all new documents would land in the last chunk, so one shard would take every write.",
+   "evidence": {
+    "insert_share_pct": 83.3,
+    "inserts_observed": 600,
+    "monotonic_fields": "ts, seq",
+    "collection_docs": 600
+   },
+   "recommendation_ids": [
+    "R-beaff2d2"
+   ]
+  },
+  {
+   "finding_id": "DL004-9db28cf0",
+   "rule_id": "DL004",
+   "title": "Redundant prefix index",
+   "severity": "low",
+   "impact": 0.0,
+   "ns": "dl_s02.orders",
+   "shape_id": null,
+   "index_name": "status_1",
+   "summary": "Index status_1 { status: 1 } is a prefix of status_1_createdAt_-1 { status: 1, createdAt: -1 }, which can serve the same queries. Every write still pays to maintain both.",
+   "evidence": {
+    "redundant_index": "status_1",
+    "covering_index": "status_1_createdAt_-1",
+    "redundant_index_accesses": 0,
+    "collection_docs": 50000,
+    "indexes_on_collection": 3
+   },
+   "recommendation_ids": [
+    "R-789463b9"
+   ]
+  },
+  {
+   "finding_id": "DL005-8f234139",
+   "rule_id": "DL005",
+   "title": "Unused index",
+   "severity": "low",
+   "impact": 0.0,
+   "ns": "dl_s03.orders",
+   "shape_id": null,
+   "index_name": "couponCode_1",
+   "summary": "Index couponCode_1 { couponCode: 1 } has not been used by any query since 2026-12-08T23:19:54.095000, while 300 operations ran on this collection.",
+   "evidence": {
+    "index": "couponCode_1",
+    "accesses": 0,
+    "accesses_since": "2026-12-08T23:19:54.095000",
+    "observed_operations": 300,
+    "collection_docs": 50000
+   },
+   "recommendation_ids": [
+    "R-02fed71c"
+   ]
+  }
+ ],
+ "recommendations": [
+  {
+   "rec_id": "R-02fed71c",
+   "kind": "hide_index",
+   "ns": "dl_s03.orders",
+   "title": "Hide index couponCode_1 on dl_s03.orders, then drop it if nothing regresses",
+   "rationale": "No observed query uses it. Hiding keeps the index maintained but invisible to the query planner, so the change is reversible in one command (unhide) while you watch for regressions.",
+   "keys": null,
+   "index_name": "couponCode_1",
+   "alternatives": [],
+   "shape_ids": [],
+   "verifiable": true
+  },
+  {
+   "rec_id": "R-06caad50",
+   "kind": "create_index",
+   "ns": "dl_s01.orders",
+   "title": "Create index { customerId: 1 } on dl_s01.orders",
+   "rationale": "ESR order for equality on customerId: equality fields first, then the sort, then the range gives { customerId: 1 }.",
+   "keys": [
+    [
+     "customerId",
+     1
+    ]
+   ],
+   "index_name": "customerId_1",
+   "alternatives": [],
+   "shape_ids": [
+    "77491eec4bd11986"
+   ],
+   "verifiable": true
+  },
+  {
+   "rec_id": "R-16dae7a4",
+   "kind": "create_index",
+   "ns": "dl_s10.orders",
+   "title": "Create index { status: 1, createdAt: -1, total: 1 } on dl_s10.orders",
+   "rationale": "ESR order for equality on status; sort on createdAt desc; range on total: equality fields first, then the sort, then the range gives { status: 1, createdAt: -1, total: 1 }.",
+   "keys": [
+    [
+     "status",
+     1
+    ],
+    [
+     "createdAt",
+     -1
+    ],
+    [
+     "total",
+     1
+    ]
+   ],
+   "index_name": "status_1_createdAt_-1_total_1",
+   "alternatives": [
+    [
+     [
+      "status",
+      1
+     ],
+     [
+      "total",
+      1
+     ],
+     [
+      "createdAt",
+      -1
+     ]
+    ]
+   ],
+   "shape_ids": [
+    "92b9272224b30213"
+   ],
+   "verifiable": true
+  },
+  {
+   "rec_id": "R-2a4ec527",
+   "kind": "rewrite_query",
+   "ns": "dl_s07.customers",
+   "title": "Rewrite the case-insensitive regex on email",
+   "rationale": "Case-insensitive regex on email cannot use index bounds. Store a lowercase copy of email and query it with an anchored, case-sensitive prefix, or create an index with a case-insensitive collation and query with that collation.",
+   "keys": null,
+   "index_name": null,
+   "alternatives": [],
+   "shape_ids": [
+    "8cdc5c9c28cf7062"
+   ],
+   "verifiable": false
+  },
+  {
+   "rec_id": "R-5e055218",
+   "kind": "schema_change",
+   "ns": "dl_s04.posts",
+   "title": "Bound the comments array",
+   "rationale": "Move comments elements to their own collection referencing the parent, or keep only the latest N elements in the parent (subset pattern) and store the rest in buckets of fixed size (bucket pattern).",
+   "keys": null,
+   "index_name": null,
+   "alternatives": [],
+   "shape_ids": [],
+   "verifiable": false
+  },
+  {
+   "rec_id": "R-789463b9",
+   "kind": "hide_index",
+   "ns": "dl_s02.orders",
+   "title": "Hide index status_1 on dl_s02.orders, then drop it if nothing regresses",
+   "rationale": "status_1_createdAt_-1 starts with the same keys. Hiding keeps the index maintained but invisible to the query planner, so the change is reversible in one command (unhide) while you watch for regressions.",
+   "keys": null,
+   "index_name": "status_1",
+   "alternatives": [],
+   "shape_ids": [],
+   "verifiable": true
+  },
+  {
+   "rec_id": "R-a82c391e",
+   "kind": "rewrite_query",
+   "ns": "dl_s06.products",
+   "title": "Rewrite the unanchored regex on name",
+   "rationale": "An unanchored regex on name must examine every key or document. If users search by prefix, anchor the pattern with ^; for substring or word search, use a full-text search index instead of $regex.",
+   "keys": null,
+   "index_name": null,
+   "alternatives": [],
+   "shape_ids": [
+    "ca3c2688262d0593"
+   ],
+   "verifiable": false
+  },
+  {
+   "rec_id": "R-bb777405",
+   "kind": "schema_change",
+   "ns": "dl_s08.reports",
+   "title": "Split large documents in dl_s08.reports",
+   "rationale": "Keep the fields that queries read often in the main document and move large, rarely read fields (blobs, history, raw payloads) to a separate collection (subset pattern), or to GridFS for files.",
+   "keys": null,
+   "index_name": null,
+   "alternatives": [],
+   "shape_ids": [],
+   "verifiable": false
+  },
+  {
+   "rec_id": "R-bdd74dde",
+   "kind": "create_index",
+   "ns": "dl_s09.orders",
+   "title": "Create index { status: 1, createdAt: -1 } on dl_s09.orders",
+   "rationale": "ESR order for equality on status; sort on createdAt desc: equality fields first, then the sort, then the range gives { status: 1, createdAt: -1 }.",
+   "keys": [
+    [
+     "status",
+     1
+    ],
+    [
+     "createdAt",
+     -1
+    ]
+   ],
+   "index_name": "status_1_createdAt_-1",
+   "alternatives": [],
+   "shape_ids": [
+    "c64eda6c6c447b1b"
+   ],
+   "verifiable": true
+  },
+  {
+   "rec_id": "R-beaff2d2",
+   "kind": "shard_key_advice",
+   "ns": "dl_s11.events",
+   "title": "Do not shard dl_s11.events on ts alone",
+   "rationale": "If dl_s11.events is sharded, use a hashed key on ts to spread inserts, or a compound key that starts with a high-cardinality field queries filter on (for example a tenant or device id) followed by ts.",
+   "keys": null,
+   "index_name": null,
+   "alternatives": [],
+   "shape_ids": [],
+   "verifiable": false
+  },
+  {
+   "rec_id": "R-d2cd5ba2",
+   "kind": "create_index",
+   "ns": "dl_s05.orders",
+   "title": "Create index { customerId: 1 } on dl_s05.orders",
+   "rationale": "$lookup matches customerId once per input document; an index turns each match from a collection scan into an index seek.",
+   "keys": [
+    [
+     "customerId",
+     1
+    ]
+   ],
+   "index_name": "customerId_1",
+   "alternatives": [],
+   "shape_ids": [
+    "6b5726fe8fc83189"
+   ],
+   "verifiable": true
+  }
+ ],
+ "total_ms": 17500.373,
+ "warnings": []
+}

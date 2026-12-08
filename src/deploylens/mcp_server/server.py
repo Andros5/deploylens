@@ -19,7 +19,7 @@ from deploylens import __version__
 from deploylens.analysis.esr import format_keys
 from deploylens.models import SEVERITY_ORDER, ScanResult, VerificationReport
 
-READ_ONLY = ToolAnnotations(readOnlyHint=True, destructiveHint=False, openWorldHint=False)
+READ_ONLY = ToolAnnotations(read_only_hint=True, destructive_hint=False, open_world_hint=False)
 
 INSTRUCTIONS = (
     "DeployLens diagnoses a MongoDB deployment from its profiler and slow-query log. "

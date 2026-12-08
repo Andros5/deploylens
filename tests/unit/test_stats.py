@@ -13,8 +13,9 @@ def test_nearest_rank_percentile() -> None:
     assert percentile(values, 95) == 95
     assert percentile(values, 100) == 100
     assert percentile([7.0], 95) == 7.0
+    assert percentile([], 50) == 0.0
     with pytest.raises(ValueError):
-        percentile([], 50)
+        percentile([1.0], 0)
 
 
 def _op(ms: float, filt: dict[str, object], **kw: object) -> Operation:
@@ -29,7 +30,10 @@ def _op(ms: float, filt: dict[str, object], **kw: object) -> Operation:
 
 
 def test_shape_stats_aggregate_by_shape() -> None:
-    ops = [_op(float(i), {"a": i}, docs_examined=100, n_returned=1, plan_summary="COLLSCAN") for i in range(1, 21)]
+    ops = [
+        _op(float(i), {"a": i}, docs_examined=100, n_returned=1, plan_summary="COLLSCAN")
+        for i in range(1, 21)
+    ]
     ops.append(_op(1.0, {"b": 1}, plan_summary="IXSCAN { b: 1 }"))
     stats = build_shape_stats(ops)
     assert len(stats) == 2

@@ -26,7 +26,7 @@ def test_classify() -> None:
     assert classify_value(re.compile("^a"), has_sort=False) == "range"
     assert classify_value({"$regex": "a", "$options": "i"}, has_sort=False) == "range"
     assert classify_value({"$elemMatch": {"a": 1}}, has_sort=False) == "equality"
-    assert classify_value({"$exists": True}, has_sort=False) == "unindexable"
+    assert classify_value({"$size": 3}, has_sort=False) == "unindexable"
     assert classify_value({"x": 1}, has_sort=False) == "equality"
 
 

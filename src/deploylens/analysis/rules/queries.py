@@ -17,6 +17,16 @@ from deploylens.analysis.rules.base import (
 )
 
 
+def _flag_letters(flags: object) -> str:
+    """bson.Regex keeps flags as an int (re module bits) or, rarely, a string."""
+    if isinstance(flags, str):
+        return flags
+    if isinstance(flags, int):
+        letters = [("i", re.IGNORECASE), ("m", re.MULTILINE), ("s", re.DOTALL), ("x", re.VERBOSE)]
+        return "".join(ch for ch, bit in letters if flags & bit)
+    return ""
+
+
 def iter_regexes(filter_doc: Mapping[str, Any]) -> Iterator[tuple[str, str, str]]:
     """Yield (field, pattern, options) for every regex predicate in a filter."""
     for key, value in filter_doc.items():
@@ -29,7 +39,7 @@ def iter_regexes(filter_doc: Mapping[str, Any]) -> Iterator[tuple[str, str, str]
             flags = "i" if value.flags & re.IGNORECASE else ""
             yield key, value.pattern, flags
         elif isinstance(value, Regex):
-            yield key, str(value.pattern), str(value.flags if isinstance(value.flags, str) else "")
+            yield key, str(value.pattern), _flag_letters(value.flags)
         elif isinstance(value, Mapping) and "$regex" in value:
             pattern = value["$regex"]
             options = str(value.get("$options", ""))
@@ -37,7 +47,7 @@ def iter_regexes(filter_doc: Mapping[str, Any]) -> Iterator[tuple[str, str, str]
                 yield (
                     key,
                     str(pattern.pattern),
-                    options + (pattern.flags if isinstance(pattern.flags, str) else ""),
+                    options + _flag_letters(pattern.flags),
                 )
             elif isinstance(pattern, re.Pattern):
                 yield key, pattern.pattern, options + ("i" if pattern.flags & re.IGNORECASE else "")

@@ -1,0 +1,349 @@
+{
+ "schema_version": 1,
+ "tool_version": "1.0.0",
+ "results": [
+  {
+   "rec_id": "R-02fed71c",
+   "verdict": "verified",
+   "reason": "No observed query uses couponCode_1: with it hidden every affected query keeps the same winning plan and examines the same keys and documents.",
+   "chosen_keys": null,
+   "comparisons": [
+    {
+     "shape_id": "224651c39ca4bb8a",
+     "before": {
+      "label": "before",
+      "runs": 25,
+      "p50_ms": 0.393,
+      "p95_ms": 0.571,
+      "docs_examined": 25,
+      "keys_examined": 25,
+      "plan": "FETCH <- IXSCAN {'customerId': 1}",
+      "has_sort_stage": false
+     },
+     "after": {
+      "label": "after hiding couponCode_1",
+      "runs": 25,
+      "p50_ms": 0.442,
+      "p95_ms": 0.601,
+      "docs_examined": 25,
+      "keys_examined": 25,
+      "plan": "FETCH <- IXSCAN {'customerId': 1}",
+      "has_sort_stage": false
+     },
+     "p95_change_pct": 5.24,
+     "ci95_low_pct": -19.58,
+     "ci95_high_pct": 13.1
+    }
+   ],
+   "candidates_tried": 1,
+   "shadow_docs": 50000,
+   "server_version": "9.0.8",
+   "machine": "Linux x86_64",
+   "finished_at": "2026-12-08T23:20:17.753579Z"
+  },
+  {
+   "rec_id": "R-06caad50",
+   "verdict": "verified",
+   "reason": "after { customerId: 1 }: P95 changed by -94.6% with the whole 95% interval below zero.",
+   "chosen_keys": [
+    [
+     "customerId",
+     1
+    ]
+   ],
+   "comparisons": [
+    {
+     "shape_id": "77491eec4bd11986",
+     "before": {
+      "label": "before",
+      "runs": 25,
+      "p50_ms": 8.666,
+      "p95_ms": 14.909,
+      "docs_examined": 50000,
+      "keys_examined": 0,
+      "plan": "COLLSCAN",
+      "has_sort_stage": false
+     },
+     "after": {
+      "label": "after { customerId: 1 }",
+      "runs": 25,
+      "p50_ms": 0.402,
+      "p95_ms": 0.807,
+      "docs_examined": 27,
+      "keys_examined": 27,
+      "plan": "FETCH <- IXSCAN {'customerId': 1}",
+      "has_sort_stage": false
+     },
+     "p95_change_pct": -94.59,
+     "ci95_low_pct": -96.29,
+     "ci95_high_pct": -91.14
+    }
+   ],
+   "candidates_tried": 1,
+   "shadow_docs": 50000,
+   "server_version": "9.0.8",
+   "machine": "Linux x86_64",
+   "finished_at": "2026-12-08T23:20:18.623845Z"
+  },
+  {
+   "rec_id": "R-16dae7a4",
+   "verdict": "verified",
+   "reason": "after { status: 1, createdAt: -1, total: 1 }: P95 changed by -91.2% with the whole 95% interval below zero.",
+   "chosen_keys": [
+    [
+     "status",
+     1
+    ],
+    [
+     "createdAt",
+     -1
+    ],
+    [
+     "total",
+     1
+    ]
+   ],
+   "comparisons": [
+    {
+     "shape_id": "92b9272224b30213",
+     "before": {
+      "label": "before",
+      "runs": 25,
+      "p50_ms": 9.453,
+      "p95_ms": 10.087,
+      "docs_examined": 20,
+      "keys_examined": 21479,
+      "plan": "FETCH <- SORT <- IXSCAN {'status': 1, 'total': 1, 'createdAt': -1}",
+      "has_sort_stage": true
+     },
+     "after": {
+      "label": "after { status: 1, createdAt: -1, total: 1 }",
+      "runs": 25,
+      "p50_ms": 0.608,
+      "p95_ms": 0.884,
+      "docs_examined": 20,
+      "keys_examined": 20,
+      "plan": "LIMIT <- FETCH <- IXSCAN {'status': 1, 'createdAt': -1, 'total': 1}",
+      "has_sort_stage": false
+     },
+     "p95_change_pct": -91.24,
+     "ci95_low_pct": -92.59,
+     "ci95_high_pct": -90.78
+    }
+   ],
+   "candidates_tried": 1,
+   "shadow_docs": 50000,
+   "server_version": "9.0.8",
+   "machine": "Linux x86_64",
+   "finished_at": "2026-12-08T23:20:19.582563Z"
+  },
+  {
+   "rec_id": "R-2a4ec527",
+   "verdict": "not_verifiable",
+   "reason": "Advisory recommendation (schema, query rewrite or shard key): not replayable.",
+   "chosen_keys": null,
+   "comparisons": [],
+   "candidates_tried": 0,
+   "shadow_docs": 0,
+   "server_version": "9.0.8",
+   "machine": "Linux x86_64",
+   "finished_at": null
+  },
+  {
+   "rec_id": "R-5e055218",
+   "verdict": "not_verifiable",
+   "reason": "Advisory recommendation (schema, query rewrite or shard key): not replayable.",
+   "chosen_keys": null,
+   "comparisons": [],
+   "candidates_tried": 0,
+   "shadow_docs": 0,
+   "server_version": "9.0.8",
+   "machine": "Linux x86_64",
+   "finished_at": null
+  },
+  {
+   "rec_id": "R-789463b9",
+   "verdict": "verified",
+   "reason": "No observed query uses status_1: with it hidden every affected query keeps the same winning plan and examines the same keys and documents.",
+   "chosen_keys": null,
+   "comparisons": [
+    {
+     "shape_id": "294dd3cc93a03014",
+     "before": {
+      "label": "before",
+      "runs": 25,
+      "p50_ms": 0.468,
+      "p95_ms": 0.717,
+      "docs_examined": 20,
+      "keys_examined": 20,
+      "plan": "LIMIT <- FETCH <- IXSCAN {'status': 1, 'createdAt': -1}",
+      "has_sort_stage": false
+     },
+     "after": {
+      "label": "after hiding status_1",
+      "runs": 25,
+      "p50_ms": 0.405,
+      "p95_ms": 1.208,
+      "docs_examined": 20,
+      "keys_examined": 20,
+      "plan": "LIMIT <- FETCH <- IXSCAN {'status': 1, 'createdAt': -1}",
+      "has_sort_stage": false
+     },
+     "p95_change_pct": 68.48,
+     "ci95_low_pct": -43.62,
+     "ci95_high_pct": 133.74
+    }
+   ],
+   "candidates_tried": 1,
+   "shadow_docs": 50000,
+   "server_version": "9.0.8",
+   "machine": "Linux x86_64",
+   "finished_at": "2026-12-08T23:20:20.199385Z"
+  },
+  {
+   "rec_id": "R-a82c391e",
+   "verdict": "not_verifiable",
+   "reason": "Advisory recommendation (schema, query rewrite or shard key): not replayable.",
+   "chosen_keys": null,
+   "comparisons": [],
+   "candidates_tried": 0,
+   "shadow_docs": 0,
+   "server_version": "9.0.8",
+   "machine": "Linux x86_64",
+   "finished_at": null
+  },
+  {
+   "rec_id": "R-bb777405",
+   "verdict": "not_verifiable",
+   "reason": "Advisory recommendation (schema, query rewrite or shard key): not replayable.",
+   "chosen_keys": null,
+   "comparisons": [],
+   "candidates_tried": 0,
+   "shadow_docs": 0,
+   "server_version": "9.0.8",
+   "machine": "Linux x86_64",
+   "finished_at": null
+  },
+  {
+   "rec_id": "R-bdd74dde",
+   "verdict": "verified",
+   "reason": "after { status: 1, createdAt: -1 }: P95 changed by -94.8% with the whole 95% interval below zero.",
+   "chosen_keys": [
+    [
+     "status",
+     1
+    ],
+    [
+     "createdAt",
+     -1
+    ]
+   ],
+   "comparisons": [
+    {
+     "shape_id": "c64eda6c6c447b1b",
+     "before": {
+      "label": "before",
+      "runs": 25,
+      "p50_ms": 7.974,
+      "p95_ms": 17.495,
+      "docs_examined": 7536,
+      "keys_examined": 7536,
+      "plan": "SORT <- FETCH <- IXSCAN {'status': 1}",
+      "has_sort_stage": true
+     },
+     "after": {
+      "label": "after { status: 1, createdAt: -1 }",
+      "runs": 25,
+      "p50_ms": 0.727,
+      "p95_ms": 0.903,
+      "docs_examined": 50,
+      "keys_examined": 50,
+      "plan": "LIMIT <- FETCH <- IXSCAN {'status': 1, 'createdAt': -1}",
+      "has_sort_stage": false
+     },
+     "p95_change_pct": -94.84,
+     "ci95_low_pct": -96.73,
+     "ci95_high_pct": -93.71
+    }
+   ],
+   "candidates_tried": 1,
+   "shadow_docs": 50000,
+   "server_version": "9.0.8",
+   "machine": "Linux x86_64",
+   "finished_at": "2026-12-08T23:20:21.132242Z"
+  },
+  {
+   "rec_id": "R-beaff2d2",
+   "verdict": "not_verifiable",
+   "reason": "Advisory recommendation (schema, query rewrite or shard key): not replayable.",
+   "chosen_keys": null,
+   "comparisons": [],
+   "candidates_tried": 0,
+   "shadow_docs": 0,
+   "server_version": "9.0.8",
+   "machine": "Linux x86_64",
+   "finished_at": null
+  },
+  {
+   "rec_id": "R-d2cd5ba2",
+   "verdict": "verified",
+   "reason": "after { customerId: 1 }: P95 changed by -95.6% with the whole 95% interval below zero.",
+   "chosen_keys": [
+    [
+     "customerId",
+     1
+    ]
+   ],
+   "comparisons": [
+    {
+     "shape_id": "6b5726fe8fc83189",
+     "before": {
+      "label": "before",
+      "runs": 25,
+      "p50_ms": 24.941,
+      "p95_ms": 27.326,
+      "docs_examined": 150003,
+      "keys_examined": 3,
+      "plan": "PROJECTION_DEFAULT <- EQ_LOOKUP <- COLLSCAN <- PROJECTION_SIMPLE <- FETCH <- IXSCAN {'_id': 1}",
+      "has_sort_stage": false
+     },
+     "after": {
+      "label": "after { customerId: 1 }",
+      "runs": 25,
+      "p50_ms": 1.014,
+      "p95_ms": 1.196,
+      "docs_examined": 77,
+      "keys_examined": 77,
+      "plan": "PROJECTION_DEFAULT <- EQ_LOOKUP <- FETCH <- IXSCAN {'customerId': 1} <- PROJECTION_SIMPLE <- FETCH <- IXSCAN {'_id': 1}",
+      "has_sort_stage": false
+     },
+     "p95_change_pct": -95.62,
+     "ci95_low_pct": -96.86,
+     "ci95_high_pct": -95.27
+    }
+   ],
+   "candidates_tried": 1,
+   "shadow_docs": 50000,
+   "server_version": "9.0.8",
+   "machine": "Linux x86_64",
+   "finished_at": "2026-12-08T23:20:22.498557Z"
+  }
+ ],
+ "settings": {
+  "rounds": 5,
+  "samples_per_shape": 5,
+  "warmup": 1,
+  "min_effect_pct": 10.0,
+  "max_regression_pct": 10.0,
+  "max_docs": 500000,
+  "copied_docs": {
+   "dl_s03.orders": 50000,
+   "dl_s01.orders": 50000,
+   "dl_s10.orders": 50000,
+   "dl_s02.orders": 50000,
+   "dl_s09.orders": 50000,
+   "dl_s05.customers": 2000,
+   "dl_s05.orders": 50000
+  }
+ }
+}

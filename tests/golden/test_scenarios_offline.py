@@ -19,7 +19,9 @@ def test_expected_findings(scans: dict[str, ScanResult], sid: str) -> None:
     assert not unexpected, f"false positives {unexpected}"
 
 
-@pytest.mark.parametrize("sid", sorted(s for s in SCENARIOS if any(e.keys for e in SCENARIOS[s].expected)))
+@pytest.mark.parametrize(
+    "sid", sorted(s for s in SCENARIOS if any(e.keys for e in SCENARIOS[s].expected))
+)
 def test_expected_index_keys(scans: dict[str, ScanResult], sid: str) -> None:
     scan = scans[sid]
     recommended = {
@@ -32,7 +34,9 @@ def test_expected_index_keys(scans: dict[str, ScanResult], sid: str) -> None:
             assert (e.index_collection, tuple(e.keys)) in recommended
 
 
-@pytest.mark.parametrize("sid", sorted(s for s in SCENARIOS if any(e.index_name for e in SCENARIOS[s].expected)))
+@pytest.mark.parametrize(
+    "sid", sorted(s for s in SCENARIOS if any(e.index_name for e in SCENARIOS[s].expected))
+)
 def test_expected_index_names(scans: dict[str, ScanResult], sid: str) -> None:
     names = {f.index_name for f in scans[sid].findings}
     for e in SCENARIOS[sid].expected:
