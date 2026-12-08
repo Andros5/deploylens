@@ -1,0 +1,90 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: uv sync --all-groups
+      - run: uv run ruff check src tests
+      - run: uv run ruff format --check src tests
+      - run: uv run mypy src
+
+  unit:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ["3.11", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: ${{ matrix.python }}
+      - run: uv sync --all-groups
+      - name: Unit, property and golden tests (branch coverage >= 90% on analysis)
+        run: >
+          uv run pytest -m "not integration"
+          --cov=deploylens.analysis --cov-branch --cov-report=term-missing --cov-fail-under=90
+
+  integration:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        mongo: ["8.0", "9.0"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: uv sync --all-groups
+      - name: Start target (single-node replica set) and shadow
+        run: |
+          docker run -d --name target -p 27017:27017 mongo:${{ matrix.mongo }} \
+            --replSet rs0 --bind_ip_all --wiredTigerCacheSizeGB 0.25
+          docker run -d --name shadow -p 27030:27017 mongo:${{ matrix.mongo }} \
+            --bind_ip_all --wiredTigerCacheSizeGB 0.25
+          for i in $(seq 1 30); do
+            docker exec target mongosh --quiet --eval \
+              "try { rs.status().ok } catch (e) { rs.initiate().ok }" && break
+            sleep 2
+          done
+          for i in $(seq 1 30); do
+            docker exec target mongosh --quiet --eval "db.hello().isWritablePrimary" | grep -q true && break
+            sleep 1
+          done
+      - name: Integration tests
+        env:
+          DEPLOYLENS_TEST_URI: mongodb://localhost:27017/?directConnection=true
+          DEPLOYLENS_TEST_SHADOW_URI: mongodb://localhost:27030/?directConnection=true
+        run: uv run pytest -m integration -v
+
+  e2e:
+    runs-on: ubuntu-latest
+    needs: [unit]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: uv sync --all-groups
+      - name: Lab demo (small data, no LLM; GitHub runners have 2 CPUs)
+        run: uv run deploylens lab demo --small --no-llm --rounds 4
+      - name: Every scenario's expected finding is present
+        run: uv run python scripts/check_demo.py deploylens-out/scan.json deploylens-out/verification.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: deploylens-report
+          path: deploylens-out/
+      - if: always()
+        run: uv run deploylens lab down --volumes
