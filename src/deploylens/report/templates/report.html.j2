@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DeployLens report · {{ server.host }}</title>
+<style>
+:root{--bg:#fbfbfa;--fg:#1d1d1b;--muted:#6b6b66;--line:#e4e3df;--card:#fff;--accent:#0b6e4f;
+--crit:#b42318;--high:#c4320a;--med:#b54708;--low:#475467;--ok:#067647;--warn:#b54708;--bar:#d0d5dd}
+@media (prefers-color-scheme:dark){:root{--bg:#141413;--fg:#ecebe6;--muted:#a3a29c;--line:#2e2e2b;--card:#1c1c1a;
+--accent:#3ccf91;--crit:#f97066;--high:#fd853a;--med:#fdb022;--low:#98a2b3;--ok:#47cd89;--warn:#fdb022;--bar:#475467}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:1080px;margin:0 auto;padding:32px 20px 64px}
+h1{font-size:26px;margin:0 0 4px}h2{font-size:19px;margin:40px 0 12px}h3{font-size:16px;margin:0}
+.muted{color:var(--muted)}code,.mono{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:13px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:20px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.tile b{display:block;font-size:24px;font-variant-numeric:tabular-nums}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin-bottom:14px}
+.head{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.sev{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;padding:2px 8px;border-radius:99px;border:1px solid currentColor}
+.critical{color:var(--crit)}.high{color:var(--high)}.medium{color:var(--med)}.low{color:var(--low)}
+.verdict{font-weight:600}.verified{color:var(--ok)}.not_improved,.error{color:var(--crit)}.inconclusive,.not_verifiable{color:var(--warn)}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}th{font-weight:600;color:var(--muted);font-size:13px}
+td.n,th.n{text-align:right}
+.ev{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:4px 16px;margin:10px 0}
+.ev div{display:flex;justify-content:space-between;gap:8px;border-bottom:1px dashed var(--line);font-size:13px}
+.rec{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+.bars{display:grid;grid-template-columns:70px 1fr 90px;gap:4px 10px;align-items:center;margin:8px 0;font-size:13px}
+.bar{height:10px;border-radius:5px;background:var(--bar)}.bar.after{background:var(--accent)}
+.explain{margin:8px 0 0}.src{font-size:12px}
+footer{margin-top:48px;font-size:13px}
+</style>
+</head>
+<body><main>
+<h1>DeployLens report</h1>
+<div class="muted">{{ server.host }} · MongoDB {{ server.version }} · {{ server.topology }} · analyzed {{ scan.analyzed_at.strftime("%Y-%m-%d %H:%M UTC") }}</div>
+
+<div class="tiles">
+  <div class="tile"><b>{{ scan.findings|length }}</b>findings</div>
+  {% for sev in ["critical","high","medium","low"] %}<div class="tile"><b class="{{ sev }}">{{ counts[sev] }}</b>{{ sev }}</div>{% endfor %}
+  {% if verification %}<div class="tile"><b class="verified">{{ verified }}/{{ verification.results|length }}</b>fixes verified</div>{% endif %}
+  <div class="tile"><b>{{ scan.shapes|length }}</b>query shapes</div>
+</div>
+
+{% if scan.warnings %}<h2>Warnings</h2><ul>{% for w in scan.warnings %}<li>{{ w }}</li>{% endfor %}</ul>{% endif %}
+
+<h2>Findings</h2>
+{% if not scan.findings %}<p class="muted">No findings. The observed workload looks healthy.</p>{% endif %}
+{% for f in scan.findings %}
+<section class="card" id="{{ f.finding_id }}">
+  <div class="head"><span class="sev {{ f.severity }}">{{ f.severity }}</span><h3>{{ f.title }}</h3>
+    <span class="muted mono">{{ f.rule_id }} · {{ f.ns }}{% if f.shape_id %} · shape {{ f.shape_id }}{% endif %}</span></div>
+  {% set ex = explanations.get(f.finding_id) %}
+  <p class="explain">{{ ex.text if ex else f.summary }}{% if ex %} <span class="muted src">({{ "LLM, numbers checked" if ex.source == "llm" else "template" }})</span>{% endif %}</p>
+  <div class="ev">{% for k, v in f.evidence.items() %}<div><span class="muted">{{ k }}</span><span class="mono">{{ v }}</span></div>{% endfor %}</div>
+  {% for rid in f.recommendation_ids %}{% set r = recs[rid] %}
+  <div class="rec">
+    <b>{{ r.title }}</b> <span class="muted mono">{{ r.rec_id }} · {{ r.kind }}</span>
+    <div class="muted">{{ r.rationale }}</div>
+    {% if r.alternatives %}<div class="muted">Alternative{{ "s" if r.alternatives|length > 1 }}: {% for a in r.alternatives %}<code>{{ fmt(a) }}</code>{% if not loop.last %}, {% endif %}{% endfor %}</div>{% endif %}
+    {% set v = results.get(rid) %}
+    {% if v %}
+      <div>Verification: <span class="verdict {{ v.verdict }}">{{ v.verdict.replace("_", " ") }}</span>{% if v.chosen_keys %} with <code>{{ fmt(v.chosen_keys) }}</code>{% endif %}. <span class="muted">{{ v.reason }}</span></div>
+      {% for c in v.comparisons %}{% set top = [c.before.p95_ms, c.after.p95_ms, 0.001]|max %}
+      <div class="bars">
+        <span class="muted">before</span><div class="bar" style="width:{{ (100 * c.before.p95_ms / top)|round(1) }}%"></div><span class="mono">{{ c.before.p95_ms }} ms</span>
+        <span class="muted">after</span><div class="bar after" style="width:{{ [100 * c.after.p95_ms / top, 0.5]|max|round(1) }}%"></div><span class="mono">{{ c.after.p95_ms }} ms</span>
+      </div>
+      <table><tr><th>P95 shape {{ c.shape_id }}</th><th class="n">change</th><th class="n">95% CI</th><th class="n">docs examined</th><th>plan after</th></tr>
+      <tr><td></td><td class="n">{{ "%+.1f"|format(c.p95_change_pct) }}%</td><td class="n">{{ "%+.1f"|format(c.ci95_low_pct) }}% … {{ "%+.1f"|format(c.ci95_high_pct) }}%</td>
+      <td class="n">{{ c.before.docs_examined }} → {{ c.after.docs_examined }}</td><td class="mono">{{ c.after.plan }}</td></tr></table>
+      {% endfor %}
+    {% elif r.verifiable %}<div class="muted">Not verified yet: run <code>deploylens verify</code>.</div>
+    {% else %}<div class="muted">Advisory: not replayable on a shadow copy.</div>{% endif %}
+  </div>
+  {% endfor %}
+</section>
+{% endfor %}
+
+<h2>Top query shapes</h2>
+<table>
+<tr><th>shape</th><th>namespace</th><th>op</th><th class="n">count</th><th class="n">P50 ms</th><th class="n">P95 ms</th><th class="n">share of time</th><th class="n">docs / returned</th><th>plan</th></tr>
+{% for s in scan.shapes[:15] %}
+<tr><td class="mono">{{ s.shape.shape_id }}</td><td>{{ s.shape.ns }}</td><td>{{ s.shape.command_name }}</td><td class="n">{{ s.count }}</td>
+<td class="n">{{ s.p50_ms }}</td><td class="n">{{ s.p95_ms }}</td><td class="n">{{ "%.1f"|format(100 * s.total_ms / ([scan.total_ms, 0.001]|max)) }}%</td>
+<td class="n">{{ "%.1f"|format(s.docs_per_returned) }}</td><td class="mono">{{ s.dominant_plan }}</td></tr>
+{% endfor %}
+</table>
+
+<footer class="muted">Generated by DeployLens {{ scan.tool_version }}. The target was only read; every index change was measured on a shadow copy.
+{% if verification %}Verification: {{ verification.settings.get("rounds") }} interleaved rounds, bootstrap 95% CI on P95.{% endif %}</footer>
+</main></body></html>
