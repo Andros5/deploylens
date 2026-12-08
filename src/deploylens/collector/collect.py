@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import contextlib
 import logging
 from dataclasses import dataclass, field
 from datetime import UTC, datetime
@@ -55,11 +56,9 @@ def server_info(client: MongoClient[dict[str, Any]]) -> ServerInfo:
         topology = "replica_set"
     else:
         topology = "standalone"
-    cache = (None, None, None)
-    try:
+    cache: tuple[int | None, int | None, int | None] = (None, None, None)
+    with contextlib.suppress(OperationFailure):
         cache = sources.wt_cache(admin.command("serverStatus"))
-    except OperationFailure:
-        pass
     host = str(hello.get("me") or (client.address[0] if client.address else "unknown"))
     return ServerInfo(
         version=str(build.get("version", "unknown")),
@@ -78,7 +77,9 @@ def _redact(op: Operation) -> Operation:
         if isinstance(cmd.get(key), dict):
             cmd[key] = normalize_filter(cmd[key])
     if isinstance(cmd.get("pipeline"), list):
-        cmd["pipeline"] = [normalize_filter(s) if isinstance(s, dict) else s for s in cmd["pipeline"]]
+        cmd["pipeline"] = [
+            normalize_filter(s) if isinstance(s, dict) else s for s in cmd["pipeline"]
+        ]
     return op.model_copy(update={"command": cmd})
 
 
@@ -99,7 +100,7 @@ def collect(client: MongoClient[dict[str, Any]], options: CollectOptions) -> Sna
             server.profiler_levels[name] = level
         try:
             profiler_ops.extend(sources.read_profiler(db, options.since, options.max_ops))
-        except sources.SourceUnavailable as exc:
+        except sources.SourceUnavailableError as exc:
             warnings.append(str(exc))
     if profiler_ops:
         used_sources.append("profiler")
@@ -112,7 +113,7 @@ def collect(client: MongoClient[dict[str, Any]], options: CollectOptions) -> Sna
         try:
             log_ops = sources.read_get_log(client.admin)
             used_sources.append("getLog (last 1024 events)")
-        except sources.SourceUnavailable as exc:
+        except sources.SourceUnavailableError as exc:
             warnings.append(str(exc))
     log_ops = [op for op in log_ops if op.ns.split(".", 1)[0] in databases]
     if options.since is not None:
@@ -139,7 +140,7 @@ def collect(client: MongoClient[dict[str, Any]], options: CollectOptions) -> Sna
                 continue
             try:
                 collections.append(sources.read_collection(db, coll, options.sample_size))
-            except (sources.SourceUnavailable, PyMongoError) as exc:
+            except (sources.SourceUnavailableError, PyMongoError) as exc:
                 warnings.append(f"{name}.{coll}: {exc}")
     used_sources.append("$collStats, listIndexes, $indexStats, $sample")
 

@@ -13,6 +13,7 @@ samples of every affected query shape.
 
 from __future__ import annotations
 
+import contextlib
 import platform
 from collections.abc import Callable, Sequence
 from dataclasses import dataclass, field
@@ -63,10 +64,8 @@ class _State:
 def _set_visibility(db: Any, coll: str, managed: Sequence[str], visible: Sequence[str]) -> None:
     for name in managed:
         db.command("collMod", coll, index={"name": name, "hidden": name not in visible})
-    try:
+    with contextlib.suppress(OperationFailure):
         db.command("planCacheClear", coll)
-    except OperationFailure:
-        pass
 
 
 def _measure(
@@ -155,7 +154,9 @@ def verify_recommendation(
         machine=f"{platform.system()} {platform.machine()}",
     )
     if not rec.verifiable:
-        base.reason = "Advisory recommendation (schema, query rewrite or shard key): not replayable."
+        base.reason = (
+            "Advisory recommendation (schema, query rewrite or shard key): not replayable."
+        )
         return base
 
     by_id = {s.shape.shape_id: s for s in scan.shapes}
@@ -228,8 +229,12 @@ def verify_recommendation(
                 comparisons.append(
                     ShapeComparison(
                         shape_id=sid,
-                        before=_measurement(shadow, db_name, coll_name, managed, before, shape, options),
-                        after=_measurement(shadow, db_name, coll_name, managed, state, shape, options),
+                        before=_measurement(
+                            shadow, db_name, coll_name, managed, before, shape, options
+                        ),
+                        after=_measurement(
+                            shadow, db_name, coll_name, managed, state, shape, options
+                        ),
                         p95_change_pct=change.point_pct,
                         ci95_low_pct=change.ci_low_pct,
                         ci95_high_pct=change.ci_high_pct,

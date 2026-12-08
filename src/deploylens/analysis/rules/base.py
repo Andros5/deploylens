@@ -115,14 +115,13 @@ def raw_filter_and_sort(stats: ShapeStats) -> tuple[dict[str, Any], list[tuple[s
     sample = first_sample(stats)
     filter_doc, sort, _, pipeline = extract_parts(stats.shape.command_name, sample)
     sort_spec = [(str(k), int(v)) for k, v in sort.items() if isinstance(v, int | float)]
-    if pipeline:
-        if pipeline and isinstance(pipeline[0], Mapping) and "$match" in pipeline[0]:
-            match = pipeline[0]["$match"]
-            filter_doc = dict(match) if isinstance(match, Mapping) else {}
-            if len(pipeline) > 1 and isinstance(pipeline[1], Mapping) and "$sort" in pipeline[1]:
-                s = pipeline[1]["$sort"]
-                if isinstance(s, Mapping):
-                    sort_spec = [(str(k), int(v)) for k, v in s.items() if isinstance(v, int)]
+    if pipeline and pipeline and isinstance(pipeline[0], Mapping) and "$match" in pipeline[0]:
+        match = pipeline[0]["$match"]
+        filter_doc = dict(match) if isinstance(match, Mapping) else {}
+        if len(pipeline) > 1 and isinstance(pipeline[1], Mapping) and "$sort" in pipeline[1]:
+            s = pipeline[1]["$sort"]
+            if isinstance(s, Mapping):
+                sort_spec = [(str(k), int(v)) for k, v in s.items() if isinstance(v, int)]
     return filter_doc, sort_spec
 
 

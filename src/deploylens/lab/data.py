@@ -17,14 +17,58 @@ STATUS_WEIGHTS = [0.15, 0.35, 0.45, 0.05]
 COUNTRIES = ["IE", "ES", "DE", "FR", "NL", "IT", "PT", "PL", "SE", "US"]
 CHANNELS = ["web", "app", "store"]
 CATEGORIES = [
-    "phones", "laptops", "audio", "cameras", "gaming", "home", "kitchen", "garden", "sports",
-    "books", "toys", "beauty", "fashion", "shoes", "office", "pets", "auto", "tools", "music",
+    "phones",
+    "laptops",
+    "audio",
+    "cameras",
+    "gaming",
+    "home",
+    "kitchen",
+    "garden",
+    "sports",
+    "books",
+    "toys",
+    "beauty",
+    "fashion",
+    "shoes",
+    "office",
+    "pets",
+    "auto",
+    "tools",
+    "music",
     "health",
 ]
-ADJECTIVES = ["wireless", "smart", "compact", "pro", "eco", "classic", "ultra", "mini", "solar",
-              "digital", "portable", "premium"]
-NOUNS = ["phone case", "speaker", "charger", "lamp", "backpack", "headphones", "kettle", "watch",
-         "keyboard", "camera bag", "bottle", "mouse", "router", "drone", "blender"]
+ADJECTIVES = [
+    "wireless",
+    "smart",
+    "compact",
+    "pro",
+    "eco",
+    "classic",
+    "ultra",
+    "mini",
+    "solar",
+    "digital",
+    "portable",
+    "premium",
+]
+NOUNS = [
+    "phone case",
+    "speaker",
+    "charger",
+    "lamp",
+    "backpack",
+    "headphones",
+    "kettle",
+    "watch",
+    "keyboard",
+    "camera bag",
+    "bottle",
+    "mouse",
+    "router",
+    "drone",
+    "blender",
+]
 BRANDS = ["Acme", "Globex", "Initech", "Umbrella", "Stark", "Wayne", "Hooli", "Vandelay"]
 
 
@@ -44,9 +88,12 @@ def customers(n: int, seed: int) -> Iterator[dict[str, Any]]:
 def orders(n: int, n_customers: int, seed: int) -> Iterator[dict[str, Any]]:
     rng = random.Random(seed + 1)
     for i in range(n):
-        items = [
-            {"sku": f"SKU-{rng.randrange(20_000):06d}", "qty": rng.randint(1, 3),
-             "price": round(rng.uniform(5, 300), 2)}
+        items: list[dict[str, Any]] = [
+            {
+                "sku": f"SKU-{rng.randrange(20_000):06d}",
+                "qty": rng.randint(1, 3),
+                "price": round(rng.uniform(5, 300), 2),
+            }
             for _ in range(rng.randint(1, 4))
         ]
         yield {

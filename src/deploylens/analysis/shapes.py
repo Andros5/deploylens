@@ -71,8 +71,8 @@ def _normalize(value: Any, *, parent_key: str | None = None) -> Any:
             items.sort(key=lambda kv: kv[0])
         return dict(items)
     if isinstance(value, list | tuple):
-        if parent_key in ("$and", "$or", "$nor") or (parent_key or "").startswith("$") and any(
-            isinstance(v, Mapping) for v in value
+        if parent_key in ("$and", "$or", "$nor") or (
+            (parent_key or "").startswith("$") and any(isinstance(v, Mapping) for v in value)
         ):
             normalized = [_normalize(v) for v in value]
             if parent_key in ("$and", "$or", "$nor"):
@@ -80,8 +80,7 @@ def _normalize(value: Any, *, parent_key: str | None = None) -> Any:
             return normalized
         if parent_key == "pipeline":
             return [_normalize(stage) for stage in value]
-        tokens = sorted({type_token(v) if not isinstance(v, Mapping) else "?doc" for v in value})
-        return tokens
+        return sorted({type_token(v) if not isinstance(v, Mapping) else "?doc" for v in value})
     if isinstance(value, str) and value.startswith("$"):
         return value  # a field path or variable in an aggregation expression
     return type_token(value)
@@ -142,8 +141,9 @@ def extract_parts(
         filter_doc = command.get("query", {})
     elif command_name in ("update", "delete"):
         filter_doc = command.get("q", command.get("query", {}))
-        if not filter_doc and isinstance(command.get("updates") or command.get("deletes"), list):
-            first = (command.get("updates") or command.get("deletes"))[0]
+        batch = command.get("updates") or command.get("deletes")
+        if not filter_doc and isinstance(batch, list) and batch:
+            first = batch[0]
             filter_doc = first.get("q", {}) if isinstance(first, Mapping) else {}
         sort = command.get("sort", {})
     fields = sorted(str(k) for k in projection) if isinstance(projection, Mapping) else []

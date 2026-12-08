@@ -34,8 +34,10 @@ def iter_regexes(filter_doc: Mapping[str, Any]) -> Iterator[tuple[str, str, str]
             pattern = value["$regex"]
             options = str(value.get("$options", ""))
             if isinstance(pattern, Regex):
-                yield key, str(pattern.pattern), options + (
-                    pattern.flags if isinstance(pattern.flags, str) else ""
+                yield (
+                    key,
+                    str(pattern.pattern),
+                    options + (pattern.flags if isinstance(pattern.flags, str) else ""),
                 )
             elif isinstance(pattern, re.Pattern):
                 yield key, pattern.pattern, options + ("i" if pattern.flags & re.IGNORECASE else "")

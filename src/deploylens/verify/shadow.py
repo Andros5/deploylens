@@ -6,7 +6,6 @@ a different `mongod` (DeployLens checks the process identity, not just the URI).
 
 from __future__ import annotations
 
-from collections.abc import Mapping
 from dataclasses import dataclass
 from typing import Any
 
@@ -54,7 +53,7 @@ def copy_collection(
     dest = dest_db[coll_name]
 
     copied = 0
-    buf: list[Mapping[str, Any]] = []
+    buf: list[dict[str, Any]] = []
     for doc in source.find({}, batch_size=batch).limit(max_docs):
         buf.append(doc)
         if len(buf) >= batch:

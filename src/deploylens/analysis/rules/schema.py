@@ -143,7 +143,8 @@ def dl010_monotonic_hotspot(ctx: RuleContext) -> list[Draft]:
                         ns=ns,
                         title=f"Do not shard {ns} on {first} alone",
                         rationale=(
-                            f"If {ns} is sharded, use a hashed key on {first} to spread inserts, or "
+                            f"If {ns} is sharded, use a hashed key on {first} to spread inserts, "
+                            f"or "
                             f"a compound key that starts with a high-cardinality field queries "
                             f"filter on (for example a tenant or device id) followed by {first}."
                         ),

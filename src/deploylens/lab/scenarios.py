@@ -98,9 +98,13 @@ def _s02_seed(db: Any, s: Scale, seed: int) -> None:
 
 def _s02_work(rng: random.Random, s: Scale) -> Iterator[Op]:
     for _ in range(s.ops):
-        yield {"op": "find", "coll": "orders",
-               "filter": {"status": rng.choice(data.STATUSES)},
-               "sort": [("createdAt", -1)], "limit": 20}
+        yield {
+            "op": "find",
+            "coll": "orders",
+            "filter": {"status": rng.choice(data.STATUSES)},
+            "sort": [("createdAt", -1)],
+            "limit": 20,
+        }
 
 
 def _s03_seed(db: Any, s: Scale, seed: int) -> None:
@@ -122,9 +126,14 @@ def _s04_work(rng: random.Random, s: Scale) -> Iterator[Op]:
         if rng.random() < 0.5:
             yield {"op": "find", "coll": "posts", "filter": {"_id": pid}}
         else:
-            yield {"op": "update", "coll": "posts", "filter": {"_id": pid},
-                   "update": {"$push": {"comments": {"u": rng.randrange(10_000), "t": "+1",
-                                                     "likes": 0}}}}
+            yield {
+                "op": "update",
+                "coll": "posts",
+                "filter": {"_id": pid},
+                "update": {
+                    "$push": {"comments": {"u": rng.randrange(10_000), "t": "+1", "likes": 0}}
+                },
+            }
 
 
 def _s05_seed(db: Any, s: Scale, seed: int) -> None:
@@ -135,12 +144,22 @@ def _s05_seed(db: Any, s: Scale, seed: int) -> None:
 def _s05_work(rng: random.Random, s: Scale) -> Iterator[Op]:
     for _ in range(max(s.ops // 4, 20)):
         ids = [rng.randrange(s.customers) for _ in range(3)]
-        yield {"op": "aggregate", "coll": "customers", "pipeline": [
-            {"$match": {"_id": {"$in": ids}}},
-            {"$lookup": {"from": "orders", "localField": "_id", "foreignField": "customerId",
-                         "as": "orders"}},
-            {"$project": {"name": 1, "orders.total": 1}},
-        ]}
+        yield {
+            "op": "aggregate",
+            "coll": "customers",
+            "pipeline": [
+                {"$match": {"_id": {"$in": ids}}},
+                {
+                    "$lookup": {
+                        "from": "orders",
+                        "localField": "_id",
+                        "foreignField": "customerId",
+                        "as": "orders",
+                    }
+                },
+                {"$project": {"name": 1, "orders.total": 1}},
+            ],
+        }
 
 
 def _s06_seed(db: Any, s: Scale, seed: int) -> None:
@@ -151,8 +170,12 @@ def _s06_seed(db: Any, s: Scale, seed: int) -> None:
 def _s06_work(rng: random.Random, s: Scale) -> Iterator[Op]:
     words = ["phone", "speaker", "lamp", "watch", "drone", "bottle"]
     for _ in range(s.ops):
-        yield {"op": "find", "coll": "products",
-               "filter": {"name": {"$regex": rng.choice(words)}}, "projection": {"name": 1}}
+        yield {
+            "op": "find",
+            "coll": "products",
+            "filter": {"name": {"$regex": rng.choice(words)}},
+            "projection": {"name": 1},
+        }
 
 
 def _s07_seed(db: Any, s: Scale, seed: int) -> None:
@@ -162,9 +185,13 @@ def _s07_seed(db: Any, s: Scale, seed: int) -> None:
 
 def _s07_work(rng: random.Random, s: Scale) -> Iterator[Op]:
     for _ in range(s.ops):
-        yield {"op": "find", "coll": "customers",
-               "filter": {"email": {"$regex": f"^user{rng.randrange(s.customers * 10)}@",
-                                    "$options": "i"}}}
+        yield {
+            "op": "find",
+            "coll": "customers",
+            "filter": {
+                "email": {"$regex": f"^user{rng.randrange(s.customers * 10)}@", "$options": "i"}
+            },
+        }
 
 
 def _s08_seed(db: Any, s: Scale, seed: int) -> None:
@@ -183,8 +210,13 @@ def _s09_seed(db: Any, s: Scale, seed: int) -> None:
 
 def _s09_work(rng: random.Random, s: Scale) -> Iterator[Op]:
     for _ in range(s.ops):
-        yield {"op": "find", "coll": "orders", "filter": {"status": rng.choice(["paid", "new"])},
-               "sort": [("createdAt", -1)], "limit": 50}
+        yield {
+            "op": "find",
+            "coll": "orders",
+            "filter": {"status": rng.choice(["paid", "new"])},
+            "sort": [("createdAt", -1)],
+            "limit": 50,
+        }
 
 
 def _s10_seed(db: Any, s: Scale, seed: int) -> None:
@@ -193,9 +225,13 @@ def _s10_seed(db: Any, s: Scale, seed: int) -> None:
 
 def _s10_work(rng: random.Random, s: Scale) -> Iterator[Op]:
     for _ in range(s.ops):
-        yield {"op": "find", "coll": "orders",
-               "filter": {"status": "shipped", "total": {"$gte": rng.uniform(50, 150)}},
-               "sort": [("createdAt", -1)], "limit": 20}
+        yield {
+            "op": "find",
+            "coll": "orders",
+            "filter": {"status": "shipped", "total": {"$gte": rng.uniform(50, 150)}},
+            "sort": [("createdAt", -1)],
+            "limit": 20,
+        }
 
 
 def _s11_seed(db: Any, s: Scale, seed: int) -> None:
@@ -207,9 +243,13 @@ def _s11_work(rng: random.Random, s: Scale) -> Iterator[Op]:
     for i in range(s.ops * 2):
         yield {"op": "insert", "coll": "events", "doc": data.event(i, rng)}
         if i % 5 == 0:
-            yield {"op": "find", "coll": "events",
-                   "filter": {"deviceId": f"dev-{rng.randrange(1_000):04d}"},
-                   "sort": [("ts", -1)], "limit": 10}
+            yield {
+                "op": "find",
+                "coll": "events",
+                "filter": {"deviceId": f"dev-{rng.randrange(1_000):04d}"},
+                "sort": [("ts", -1)],
+                "limit": 10,
+            }
 
 
 def _s12_seed(db: Any, s: Scale, seed: int) -> None:
@@ -219,9 +259,13 @@ def _s12_seed(db: Any, s: Scale, seed: int) -> None:
 def _s12_work(rng: random.Random, s: Scale) -> Iterator[Op]:
     for _ in range(s.ops):
         if rng.random() < 0.7:
-            yield {"op": "find", "coll": "orders",
-                   "filter": {"customerId": rng.randrange(s.customers)},
-                   "sort": [("createdAt", -1)], "limit": 20}
+            yield {
+                "op": "find",
+                "coll": "orders",
+                "filter": {"customerId": rng.randrange(s.customers)},
+                "sort": [("createdAt", -1)],
+                "limit": 20,
+            }
         else:
             yield {"op": "find", "coll": "orders", "filter": {"_id": rng.randrange(s.orders)}}
 
@@ -236,72 +280,148 @@ def _s13_work(rng: random.Random, s: Scale) -> Iterator[Op]:
     for _ in range(s.ops):
         r = rng.random()
         if r < 0.5:
-            yield {"op": "find", "coll": "products",
-                   "filter": {"sku": f"SKU-{rng.randrange(s.products):06d}"}}
+            yield {
+                "op": "find",
+                "coll": "products",
+                "filter": {"sku": f"SKU-{rng.randrange(s.products):06d}"},
+            }
         elif r < 0.85:
-            yield {"op": "find", "coll": "products",
-                   "filter": {"category": rng.choice(data.CATEGORIES),
-                              "price": {"$lt": rng.uniform(20, 200)}},
-                   "sort": [("price", 1)], "limit": 10}
+            yield {
+                "op": "find",
+                "coll": "products",
+                "filter": {
+                    "category": rng.choice(data.CATEGORIES),
+                    "price": {"$lt": rng.uniform(20, 200)},
+                },
+                "sort": [("price", 1)],
+                "limit": 10,
+            }
         else:
-            yield {"op": "aggregate", "coll": "products", "pipeline": [
-                {"$match": {"category": rng.choice(data.CATEGORIES)}},
-                {"$group": {"_id": "$brand", "n": {"$sum": 1}}},
-            ]}
+            yield {
+                "op": "aggregate",
+                "coll": "products",
+                "pipeline": [
+                    {"$match": {"category": rng.choice(data.CATEGORIES)}},
+                    {"$group": {"_id": "$brand", "n": {"$sum": 1}}},
+                ],
+            }
 
 
 SCENARIOS: dict[str, Scenario] = {
     s.sid: s
     for s in [
-        Scenario("S01", "Missing index", "Orders are looked up by customerId with no index.",
-                 _s01_seed, _s01_work,
-                 expected=[Expected("DL001", "orders", keys=(("customerId", 1),))]),
-        Scenario("S02", "Redundant prefix index",
-                 "{status: 1} duplicates the prefix of {status: 1, createdAt: -1}.",
-                 _s02_seed, _s02_work,
-                 expected=[Expected("DL004", "orders", index_name="status_1")],
-                 acceptable=[("DL005", "orders")]),
-        Scenario("S03", "Unused index", "An index on couponCode that no query uses.",
-                 _s03_seed, _s03_work,
-                 expected=[Expected("DL005", "orders", index_name="couponCode_1")]),
-        Scenario("S04", "Unbounded array", "Some posts embed thousands of comments.",
-                 _s04_seed, _s04_work,
-                 expected=[Expected("DL008", "posts")],
-                 acceptable=[("DL009", "posts")]),
-        Scenario("S05", "$lookup without index",
-                 "Customers are joined to orders on an unindexed customerId.",
-                 _s05_seed, _s05_work,
-                 expected=[Expected("DL007", "customers", keys=(("customerId", 1),))],
-                 acceptable=[("DL001", "customers"), ("DL002", "customers")]),
-        Scenario("S06", "Unanchored regex", "Product search uses an unanchored regex.",
-                 _s06_seed, _s06_work,
-                 expected=[Expected("DL006", "products")],
-                 acceptable=[("DL001", "products"), ("DL002", "products")]),
-        Scenario("S07", "Case-insensitive regex",
-                 "Login looks up email with a case-insensitive regex.",
-                 _s07_seed, _s07_work,
-                 expected=[Expected("DL006", "customers")],
-                 acceptable=[("DL001", "customers"), ("DL002", "customers")]),
-        Scenario("S08", "Oversized documents", "Reports embed a raw payload of about 300 KB.",
-                 _s08_seed, _s08_work,
-                 expected=[Expected("DL009", "reports")]),
-        Scenario("S09", "In-memory sort", "Orders filtered by status are sorted by date in memory.",
-                 _s09_seed, _s09_work,
-                 expected=[Expected("DL003", "orders", keys=(("status", 1), ("createdAt", -1)))],
-                 acceptable=[("DL002", "orders")]),
-        Scenario("S10", "Index violates ESR",
-                 "{status, total, createdAt} puts the range before the sort.",
-                 _s10_seed, _s10_work,
-                 expected=[Expected("DL003", "orders",
-                                    keys=(("status", 1), ("createdAt", -1), ("total", 1)))],
-                 acceptable=[("DL002", "orders")]),
-        Scenario("S11", "Monotonic shard-key candidate",
-                 "An insert-heavy events collection keyed by an increasing timestamp.",
-                 _s11_seed, _s11_work,
-                 expected=[Expected("DL010", "events")]),
-        Scenario("S12", "Healthy orders", "Well-indexed customer order history.",
-                 _s12_seed, _s12_work, healthy=True),
-        Scenario("S13", "Healthy catalog", "Well-indexed product catalog with an aggregation.",
-                 _s13_seed, _s13_work, healthy=True),
+        Scenario(
+            "S01",
+            "Missing index",
+            "Orders are looked up by customerId with no index.",
+            _s01_seed,
+            _s01_work,
+            expected=[Expected("DL001", "orders", keys=(("customerId", 1),))],
+        ),
+        Scenario(
+            "S02",
+            "Redundant prefix index",
+            "{status: 1} duplicates the prefix of {status: 1, createdAt: -1}.",
+            _s02_seed,
+            _s02_work,
+            expected=[Expected("DL004", "orders", index_name="status_1")],
+            acceptable=[("DL005", "orders")],
+        ),
+        Scenario(
+            "S03",
+            "Unused index",
+            "An index on couponCode that no query uses.",
+            _s03_seed,
+            _s03_work,
+            expected=[Expected("DL005", "orders", index_name="couponCode_1")],
+        ),
+        Scenario(
+            "S04",
+            "Unbounded array",
+            "Some posts embed thousands of comments.",
+            _s04_seed,
+            _s04_work,
+            expected=[Expected("DL008", "posts")],
+            acceptable=[("DL009", "posts")],
+        ),
+        Scenario(
+            "S05",
+            "$lookup without index",
+            "Customers are joined to orders on an unindexed customerId.",
+            _s05_seed,
+            _s05_work,
+            expected=[Expected("DL007", "customers", keys=(("customerId", 1),))],
+            acceptable=[("DL001", "customers"), ("DL002", "customers")],
+        ),
+        Scenario(
+            "S06",
+            "Unanchored regex",
+            "Product search uses an unanchored regex.",
+            _s06_seed,
+            _s06_work,
+            expected=[Expected("DL006", "products")],
+            acceptable=[("DL001", "products"), ("DL002", "products")],
+        ),
+        Scenario(
+            "S07",
+            "Case-insensitive regex",
+            "Login looks up email with a case-insensitive regex.",
+            _s07_seed,
+            _s07_work,
+            expected=[Expected("DL006", "customers")],
+            acceptable=[("DL001", "customers"), ("DL002", "customers")],
+        ),
+        Scenario(
+            "S08",
+            "Oversized documents",
+            "Reports embed a raw payload of about 300 KB.",
+            _s08_seed,
+            _s08_work,
+            expected=[Expected("DL009", "reports")],
+        ),
+        Scenario(
+            "S09",
+            "In-memory sort",
+            "Orders filtered by status are sorted by date in memory.",
+            _s09_seed,
+            _s09_work,
+            expected=[Expected("DL003", "orders", keys=(("status", 1), ("createdAt", -1)))],
+            acceptable=[("DL002", "orders")],
+        ),
+        Scenario(
+            "S10",
+            "Index violates ESR",
+            "{status, total, createdAt} puts the range before the sort.",
+            _s10_seed,
+            _s10_work,
+            expected=[
+                Expected("DL003", "orders", keys=(("status", 1), ("createdAt", -1), ("total", 1)))
+            ],
+            acceptable=[("DL002", "orders")],
+        ),
+        Scenario(
+            "S11",
+            "Monotonic shard-key candidate",
+            "An insert-heavy events collection keyed by an increasing timestamp.",
+            _s11_seed,
+            _s11_work,
+            expected=[Expected("DL010", "events")],
+        ),
+        Scenario(
+            "S12",
+            "Healthy orders",
+            "Well-indexed customer order history.",
+            _s12_seed,
+            _s12_work,
+            healthy=True,
+        ),
+        Scenario(
+            "S13",
+            "Healthy catalog",
+            "Well-indexed product catalog with an aggregation.",
+            _s13_seed,
+            _s13_work,
+            healthy=True,
+        ),
     ]
 }

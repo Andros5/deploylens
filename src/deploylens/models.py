@@ -17,7 +17,9 @@ SCHEMA_VERSION = 1
 Severity = Literal["critical", "high", "medium", "low", "info"]
 SEVERITY_ORDER: dict[str, int] = {"critical": 4, "high": 3, "medium": 2, "low": 1, "info": 0}
 
-CommandName = Literal["find", "aggregate", "count", "distinct", "update", "delete", "insert", "other"]
+CommandName = Literal[
+    "find", "aggregate", "count", "distinct", "update", "delete", "insert", "other"
+]
 Source = Literal["profiler", "log"]
 
 

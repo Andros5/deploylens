@@ -7,10 +7,12 @@ has no write privileges at all.
 
 from __future__ import annotations
 
+import itertools
 import math
 from collections import Counter, defaultdict
 from collections.abc import Iterable, Mapping
 from datetime import datetime
+from pathlib import Path
 from typing import Any
 
 import bson
@@ -28,14 +30,15 @@ from deploylens.models import (
 )
 
 Doc = Mapping[str, Any]
+DB = Database[dict[str, Any]]
 _MAX_FIELD_DEPTH = 3
 
 
-class SourceUnavailable(Exception):
+class SourceUnavailableError(Exception):
     """A diagnostic source could not be read (missing privilege, disabled feature...)."""
 
 
-def read_profiler(db: Database[Doc], since: datetime | None, limit: int) -> list[Operation]:
+def read_profiler(db: DB, since: datetime | None, limit: int) -> list[Operation]:
     query: dict[str, Any] = {"ns": {"$not": {"$regex": r"\.system\."}}}
     if since is not None:
         query["ts"] = {"$gte": since}
@@ -43,27 +46,27 @@ def read_profiler(db: Database[Doc], since: datetime | None, limit: int) -> list
         cursor = db["system.profile"].find(query).sort("ts", 1).limit(limit)
         ops = [from_profiler(doc) for doc in cursor]
     except OperationFailure as exc:
-        raise SourceUnavailable(f"profiler on {db.name}: {exc.details or exc}") from exc
+        raise SourceUnavailableError(f"profiler on {db.name}: {exc.details or exc}") from exc
     return [op for op in ops if op is not None]
 
 
-def profiler_level(db: Database[Doc]) -> int | None:
+def profiler_level(db: DB) -> int | None:
     try:
         return int(db.command("profile", -1).get("was", 0))
     except PyMongoError:
         return None
 
 
-def read_get_log(admin: Database[Doc]) -> list[Operation]:
+def read_get_log(admin: DB) -> list[Operation]:
     try:
         lines = admin.command("getLog", "global").get("log", [])
     except OperationFailure as exc:
-        raise SourceUnavailable(f"getLog: {exc.details or exc}") from exc
+        raise SourceUnavailableError(f"getLog: {exc.details or exc}") from exc
     return parse_log_lines(str(line) for line in lines)
 
 
-def read_log_file(path: str) -> list[Operation]:
-    with open(path, encoding="utf-8", errors="replace") as fh:
+def read_log_file(path: str | Path) -> list[Operation]:
+    with Path(path).open(encoding="utf-8", errors="replace") as fh:
         return parse_log_lines(fh)
 
 
@@ -81,7 +84,7 @@ def _index_from_spec(spec: Doc) -> IndexInfo:
     )
 
 
-def read_indexes(db: Database[Doc], coll: str) -> list[IndexInfo]:
+def read_indexes(db: DB, coll: str) -> list[IndexInfo]:
     indexes = {spec["name"]: _index_from_spec(spec) for spec in db[coll].list_indexes()}
     try:
         for stat in db[coll].aggregate([{"$indexStats": {}}]):
@@ -92,18 +95,22 @@ def read_indexes(db: Database[Doc], coll: str) -> list[IndexInfo]:
             ops = accesses.get("ops", 0)
             ix.accesses = int(ops) + (ix.accesses or 0)
             since = accesses.get("since")
-            if isinstance(since, datetime) and (ix.accesses_since is None or since < ix.accesses_since):
+            if isinstance(since, datetime) and (
+                ix.accesses_since is None or since < ix.accesses_since
+            ):
                 ix.accesses_since = since
     except OperationFailure:
         pass  # $indexStats needs the indexStats privilege; accesses stay unknown
     return list(indexes.values())
 
 
-def read_coll_stats(db: Database[Doc], coll: str) -> dict[str, Any]:
+def read_coll_stats(db: DB, coll: str) -> dict[str, Any]:
     try:
         rows = list(db[coll].aggregate([{"$collStats": {"storageStats": {}, "count": {}}}]))
     except OperationFailure as exc:
-        raise SourceUnavailable(f"$collStats on {db.name}.{coll}: {exc.details or exc}") from exc
+        raise SourceUnavailableError(
+            f"$collStats on {db.name}.{coll}: {exc.details or exc}"
+        ) from exc
     if not rows:
         return {}
     storage = rows[0].get("storageStats", {})
@@ -193,16 +200,14 @@ def monotonic_fields(docs_newest_first: list[Doc], min_docs: int = 20) -> list[s
         if any(v is None for v in values):
             continue
         nums = [v for v in values if v is not None]
-        rises = sum(1 for a, b in zip(nums, nums[1:], strict=False) if b > a)
-        falls = sum(1 for a, b in zip(nums, nums[1:], strict=False) if b < a)
+        rises = sum(1 for a, b in itertools.pairwise(nums) if b > a)
+        falls = sum(1 for a, b in itertools.pairwise(nums) if b < a)
         if falls == 0 and rises >= 0.9 * (len(nums) - 1):
             result.append(field)
     return result
 
 
-def read_collection(
-    db: Database[Doc], coll: str, sample_size: int
-) -> CollectionInfo:
+def read_collection(db: DB, coll: str, sample_size: int) -> CollectionInfo:
     stats = read_coll_stats(db, coll)
     indexes = read_indexes(db, coll)
     sample: list[Doc] = []
@@ -233,8 +238,7 @@ def replayable_command(ns: str, command_name: str, command: Doc) -> dict[str, An
     coll = ns.split(".", 1)[1]
     body = clean_command(command)
     if command_name == "find":
-        out = {"find": coll, **{k: v for k, v in body.items() if k != "find"}}
-        return out
+        return {"find": coll, **{k: v for k, v in body.items() if k != "find"}}
     if command_name == "aggregate":
         return {"aggregate": coll, "pipeline": body.get("pipeline", []), "cursor": {}}
     if command_name == "count":
@@ -292,7 +296,7 @@ def summarize_explain(shape_id: str, explain: Doc) -> ExplainSummary:
 
 
 def explain_command(
-    db: Database[Doc], shape_id: str, command: dict[str, Any], max_time_ms: int
+    db: DB, shape_id: str, command: dict[str, Any], max_time_ms: int
 ) -> ExplainSummary | None:
     try:
         result = db.command(
