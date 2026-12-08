@@ -302,7 +302,14 @@ def doctor(
         console.print(f"[red]✗[/] MongoDB: {exc}")
     docker = shutil.which("docker")
     if docker:
-        console.print("[green]✓[/] docker found")
+        mem = docker_memory_bytes()
+        gib = f"{mem / 1024**3:.1f} GiB" if mem else "unknown"
+        console.print(f"[green]✓[/] docker found, memory for containers: {gib}")
+        if mem and mem < SMALL_SCALE_BELOW_BYTES:
+            console.print(
+                "[yellow]![/] under 4 GiB for Docker: `lab demo` will use --small data. The lab "
+                "itself peaks at about 0.9 GB (target 640 MB + shadow 230 MB)."
+            )
     else:
         console.print("[dim]·[/] docker not found (the lab is unavailable)")
     llm_ok = OpenAICompatibleClient(llm_url).available()
@@ -315,6 +322,25 @@ def doctor(
 
 
 # ---------------------------------------------------------------- lab
+
+SMALL_SCALE_BELOW_BYTES = 4 * 1024**3
+
+
+def docker_memory_bytes() -> int | None:
+    """Memory available to Docker (the WSL2 VM on Windows), or None if unknown."""
+    if not shutil.which("docker"):
+        return None
+    try:
+        out = subprocess.run(
+            ["docker", "info", "--format", "{{.MemTotal}}"],
+            capture_output=True,
+            text=True,
+            timeout=15,
+            check=True,
+        ).stdout.strip()
+        return int(out)
+    except (subprocess.SubprocessError, ValueError, OSError):
+        return None
 
 
 def _compose(*args: str) -> None:
@@ -410,11 +436,24 @@ def lab_run(
 
 @lab_app.command("demo")
 def lab_demo(
-    small: Annotated[bool, typer.Option(help="Smaller data for slow machines.")] = False,
+    small: Annotated[
+        bool | None,
+        typer.Option(
+            "--small/--full", help="Data size. Default: small when Docker has under 4 GiB."
+        ),
+    ] = None,
     rounds: Annotated[int, typer.Option()] = 6,
+    llm: Annotated[
+        bool, typer.Option(help="Explain findings with the local LLM once measuring is done.")
+    ] = True,
     out: OutOpt = DEFAULT_OUT,
 ) -> None:
     """End to end: lab up, all scenarios, scan, verify, report."""
+    if small is None:
+        mem = docker_memory_bytes()
+        small = bool(mem and mem < SMALL_SCALE_BELOW_BYTES)
+        if small:
+            err.print("[dim]Docker has under 4 GiB: using --small data.[/]")
     lab_up(replica=False, mongo_version=os.environ.get("MONGO_VERSION", "9.0"))
     lab_run(scenarios=None, uri=LAB_URI, small=small, seed=42)
     from deploylens.lab.scenarios import SCENARIOS
@@ -440,7 +479,7 @@ def lab_demo(
     report(
         scan_path=out / "scan.json",
         verification=out / "verification.json",
-        llm=True,
+        llm=llm,
         llm_url=os.environ.get("DEPLOYLENS_LLM_URL", "http://localhost:11434/v1"),
         llm_model=os.environ.get("DEPLOYLENS_LLM_MODEL", "qwen3.5:2b"),
         out=out / "report.html",
@@ -461,10 +500,23 @@ def evaluate(
         str, typer.Option(envvar="DEPLOYLENS_LLM_URL")
     ] = "http://localhost:11434/v1",
     llm_model: Annotated[str, typer.Option(envvar="DEPLOYLENS_LLM_MODEL")] = "qwen3.5:2b",
+    baseline_only: Annotated[
+        Path | None,
+        typer.Option(
+            "--baseline-only",
+            help="Only run the LLM baseline on packs saved by an earlier run (no MongoDB needed).",
+        ),
+    ] = None,
     out: OutOpt = Path("eval/results"),
 ) -> None:
     """Measure precision/recall per rule on held-out seeds, and the verified share."""
-    from deploylens.evaluation.harness import EvalOptions, run_evaluation
+    from deploylens.evaluation.harness import EvalOptions, run_baseline_only, run_evaluation
+
+    if baseline_only is not None:
+        run_baseline_only(
+            baseline_only, EvalOptions(llm_url=llm_url, llm_model=llm_model), out, console
+        )
+        return
 
     options = EvalOptions(
         seeds=[int(s) for s in seeds.split(",") if s.strip()],

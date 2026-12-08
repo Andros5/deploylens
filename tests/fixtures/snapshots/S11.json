@@ -1,0 +1,5972 @@
+{
+ "schema_version": 1,
+ "tool_version": "1.0.0",
+ "collected_at": "2026-12-08T23:22:51.048015Z",
+ "server": {
+  "version": "9.0.8",
+  "topology": "replica_set",
+  "host": "mongo1:27017",
+  "wt_cache_max_bytes": 268435456,
+  "wt_cache_used_bytes": 205869387,
+  "wt_cache_dirty_bytes": 8086366,
+  "profiler_levels": {
+   "dl_s11": 0
+  }
+ },
+ "databases": [
+  "dl_s11"
+ ],
+ "operations": [
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.517,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.773000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "find",
+   "command": {
+    "find": "events",
+    "filter": {
+     "deviceId": "dev-0051"
+    },
+    "sort": {
+     "ts": -1
+    },
+    "limit": 10
+   },
+   "millis": 0.145,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": "IXSCAN { deviceId: 1, ts: -1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "EBF6FD136D96519DDBDB268DA783496CAC4E614199D3AFC1E9BC7F13F1F50BE5",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.774000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.392,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.775000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.455,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.776000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.35,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.777000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.367,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.778000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.504,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.779000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "find",
+   "command": {
+    "find": "events",
+    "filter": {
+     "deviceId": "dev-0468"
+    },
+    "sort": {
+     "ts": -1
+    },
+    "limit": 10
+   },
+   "millis": 0.104,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": "IXSCAN { deviceId: 1, ts: -1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "EBF6FD136D96519DDBDB268DA783496CAC4E614199D3AFC1E9BC7F13F1F50BE5",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.780000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.395,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.781000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.356,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.782000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.445,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.783000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.43,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.784000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.3,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.785000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "find",
+   "command": {
+    "find": "events",
+    "filter": {
+     "deviceId": "dev-0173"
+    },
+    "sort": {
+     "ts": -1
+    },
+    "limit": 10
+   },
+   "millis": 0.093,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": "IXSCAN { deviceId: 1, ts: -1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "EBF6FD136D96519DDBDB268DA783496CAC4E614199D3AFC1E9BC7F13F1F50BE5",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.785000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.348,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.786000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.321,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.787000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.298,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.787000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.264,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.788000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.422,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.789000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "find",
+   "command": {
+    "find": "events",
+    "filter": {
+     "deviceId": "dev-0589"
+    },
+    "sort": {
+     "ts": -1
+    },
+    "limit": 10
+   },
+   "millis": 0.096,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": "IXSCAN { deviceId: 1, ts: -1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "EBF6FD136D96519DDBDB268DA783496CAC4E614199D3AFC1E9BC7F13F1F50BE5",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.789000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.331,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.790000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.337,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.791000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.296,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.792000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.324,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.793000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.386,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.793000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "find",
+   "command": {
+    "find": "events",
+    "filter": {
+     "deviceId": "dev-0040"
+    },
+    "sort": {
+     "ts": -1
+    },
+    "limit": 10
+   },
+   "millis": 0.136,
+   "keys_examined": 1,
+   "docs_examined": 1,
+   "n_returned": 1,
+   "plan_summary": "IXSCAN { deviceId: 1, ts: -1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "EBF6FD136D96519DDBDB268DA783496CAC4E614199D3AFC1E9BC7F13F1F50BE5",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.794000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.668,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.796000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.403,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.797000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.441,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.798000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.422,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.799000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.406,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.800000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "find",
+   "command": {
+    "find": "events",
+    "filter": {
+     "deviceId": "dev-0141"
+    },
+    "sort": {
+     "ts": -1
+    },
+    "limit": 10
+   },
+   "millis": 0.104,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": "IXSCAN { deviceId: 1, ts: -1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "EBF6FD136D96519DDBDB268DA783496CAC4E614199D3AFC1E9BC7F13F1F50BE5",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.800000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.397,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.801000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.426,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.802000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.497,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.804000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.351,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.805000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.437,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.806000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "find",
+   "command": {
+    "find": "events",
+    "filter": {
+     "deviceId": "dev-0442"
+    },
+    "sort": {
+     "ts": -1
+    },
+    "limit": 10
+   },
+   "millis": 0.123,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": "IXSCAN { deviceId: 1, ts: -1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "EBF6FD136D96519DDBDB268DA783496CAC4E614199D3AFC1E9BC7F13F1F50BE5",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.806000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.509,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.808000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.403,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.809000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.331,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.809000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.43,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.810000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.398,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.811000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "find",
+   "command": {
+    "find": "events",
+    "filter": {
+     "deviceId": "dev-0188"
+    },
+    "sort": {
+     "ts": -1
+    },
+    "limit": 10
+   },
+   "millis": 0.109,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": "IXSCAN { deviceId: 1, ts: -1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "EBF6FD136D96519DDBDB268DA783496CAC4E614199D3AFC1E9BC7F13F1F50BE5",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.812000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.375,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.813000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.357,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.814000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.471,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.815000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.319,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.816000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.314,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.817000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "find",
+   "command": {
+    "find": "events",
+    "filter": {
+     "deviceId": "dev-0930"
+    },
+    "sort": {
+     "ts": -1
+    },
+    "limit": 10
+   },
+   "millis": 0.108,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": "IXSCAN { deviceId: 1, ts: -1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "EBF6FD136D96519DDBDB268DA783496CAC4E614199D3AFC1E9BC7F13F1F50BE5",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.817000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.552,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.818000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.39,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.819000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.692,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.821000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.617,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.823000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.443,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.824000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "find",
+   "command": {
+    "find": "events",
+    "filter": {
+     "deviceId": "dev-0497"
+    },
+    "sort": {
+     "ts": -1
+    },
+    "limit": 10
+   },
+   "millis": 0.125,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": "IXSCAN { deviceId: 1, ts: -1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "EBF6FD136D96519DDBDB268DA783496CAC4E614199D3AFC1E9BC7F13F1F50BE5",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.825000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.526,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.826000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.517,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.827000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.423,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.829000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.359,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.830000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.388,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.831000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "find",
+   "command": {
+    "find": "events",
+    "filter": {
+     "deviceId": "dev-0930"
+    },
+    "sort": {
+     "ts": -1
+    },
+    "limit": 10
+   },
+   "millis": 0.108,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": "IXSCAN { deviceId: 1, ts: -1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "EBF6FD136D96519DDBDB268DA783496CAC4E614199D3AFC1E9BC7F13F1F50BE5",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.831000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.364,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.832000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.36,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.833000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.548,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.834000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.424,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.836000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.402,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.837000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "find",
+   "command": {
+    "find": "events",
+    "filter": {
+     "deviceId": "dev-0605"
+    },
+    "sort": {
+     "ts": -1
+    },
+    "limit": 10
+   },
+   "millis": 0.102,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": "IXSCAN { deviceId: 1, ts: -1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "EBF6FD136D96519DDBDB268DA783496CAC4E614199D3AFC1E9BC7F13F1F50BE5",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.837000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.4,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.839000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.432,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.840000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.352,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.841000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.259,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.842000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.427,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.842000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "find",
+   "command": {
+    "find": "events",
+    "filter": {
+     "deviceId": "dev-0749"
+    },
+    "sort": {
+     "ts": -1
+    },
+    "limit": 10
+   },
+   "millis": 0.095,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": "IXSCAN { deviceId: 1, ts: -1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "EBF6FD136D96519DDBDB268DA783496CAC4E614199D3AFC1E9BC7F13F1F50BE5",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.843000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.361,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.844000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.274,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.845000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.213,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.845000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.221,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.846000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.237,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.847000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "find",
+   "command": {
+    "find": "events",
+    "filter": {
+     "deviceId": "dev-0484"
+    },
+    "sort": {
+     "ts": -1
+    },
+    "limit": 10
+   },
+   "millis": 0.083,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": "IXSCAN { deviceId: 1, ts: -1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "EBF6FD136D96519DDBDB268DA783496CAC4E614199D3AFC1E9BC7F13F1F50BE5",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.847000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.447,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.848000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.288,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.849000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.263,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.850000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.319,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.850000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.315,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.851000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "find",
+   "command": {
+    "find": "events",
+    "filter": {
+     "deviceId": "dev-0026"
+    },
+    "sort": {
+     "ts": -1
+    },
+    "limit": 10
+   },
+   "millis": 0.123,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": "IXSCAN { deviceId: 1, ts: -1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "EBF6FD136D96519DDBDB268DA783496CAC4E614199D3AFC1E9BC7F13F1F50BE5",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.852000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.359,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.853000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.363,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.854000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.892,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.855000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.358,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.856000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.371,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.857000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "find",
+   "command": {
+    "find": "events",
+    "filter": {
+     "deviceId": "dev-0682"
+    },
+    "sort": {
+     "ts": -1
+    },
+    "limit": 10
+   },
+   "millis": 0.098,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": "IXSCAN { deviceId: 1, ts: -1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "EBF6FD136D96519DDBDB268DA783496CAC4E614199D3AFC1E9BC7F13F1F50BE5",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.857000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.416,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.858000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.298,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.859000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.256,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.860000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.509,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.861000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.393,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.862000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "find",
+   "command": {
+    "find": "events",
+    "filter": {
+     "deviceId": "dev-0428"
+    },
+    "sort": {
+     "ts": -1
+    },
+    "limit": 10
+   },
+   "millis": 0.093,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": "IXSCAN { deviceId: 1, ts: -1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "EBF6FD136D96519DDBDB268DA783496CAC4E614199D3AFC1E9BC7F13F1F50BE5",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.863000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.481,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.864000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.34,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.865000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.375,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.866000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.327,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.868000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.393,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.869000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "find",
+   "command": {
+    "find": "events",
+    "filter": {
+     "deviceId": "dev-0817"
+    },
+    "sort": {
+     "ts": -1
+    },
+    "limit": 10
+   },
+   "millis": 0.101,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": "IXSCAN { deviceId: 1, ts: -1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "EBF6FD136D96519DDBDB268DA783496CAC4E614199D3AFC1E9BC7F13F1F50BE5",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.869000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.332,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.870000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.318,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.871000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.328,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.872000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.256,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.873000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.364,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.873000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "find",
+   "command": {
+    "find": "events",
+    "filter": {
+     "deviceId": "dev-0413"
+    },
+    "sort": {
+     "ts": -1
+    },
+    "limit": 10
+   },
+   "millis": 0.103,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": "IXSCAN { deviceId: 1, ts: -1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "EBF6FD136D96519DDBDB268DA783496CAC4E614199D3AFC1E9BC7F13F1F50BE5",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.874000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.368,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.875000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.363,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.876000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.278,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.877000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.226,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.878000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.323,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.878000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "find",
+   "command": {
+    "find": "events",
+    "filter": {
+     "deviceId": "dev-0499"
+    },
+    "sort": {
+     "ts": -1
+    },
+    "limit": 10
+   },
+   "millis": 0.097,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": "IXSCAN { deviceId: 1, ts: -1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "EBF6FD136D96519DDBDB268DA783496CAC4E614199D3AFC1E9BC7F13F1F50BE5",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.879000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.286,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.880000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.223,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.880000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.328,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.881000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.23,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.882000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.299,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.883000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "find",
+   "command": {
+    "find": "events",
+    "filter": {
+     "deviceId": "dev-0313"
+    },
+    "sort": {
+     "ts": -1
+    },
+    "limit": 10
+   },
+   "millis": 0.113,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": "IXSCAN { deviceId: 1, ts: -1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "EBF6FD136D96519DDBDB268DA783496CAC4E614199D3AFC1E9BC7F13F1F50BE5",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.883000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.404,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.884000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.312,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.885000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.313,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.886000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.295,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.887000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "find",
+   "command": {
+    "find": "events",
+    "filter": {
+     "deviceId": "dev-0183"
+    },
+    "sort": {
+     "ts": -1
+    },
+    "limit": 10
+   },
+   "millis": 0.094,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": "IXSCAN { deviceId: 1, ts: -1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "EBF6FD136D96519DDBDB268DA783496CAC4E614199D3AFC1E9BC7F13F1F50BE5",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.888000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.349,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.888000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.367,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.889000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.321,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.890000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.304,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.891000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.231,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.892000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.272,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.893000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "find",
+   "command": {
+    "find": "events",
+    "filter": {
+     "deviceId": "dev-0793"
+    },
+    "sort": {
+     "ts": -1
+    },
+    "limit": 10
+   },
+   "millis": 0.11,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": "IXSCAN { deviceId: 1, ts: -1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "EBF6FD136D96519DDBDB268DA783496CAC4E614199D3AFC1E9BC7F13F1F50BE5",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.893000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.484,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.894000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.264,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.895000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.351,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.896000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.399,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.897000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.325,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.898000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "find",
+   "command": {
+    "find": "events",
+    "filter": {
+     "deviceId": "dev-0406"
+    },
+    "sort": {
+     "ts": -1
+    },
+    "limit": 10
+   },
+   "millis": 0.101,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": "IXSCAN { deviceId: 1, ts: -1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "EBF6FD136D96519DDBDB268DA783496CAC4E614199D3AFC1E9BC7F13F1F50BE5",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.899000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.367,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.899000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.733,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.901000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.887,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.902000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.411,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.903000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.293,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.904000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "find",
+   "command": {
+    "find": "events",
+    "filter": {
+     "deviceId": "dev-0926"
+    },
+    "sort": {
+     "ts": -1
+    },
+    "limit": 10
+   },
+   "millis": 0.105,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": "IXSCAN { deviceId: 1, ts: -1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "EBF6FD136D96519DDBDB268DA783496CAC4E614199D3AFC1E9BC7F13F1F50BE5",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.904000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.526,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.906000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 1.632,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.908000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.683,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.910000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.9,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.911000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.462,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.912000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "find",
+   "command": {
+    "find": "events",
+    "filter": {
+     "deviceId": "dev-0242"
+    },
+    "sort": {
+     "ts": -1
+    },
+    "limit": 10
+   },
+   "millis": 0.108,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": "IXSCAN { deviceId: 1, ts: -1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "EBF6FD136D96519DDBDB268DA783496CAC4E614199D3AFC1E9BC7F13F1F50BE5",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.913000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.386,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.914000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.332,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.915000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.268,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.916000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.236,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.917000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.322,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.917000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "find",
+   "command": {
+    "find": "events",
+    "filter": {
+     "deviceId": "dev-0046"
+    },
+    "sort": {
+     "ts": -1
+    },
+    "limit": 10
+   },
+   "millis": 0.098,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": "IXSCAN { deviceId: 1, ts: -1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "EBF6FD136D96519DDBDB268DA783496CAC4E614199D3AFC1E9BC7F13F1F50BE5",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.918000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.399,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.919000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.242,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.920000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.271,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.920000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.24,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.921000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.39,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.922000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "find",
+   "command": {
+    "find": "events",
+    "filter": {
+     "deviceId": "dev-0128"
+    },
+    "sort": {
+     "ts": -1
+    },
+    "limit": 10
+   },
+   "millis": 0.096,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": "IXSCAN { deviceId: 1, ts: -1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "EBF6FD136D96519DDBDB268DA783496CAC4E614199D3AFC1E9BC7F13F1F50BE5",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.923000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.64,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.924000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.469,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.925000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.348,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.926000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.523,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.927000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.316,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.928000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "find",
+   "command": {
+    "find": "events",
+    "filter": {
+     "deviceId": "dev-0190"
+    },
+    "sort": {
+     "ts": -1
+    },
+    "limit": 10
+   },
+   "millis": 0.112,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": "IXSCAN { deviceId: 1, ts: -1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "EBF6FD136D96519DDBDB268DA783496CAC4E614199D3AFC1E9BC7F13F1F50BE5",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.928000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.328,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.929000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.312,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.930000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.397,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.931000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.413,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.932000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.301,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.933000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "find",
+   "command": {
+    "find": "events",
+    "filter": {
+     "deviceId": "dev-0112"
+    },
+    "sort": {
+     "ts": -1
+    },
+    "limit": 10
+   },
+   "millis": 0.111,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": "IXSCAN { deviceId: 1, ts: -1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "EBF6FD136D96519DDBDB268DA783496CAC4E614199D3AFC1E9BC7F13F1F50BE5",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.933000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.397,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.934000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.483,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.935000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.457,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.936000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.472,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.937000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.34,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.938000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "find",
+   "command": {
+    "find": "events",
+    "filter": {
+     "deviceId": "dev-0137"
+    },
+    "sort": {
+     "ts": -1
+    },
+    "limit": 10
+   },
+   "millis": 0.148,
+   "keys_examined": 1,
+   "docs_examined": 1,
+   "n_returned": 1,
+   "plan_summary": "IXSCAN { deviceId: 1, ts: -1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "EBF6FD136D96519DDBDB268DA783496CAC4E614199D3AFC1E9BC7F13F1F50BE5",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.939000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.475,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.940000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.315,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.941000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.344,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.942000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.509,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.943000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.343,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.944000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "find",
+   "command": {
+    "find": "events",
+    "filter": {
+     "deviceId": "dev-0697"
+    },
+    "sort": {
+     "ts": -1
+    },
+    "limit": 10
+   },
+   "millis": 0.123,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": "IXSCAN { deviceId: 1, ts: -1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "EBF6FD136D96519DDBDB268DA783496CAC4E614199D3AFC1E9BC7F13F1F50BE5",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.944000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.423,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.945000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.386,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.946000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.276,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.947000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.287,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.948000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.284,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.949000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "find",
+   "command": {
+    "find": "events",
+    "filter": {
+     "deviceId": "dev-0568"
+    },
+    "sort": {
+     "ts": -1
+    },
+    "limit": 10
+   },
+   "millis": 0.107,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": "IXSCAN { deviceId: 1, ts: -1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "EBF6FD136D96519DDBDB268DA783496CAC4E614199D3AFC1E9BC7F13F1F50BE5",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.949000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.329,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.950000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.556,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.951000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.316,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.952000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.412,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.953000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.433,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.954000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "find",
+   "command": {
+    "find": "events",
+    "filter": {
+     "deviceId": "dev-0826"
+    },
+    "sort": {
+     "ts": -1
+    },
+    "limit": 10
+   },
+   "millis": 0.092,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": "IXSCAN { deviceId: 1, ts: -1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "EBF6FD136D96519DDBDB268DA783496CAC4E614199D3AFC1E9BC7F13F1F50BE5",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.955000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.363,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.956000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.271,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.957000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.266,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.957000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.491,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.959000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.309,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.959000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "find",
+   "command": {
+    "find": "events",
+    "filter": {
+     "deviceId": "dev-0903"
+    },
+    "sort": {
+     "ts": -1
+    },
+    "limit": 10
+   },
+   "millis": 0.091,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": "IXSCAN { deviceId: 1, ts: -1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "EBF6FD136D96519DDBDB268DA783496CAC4E614199D3AFC1E9BC7F13F1F50BE5",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.960000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.405,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.961000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.33,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.962000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.365,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.963000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.33,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.964000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.405,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.964000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "find",
+   "command": {
+    "find": "events",
+    "filter": {
+     "deviceId": "dev-0073"
+    },
+    "sort": {
+     "ts": -1
+    },
+    "limit": 10
+   },
+   "millis": 0.098,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": "IXSCAN { deviceId: 1, ts: -1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "EBF6FD136D96519DDBDB268DA783496CAC4E614199D3AFC1E9BC7F13F1F50BE5",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.965000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.324,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.966000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.391,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.967000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.325,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.967000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.387,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.968000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.292,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.969000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "find",
+   "command": {
+    "find": "events",
+    "filter": {
+     "deviceId": "dev-0465"
+    },
+    "sort": {
+     "ts": -1
+    },
+    "limit": 10
+   },
+   "millis": 0.123,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": "IXSCAN { deviceId: 1, ts: -1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "EBF6FD136D96519DDBDB268DA783496CAC4E614199D3AFC1E9BC7F13F1F50BE5",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.970000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.438,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.971000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.305,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.972000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.32,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.972000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.269,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.973000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.25,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.974000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "find",
+   "command": {
+    "find": "events",
+    "filter": {
+     "deviceId": "dev-0454"
+    },
+    "sort": {
+     "ts": -1
+    },
+    "limit": 10
+   },
+   "millis": 0.11,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": "IXSCAN { deviceId: 1, ts: -1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "EBF6FD136D96519DDBDB268DA783496CAC4E614199D3AFC1E9BC7F13F1F50BE5",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.974000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.365,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.975000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.344,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.976000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.453,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.977000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.318,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.978000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.292,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.979000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "find",
+   "command": {
+    "find": "events",
+    "filter": {
+     "deviceId": "dev-0985"
+    },
+    "sort": {
+     "ts": -1
+    },
+    "limit": 10
+   },
+   "millis": 0.094,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": "IXSCAN { deviceId: 1, ts: -1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "EBF6FD136D96519DDBDB268DA783496CAC4E614199D3AFC1E9BC7F13F1F50BE5",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.979000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.312,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.980000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.245,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.981000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.203,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.981000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.336,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.982000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.253,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.983000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "find",
+   "command": {
+    "find": "events",
+    "filter": {
+     "deviceId": "dev-0245"
+    },
+    "sort": {
+     "ts": -1
+    },
+    "limit": 10
+   },
+   "millis": 0.099,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": "IXSCAN { deviceId: 1, ts: -1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "EBF6FD136D96519DDBDB268DA783496CAC4E614199D3AFC1E9BC7F13F1F50BE5",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.983000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.24,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.984000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.207,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.984000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.199,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.985000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.219,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.986000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.284,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.986000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "find",
+   "command": {
+    "find": "events",
+    "filter": {
+     "deviceId": "dev-0066"
+    },
+    "sort": {
+     "ts": -1
+    },
+    "limit": 10
+   },
+   "millis": 0.107,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": "IXSCAN { deviceId: 1, ts: -1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "EBF6FD136D96519DDBDB268DA783496CAC4E614199D3AFC1E9BC7F13F1F50BE5",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.987000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.296,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.987000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.208,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.988000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.216,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.989000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.209,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.989000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.257,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.990000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "find",
+   "command": {
+    "find": "events",
+    "filter": {
+     "deviceId": "dev-0806"
+    },
+    "sort": {
+     "ts": -1
+    },
+    "limit": 10
+   },
+   "millis": 0.092,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": "IXSCAN { deviceId: 1, ts: -1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "EBF6FD136D96519DDBDB268DA783496CAC4E614199D3AFC1E9BC7F13F1F50BE5",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.990000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.283,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.991000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.386,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.992000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.218,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.992000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.226,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.993000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.231,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.994000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "find",
+   "command": {
+    "find": "events",
+    "filter": {
+     "deviceId": "dev-0024"
+    },
+    "sort": {
+     "ts": -1
+    },
+    "limit": 10
+   },
+   "millis": 0.099,
+   "keys_examined": 1,
+   "docs_examined": 1,
+   "n_returned": 1,
+   "plan_summary": "IXSCAN { deviceId: 1, ts: -1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "EBF6FD136D96519DDBDB268DA783496CAC4E614199D3AFC1E9BC7F13F1F50BE5",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.994000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.265,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.995000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.21,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.995000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.342,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.996000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.216,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.997000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.24,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.997000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "find",
+   "command": {
+    "find": "events",
+    "filter": {
+     "deviceId": "dev-0086"
+    },
+    "sort": {
+     "ts": -1
+    },
+    "limit": 10
+   },
+   "millis": 0.089,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": "IXSCAN { deviceId: 1, ts: -1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "EBF6FD136D96519DDBDB268DA783496CAC4E614199D3AFC1E9BC7F13F1F50BE5",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.998000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.323,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.998000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.277,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.999000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.375,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:51",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.44,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:51.001000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.461,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:51.002000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "find",
+   "command": {
+    "find": "events",
+    "filter": {
+     "deviceId": "dev-0203"
+    },
+    "sort": {
+     "ts": -1
+    },
+    "limit": 10
+   },
+   "millis": 0.096,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": "IXSCAN { deviceId: 1, ts: -1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "EBF6FD136D96519DDBDB268DA783496CAC4E614199D3AFC1E9BC7F13F1F50BE5",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:51.003000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.364,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:51.004000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.458,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:51.005000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.263,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:51.005000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.272,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:51.006000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.398,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:51.007000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "find",
+   "command": {
+    "find": "events",
+    "filter": {
+     "deviceId": "dev-0723"
+    },
+    "sort": {
+     "ts": -1
+    },
+    "limit": 10
+   },
+   "millis": 0.103,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": "IXSCAN { deviceId: 1, ts: -1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "EBF6FD136D96519DDBDB268DA783496CAC4E614199D3AFC1E9BC7F13F1F50BE5",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:51.008000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.968,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:51.009000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.669,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:51.011000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.374,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:51.012000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.342,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:51.013000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.298,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:51.014000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "find",
+   "command": {
+    "find": "events",
+    "filter": {
+     "deviceId": "dev-0924"
+    },
+    "sort": {
+     "ts": -1
+    },
+    "limit": 10
+   },
+   "millis": 0.1,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": "IXSCAN { deviceId: 1, ts: -1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "EBF6FD136D96519DDBDB268DA783496CAC4E614199D3AFC1E9BC7F13F1F50BE5",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:51.014000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.388,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:51.015000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.285,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:51.016000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.393,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:51.017000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.263,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:51.018000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.362,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:51.019000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "find",
+   "command": {
+    "find": "events",
+    "filter": {
+     "deviceId": "dev-0695"
+    },
+    "sort": {
+     "ts": -1
+    },
+    "limit": 10
+   },
+   "millis": 0.095,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": "IXSCAN { deviceId: 1, ts: -1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "EBF6FD136D96519DDBDB268DA783496CAC4E614199D3AFC1E9BC7F13F1F50BE5",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:51.019000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.328,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:51.020000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.307,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:51.021000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.257,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:51.022000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s11.events",
+   "command_name": "insert",
+   "command": {
+    "insert": "events"
+   },
+   "millis": 0.396,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plan_summary": null,
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "45453AFB30FE6E2A96A39BBDA451F7A6A7FA98060A9E1FEF8F4E0804E40FF727",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:51.023000",
+   "getmores": 0
+  }
+ ],
+ "collections": [
+  {
+   "ns": "dl_s11.events",
+   "count": 240,
+   "size_bytes": 23449,
+   "avg_obj_size": 97.0,
+   "storage_size_bytes": 4096,
+   "total_index_size_bytes": 16384,
+   "indexes": [
+    {
+     "name": "_id_",
+     "key": [
+      [
+       "_id",
+       1
+      ]
+     ],
+     "unique": false,
+     "sparse": false,
+     "hidden": false,
+     "partial": false,
+     "ttl": false,
+     "collation": false,
+     "accesses": 0,
+     "accesses_since": "2026-12-08T23:22:50.762000"
+    },
+    {
+     "name": "deviceId_1_ts_-1",
+     "key": [
+      [
+       "deviceId",
+       1
+      ],
+      [
+       "ts",
+       -1
+      ]
+     ],
+     "unique": false,
+     "sparse": false,
+     "hidden": false,
+     "partial": false,
+     "ttl": false,
+     "collation": false,
+     "accesses": 48,
+     "accesses_since": "2026-12-08T23:22:50.766000"
+    }
+   ],
+   "sampled_docs": 200,
+   "doc_size_p50": 97.0,
+   "doc_size_p95": 100.0,
+   "doc_size_max": 100,
+   "fields": [
+    {
+     "path": "_id",
+     "present_ratio": 1.0,
+     "types": {
+      "objectid": 200
+     },
+     "array_len_p50": null,
+     "array_len_p95": null,
+     "array_len_max": null
+    },
+    {
+     "path": "deviceId",
+     "present_ratio": 1.0,
+     "types": {
+      "string": 200
+     },
+     "array_len_p50": null,
+     "array_len_p95": null,
+     "array_len_max": null
+    },
+    {
+     "path": "kind",
+     "present_ratio": 1.0,
+     "types": {
+      "string": 200
+     },
+     "array_len_p50": null,
+     "array_len_p95": null,
+     "array_len_max": null
+    },
+    {
+     "path": "seq",
+     "present_ratio": 1.0,
+     "types": {
+      "number": 200
+     },
+     "array_len_p50": null,
+     "array_len_p95": null,
+     "array_len_max": null
+    },
+    {
+     "path": "ts",
+     "present_ratio": 1.0,
+     "types": {
+      "date": 200
+     },
+     "array_len_p50": null,
+     "array_len_p95": null,
+     "array_len_max": null
+    },
+    {
+     "path": "value",
+     "present_ratio": 1.0,
+     "types": {
+      "number": 200
+     },
+     "array_len_p50": null,
+     "array_len_p95": null,
+     "array_len_max": null
+    }
+   ],
+   "natural_order_monotonic": [
+    "ts",
+    "seq"
+   ]
+  }
+ ],
+ "explains": [
+  {
+   "shape_id": "2f0b1ba474c70fd8",
+   "winning_plan": "LIMIT <- FETCH <- IXSCAN {'deviceId': 1, 'ts': -1}",
+   "stages": [
+    "LIMIT",
+    "FETCH",
+    "IXSCAN {'deviceId': 1, 'ts': -1}"
+   ],
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "execution_millis": 0,
+   "rejected_plans": 0
+  }
+ ],
+ "sources": [
+  "profiler",
+  "$collStats, listIndexes, $indexStats, $sample",
+  "explain executionStats (top 1 shapes)"
+ ],
+ "warnings": [],
+ "redacted": false
+}

@@ -1,0 +1,3149 @@
+{
+ "schema_version": 1,
+ "tool_version": "1.0.0",
+ "collected_at": "2026-12-08T23:22:49.122509Z",
+ "server": {
+  "version": "9.0.8",
+  "topology": "replica_set",
+  "host": "mongo1:27017",
+  "wt_cache_max_bytes": 268435456,
+  "wt_cache_used_bytes": 184032168,
+  "wt_cache_dirty_bytes": 1125883,
+  "profiler_levels": {
+   "dl_s07": 0
+  }
+ },
+ "databases": [
+  "dl_s07"
+ ],
+ "operations": [
+  {
+   "source": "profiler",
+   "ns": "dl_s07.customers",
+   "command_name": "find",
+   "command": {
+    "find": "customers",
+    "filter": {
+     "email": {
+      "$regex": "^user5946@",
+      "$options": "i"
+     }
+    }
+   },
+   "millis": 12.285,
+   "keys_examined": 15000,
+   "docs_examined": 1,
+   "n_returned": 1,
+   "plan_summary": "IXSCAN { email: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "36838924FB269BC77333C87DC7B5C5F19C76E4B004A415D340FE74D2F22686BE",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:48.335000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s07.customers",
+   "command_name": "find",
+   "command": {
+    "find": "customers",
+    "filter": {
+     "email": {
+      "$regex": "^user4236@",
+      "$options": "i"
+     }
+    }
+   },
+   "millis": 6.854,
+   "keys_examined": 15000,
+   "docs_examined": 1,
+   "n_returned": 1,
+   "plan_summary": "IXSCAN { email: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "36838924FB269BC77333C87DC7B5C5F19C76E4B004A415D340FE74D2F22686BE",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:48.342000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s07.customers",
+   "command_name": "find",
+   "command": {
+    "find": "customers",
+    "filter": {
+     "email": {
+      "$regex": "^user422@",
+      "$options": "i"
+     }
+    }
+   },
+   "millis": 5.136,
+   "keys_examined": 15000,
+   "docs_examined": 1,
+   "n_returned": 1,
+   "plan_summary": "IXSCAN { email: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "36838924FB269BC77333C87DC7B5C5F19C76E4B004A415D340FE74D2F22686BE",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:48.348000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s07.customers",
+   "command_name": "find",
+   "command": {
+    "find": "customers",
+    "filter": {
+     "email": {
+      "$regex": "^user8954@",
+      "$options": "i"
+     }
+    }
+   },
+   "millis": 6.498,
+   "keys_examined": 15000,
+   "docs_examined": 1,
+   "n_returned": 1,
+   "plan_summary": "IXSCAN { email: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "36838924FB269BC77333C87DC7B5C5F19C76E4B004A415D340FE74D2F22686BE",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:48.355000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s07.customers",
+   "command_name": "find",
+   "command": {
+    "find": "customers",
+    "filter": {
+     "email": {
+      "$regex": "^user3762@",
+      "$options": "i"
+     }
+    }
+   },
+   "millis": 5.515,
+   "keys_examined": 15000,
+   "docs_examined": 1,
+   "n_returned": 1,
+   "plan_summary": "IXSCAN { email: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "36838924FB269BC77333C87DC7B5C5F19C76E4B004A415D340FE74D2F22686BE",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:48.361000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s07.customers",
+   "command_name": "find",
+   "command": {
+    "find": "customers",
+    "filter": {
+     "email": {
+      "$regex": "^user10533@",
+      "$options": "i"
+     }
+    }
+   },
+   "millis": 7.35,
+   "keys_examined": 15000,
+   "docs_examined": 1,
+   "n_returned": 1,
+   "plan_summary": "IXSCAN { email: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "36838924FB269BC77333C87DC7B5C5F19C76E4B004A415D340FE74D2F22686BE",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:48.369000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s07.customers",
+   "command_name": "find",
+   "command": {
+    "find": "customers",
+    "filter": {
+     "email": {
+      "$regex": "^user9610@",
+      "$options": "i"
+     }
+    }
+   },
+   "millis": 5.449,
+   "keys_examined": 15000,
+   "docs_examined": 1,
+   "n_returned": 1,
+   "plan_summary": "IXSCAN { email: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "36838924FB269BC77333C87DC7B5C5F19C76E4B004A415D340FE74D2F22686BE",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:48.375000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s07.customers",
+   "command_name": "find",
+   "command": {
+    "find": "customers",
+    "filter": {
+     "email": {
+      "$regex": "^user2850@",
+      "$options": "i"
+     }
+    }
+   },
+   "millis": 6.01,
+   "keys_examined": 15000,
+   "docs_examined": 1,
+   "n_returned": 1,
+   "plan_summary": "IXSCAN { email: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "36838924FB269BC77333C87DC7B5C5F19C76E4B004A415D340FE74D2F22686BE",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:48.382000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s07.customers",
+   "command_name": "find",
+   "command": {
+    "find": "customers",
+    "filter": {
+     "email": {
+      "$regex": "^user2660@",
+      "$options": "i"
+     }
+    }
+   },
+   "millis": 5.931,
+   "keys_examined": 15000,
+   "docs_examined": 1,
+   "n_returned": 1,
+   "plan_summary": "IXSCAN { email: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "36838924FB269BC77333C87DC7B5C5F19C76E4B004A415D340FE74D2F22686BE",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:48.388000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s07.customers",
+   "command_name": "find",
+   "command": {
+    "find": "customers",
+    "filter": {
+     "email": {
+      "$regex": "^user224@",
+      "$options": "i"
+     }
+    }
+   },
+   "millis": 5.87,
+   "keys_examined": 15000,
+   "docs_examined": 1,
+   "n_returned": 1,
+   "plan_summary": "IXSCAN { email: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "36838924FB269BC77333C87DC7B5C5F19C76E4B004A415D340FE74D2F22686BE",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:48.394000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s07.customers",
+   "command_name": "find",
+   "command": {
+    "find": "customers",
+    "filter": {
+     "email": {
+      "$regex": "^user1437@",
+      "$options": "i"
+     }
+    }
+   },
+   "millis": 5.842,
+   "keys_examined": 15000,
+   "docs_examined": 1,
+   "n_returned": 1,
+   "plan_summary": "IXSCAN { email: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "36838924FB269BC77333C87DC7B5C5F19C76E4B004A415D340FE74D2F22686BE",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:48.401000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s07.customers",
+   "command_name": "find",
+   "command": {
+    "find": "customers",
+    "filter": {
+     "email": {
+      "$regex": "^user3823@",
+      "$options": "i"
+     }
+    }
+   },
+   "millis": 5.776,
+   "keys_examined": 15000,
+   "docs_examined": 1,
+   "n_returned": 1,
+   "plan_summary": "IXSCAN { email: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "36838924FB269BC77333C87DC7B5C5F19C76E4B004A415D340FE74D2F22686BE",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:48.407000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s07.customers",
+   "command_name": "find",
+   "command": {
+    "find": "customers",
+    "filter": {
+     "email": {
+      "$regex": "^user2487@",
+      "$options": "i"
+     }
+    }
+   },
+   "millis": 5.783,
+   "keys_examined": 15000,
+   "docs_examined": 1,
+   "n_returned": 1,
+   "plan_summary": "IXSCAN { email: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "36838924FB269BC77333C87DC7B5C5F19C76E4B004A415D340FE74D2F22686BE",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:48.414000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s07.customers",
+   "command_name": "find",
+   "command": {
+    "find": "customers",
+    "filter": {
+     "email": {
+      "$regex": "^user10578@",
+      "$options": "i"
+     }
+    }
+   },
+   "millis": 6.315,
+   "keys_examined": 15000,
+   "docs_examined": 1,
+   "n_returned": 1,
+   "plan_summary": "IXSCAN { email: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "36838924FB269BC77333C87DC7B5C5F19C76E4B004A415D340FE74D2F22686BE",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:48.421000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s07.customers",
+   "command_name": "find",
+   "command": {
+    "find": "customers",
+    "filter": {
+     "email": {
+      "$regex": "^user2602@",
+      "$options": "i"
+     }
+    }
+   },
+   "millis": 5.942,
+   "keys_examined": 15000,
+   "docs_examined": 1,
+   "n_returned": 1,
+   "plan_summary": "IXSCAN { email: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "36838924FB269BC77333C87DC7B5C5F19C76E4B004A415D340FE74D2F22686BE",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:48.427000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s07.customers",
+   "command_name": "find",
+   "command": {
+    "find": "customers",
+    "filter": {
+     "email": {
+      "$regex": "^user3471@",
+      "$options": "i"
+     }
+    }
+   },
+   "millis": 5.924,
+   "keys_examined": 15000,
+   "docs_examined": 1,
+   "n_returned": 1,
+   "plan_summary": "IXSCAN { email: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "36838924FB269BC77333C87DC7B5C5F19C76E4B004A415D340FE74D2F22686BE",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:48.434000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s07.customers",
+   "command_name": "find",
+   "command": {
+    "find": "customers",
+    "filter": {
+     "email": {
+      "$regex": "^user680@",
+      "$options": "i"
+     }
+    }
+   },
+   "millis": 6.123,
+   "keys_examined": 15000,
+   "docs_examined": 1,
+   "n_returned": 1,
+   "plan_summary": "IXSCAN { email: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "36838924FB269BC77333C87DC7B5C5F19C76E4B004A415D340FE74D2F22686BE",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:48.440000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s07.customers",
+   "command_name": "find",
+   "command": {
+    "find": "customers",
+    "filter": {
+     "email": {
+      "$regex": "^user6172@",
+      "$options": "i"
+     }
+    }
+   },
+   "millis": 6.306,
+   "keys_examined": 15000,
+   "docs_examined": 1,
+   "n_returned": 1,
+   "plan_summary": "IXSCAN { email: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "36838924FB269BC77333C87DC7B5C5F19C76E4B004A415D340FE74D2F22686BE",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:48.447000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s07.customers",
+   "command_name": "find",
+   "command": {
+    "find": "customers",
+    "filter": {
+     "email": {
+      "$regex": "^user5563@",
+      "$options": "i"
+     }
+    }
+   },
+   "millis": 6.488,
+   "keys_examined": 15000,
+   "docs_examined": 1,
+   "n_returned": 1,
+   "plan_summary": "IXSCAN { email: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "36838924FB269BC77333C87DC7B5C5F19C76E4B004A415D340FE74D2F22686BE",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:48.454000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s07.customers",
+   "command_name": "find",
+   "command": {
+    "find": "customers",
+    "filter": {
+     "email": {
+      "$regex": "^user14594@",
+      "$options": "i"
+     }
+    }
+   },
+   "millis": 6.219,
+   "keys_examined": 15000,
+   "docs_examined": 1,
+   "n_returned": 1,
+   "plan_summary": "IXSCAN { email: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "36838924FB269BC77333C87DC7B5C5F19C76E4B004A415D340FE74D2F22686BE",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:48.461000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s07.customers",
+   "command_name": "find",
+   "command": {
+    "find": "customers",
+    "filter": {
+     "email": {
+      "$regex": "^user6817@",
+      "$options": "i"
+     }
+    }
+   },
+   "millis": 5.973,
+   "keys_examined": 15000,
+   "docs_examined": 1,
+   "n_returned": 1,
+   "plan_summary": "IXSCAN { email: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "36838924FB269BC77333C87DC7B5C5F19C76E4B004A415D340FE74D2F22686BE",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:48.468000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s07.customers",
+   "command_name": "find",
+   "command": {
+    "find": "customers",
+    "filter": {
+     "email": {
+      "$regex": "^user12429@",
+      "$options": "i"
+     }
+    }
+   },
+   "millis": 5.677,
+   "keys_examined": 15000,
+   "docs_examined": 1,
+   "n_returned": 1,
+   "plan_summary": "IXSCAN { email: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "36838924FB269BC77333C87DC7B5C5F19C76E4B004A415D340FE74D2F22686BE",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:48.474000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s07.customers",
+   "command_name": "find",
+   "command": {
+    "find": "customers",
+    "filter": {
+     "email": {
+      "$regex": "^user12471@",
+      "$options": "i"
+     }
+    }
+   },
+   "millis": 5.71,
+   "keys_examined": 15000,
+   "docs_examined": 1,
+   "n_returned": 1,
+   "plan_summary": "IXSCAN { email: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "36838924FB269BC77333C87DC7B5C5F19C76E4B004A415D340FE74D2F22686BE",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:48.480000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s07.customers",
+   "command_name": "find",
+   "command": {
+    "find": "customers",
+    "filter": {
+     "email": {
+      "$regex": "^user9938@",
+      "$options": "i"
+     }
+    }
+   },
+   "millis": 5.954,
+   "keys_examined": 15000,
+   "docs_examined": 1,
+   "n_returned": 1,
+   "plan_summary": "IXSCAN { email: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "36838924FB269BC77333C87DC7B5C5F19C76E4B004A415D340FE74D2F22686BE",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:48.487000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s07.customers",
+   "command_name": "find",
+   "command": {
+    "find": "customers",
+    "filter": {
+     "email": {
+      "$regex": "^user11304@",
+      "$options": "i"
+     }
+    }
+   },
+   "millis": 5.783,
+   "keys_examined": 15000,
+   "docs_examined": 1,
+   "n_returned": 1,
+   "plan_summary": "IXSCAN { email: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "36838924FB269BC77333C87DC7B5C5F19C76E4B004A415D340FE74D2F22686BE",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:48.493000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s07.customers",
+   "command_name": "find",
+   "command": {
+    "find": "customers",
+    "filter": {
+     "email": {
+      "$regex": "^user174@",
+      "$options": "i"
+     }
+    }
+   },
+   "millis": 5.669,
+   "keys_examined": 15000,
+   "docs_examined": 1,
+   "n_returned": 1,
+   "plan_summary": "IXSCAN { email: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "36838924FB269BC77333C87DC7B5C5F19C76E4B004A415D340FE74D2F22686BE",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:48.499000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s07.customers",
+   "command_name": "find",
+   "command": {
+    "find": "customers",
+    "filter": {
+     "email": {
+      "$regex": "^user6807@",
+      "$options": "i"
+     }
+    }
+   },
+   "millis": 5.497,
+   "keys_examined": 15000,
+   "docs_examined": 1,
+   "n_returned": 1,
+   "plan_summary": "IXSCAN { email: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "36838924FB269BC77333C87DC7B5C5F19C76E4B004A415D340FE74D2F22686BE",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:48.505000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s07.customers",
+   "command_name": "find",
+   "command": {
+    "find": "customers",
+    "filter": {
+     "email": {
+      "$regex": "^user7285@",
+      "$options": "i"
+     }
+    }
+   },
+   "millis": 5.278,
+   "keys_examined": 15000,
+   "docs_examined": 1,
+   "n_returned": 1,
+   "plan_summary": "IXSCAN { email: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "36838924FB269BC77333C87DC7B5C5F19C76E4B004A415D340FE74D2F22686BE",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:48.511000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s07.customers",
+   "command_name": "find",
+   "command": {
+    "find": "customers",
+    "filter": {
+     "email": {
+      "$regex": "^user6788@",
+      "$options": "i"
+     }
+    }
+   },
+   "millis": 5.238,
+   "keys_examined": 15000,
+   "docs_examined": 1,
+   "n_returned": 1,
+   "plan_summary": "IXSCAN { email: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "36838924FB269BC77333C87DC7B5C5F19C76E4B004A415D340FE74D2F22686BE",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:48.517000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s07.customers",
+   "command_name": "find",
+   "command": {
+    "find": "customers",
+    "filter": {
+     "email": {
+      "$regex": "^user1415@",
+      "$options": "i"
+     }
+    }
+   },
+   "millis": 5.214,
+   "keys_examined": 15000,
+   "docs_examined": 1,
+   "n_returned": 1,
+   "plan_summary": "IXSCAN { email: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "36838924FB269BC77333C87DC7B5C5F19C76E4B004A415D340FE74D2F22686BE",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:48.523000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s07.customers",
+   "command_name": "find",
+   "command": {
+    "find": "customers",
+    "filter": {
+     "email": {
+      "$regex": "^user2719@",
+      "$options": "i"
+     }
+    }
+   },
+   "millis": 5.532,
+   "keys_examined": 15000,
+   "docs_examined": 1,
+   "n_returned": 1,
+   "plan_summary": "IXSCAN { email: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "36838924FB269BC77333C87DC7B5C5F19C76E4B004A415D340FE74D2F22686BE",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:48.529000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s07.customers",
+   "command_name": "find",
+   "command": {
+    "find": "customers",
+    "filter": {
+     "email": {
+      "$regex": "^user14217@",
+      "$options": "i"
+     }
+    }
+   },
+   "millis": 5.813,
+   "keys_examined": 15000,
+   "docs_examined": 1,
+   "n_returned": 1,
+   "plan_summary": "IXSCAN { email: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "36838924FB269BC77333C87DC7B5C5F19C76E4B004A415D340FE74D2F22686BE",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:48.535000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s07.customers",
+   "command_name": "find",
+   "command": {
+    "find": "customers",
+    "filter": {
+     "email": {
+      "$regex": "^user7626@",
+      "$options": "i"
+     }
+    }
+   },
+   "millis": 5.819,
+   "keys_examined": 15000,
+   "docs_examined": 1,
+   "n_returned": 1,
+   "plan_summary": "IXSCAN { email: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "36838924FB269BC77333C87DC7B5C5F19C76E4B004A415D340FE74D2F22686BE",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:48.542000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s07.customers",
+   "command_name": "find",
+   "command": {
+    "find": "customers",
+    "filter": {
+     "email": {
+      "$regex": "^user11421@",
+      "$options": "i"
+     }
+    }
+   },
+   "millis": 5.581,
+   "keys_examined": 15000,
+   "docs_examined": 1,
+   "n_returned": 1,
+   "plan_summary": "IXSCAN { email: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "36838924FB269BC77333C87DC7B5C5F19C76E4B004A415D340FE74D2F22686BE",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:48.551000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s07.customers",
+   "command_name": "find",
+   "command": {
+    "find": "customers",
+    "filter": {
+     "email": {
+      "$regex": "^user5559@",
+      "$options": "i"
+     }
+    }
+   },
+   "millis": 5.698,
+   "keys_examined": 15000,
+   "docs_examined": 1,
+   "n_returned": 1,
+   "plan_summary": "IXSCAN { email: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "36838924FB269BC77333C87DC7B5C5F19C76E4B004A415D340FE74D2F22686BE",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:48.557000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s07.customers",
+   "command_name": "find",
+   "command": {
+    "find": "customers",
+    "filter": {
+     "email": {
+      "$regex": "^user3171@",
+      "$options": "i"
+     }
+    }
+   },
+   "millis": 5.154,
+   "keys_examined": 15000,
+   "docs_examined": 1,
+   "n_returned": 1,
+   "plan_summary": "IXSCAN { email: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "36838924FB269BC77333C87DC7B5C5F19C76E4B004A415D340FE74D2F22686BE",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:48.563000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s07.customers",
+   "command_name": "find",
+   "command": {
+    "find": "customers",
+    "filter": {
+     "email": {
+      "$regex": "^user313@",
+      "$options": "i"
+     }
+    }
+   },
+   "millis": 5.537,
+   "keys_examined": 15000,
+   "docs_examined": 1,
+   "n_returned": 1,
+   "plan_summary": "IXSCAN { email: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "36838924FB269BC77333C87DC7B5C5F19C76E4B004A415D340FE74D2F22686BE",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:48.569000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s07.customers",
+   "command_name": "find",
+   "command": {
+    "find": "customers",
+    "filter": {
+     "email": {
+      "$regex": "^user13049@",
+      "$options": "i"
+     }
+    }
+   },
+   "millis": 5.898,
+   "keys_examined": 15000,
+   "docs_examined": 1,
+   "n_returned": 1,
+   "plan_summary": "IXSCAN { email: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "36838924FB269BC77333C87DC7B5C5F19C76E4B004A415D340FE74D2F22686BE",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:48.575000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s07.customers",
+   "command_name": "find",
+   "command": {
+    "find": "customers",
+    "filter": {
+     "email": {
+      "$regex": "^user7586@",
+      "$options": "i"
+     }
+    }
+   },
+   "millis": 5.493,
+   "keys_examined": 15000,
+   "docs_examined": 1,
+   "n_returned": 1,
+   "plan_summary": "IXSCAN { email: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "36838924FB269BC77333C87DC7B5C5F19C76E4B004A415D340FE74D2F22686BE",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:48.581000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s07.customers",
+   "command_name": "find",
+   "command": {
+    "find": "customers",
+    "filter": {
+     "email": {
+      "$regex": "^user9686@",
+      "$options": "i"
+     }
+    }
+   },
+   "millis": 5.349,
+   "keys_examined": 15000,
+   "docs_examined": 1,
+   "n_returned": 1,
+   "plan_summary": "IXSCAN { email: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "36838924FB269BC77333C87DC7B5C5F19C76E4B004A415D340FE74D2F22686BE",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:48.587000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s07.customers",
+   "command_name": "find",
+   "command": {
+    "find": "customers",
+    "filter": {
+     "email": {
+      "$regex": "^user13790@",
+      "$options": "i"
+     }
+    }
+   },
+   "millis": 5.416,
+   "keys_examined": 15000,
+   "docs_examined": 1,
+   "n_returned": 1,
+   "plan_summary": "IXSCAN { email: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "36838924FB269BC77333C87DC7B5C5F19C76E4B004A415D340FE74D2F22686BE",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:48.593000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s07.customers",
+   "command_name": "find",
+   "command": {
+    "find": "customers",
+    "filter": {
+     "email": {
+      "$regex": "^user10746@",
+      "$options": "i"
+     }
+    }
+   },
+   "millis": 5.747,
+   "keys_examined": 15000,
+   "docs_examined": 1,
+   "n_returned": 1,
+   "plan_summary": "IXSCAN { email: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "36838924FB269BC77333C87DC7B5C5F19C76E4B004A415D340FE74D2F22686BE",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:48.599000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s07.customers",
+   "command_name": "find",
+   "command": {
+    "find": "customers",
+    "filter": {
+     "email": {
+      "$regex": "^user10764@",
+      "$options": "i"
+     }
+    }
+   },
+   "millis": 5.488,
+   "keys_examined": 15000,
+   "docs_examined": 1,
+   "n_returned": 1,
+   "plan_summary": "IXSCAN { email: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "36838924FB269BC77333C87DC7B5C5F19C76E4B004A415D340FE74D2F22686BE",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:48.605000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s07.customers",
+   "command_name": "find",
+   "command": {
+    "find": "customers",
+    "filter": {
+     "email": {
+      "$regex": "^user8258@",
+      "$options": "i"
+     }
+    }
+   },
+   "millis": 5.269,
+   "keys_examined": 15000,
+   "docs_examined": 1,
+   "n_returned": 1,
+   "plan_summary": "IXSCAN { email: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "36838924FB269BC77333C87DC7B5C5F19C76E4B004A415D340FE74D2F22686BE",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:48.611000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s07.customers",
+   "command_name": "find",
+   "command": {
+    "find": "customers",
+    "filter": {
+     "email": {
+      "$regex": "^user3588@",
+      "$options": "i"
+     }
+    }
+   },
+   "millis": 5.62,
+   "keys_examined": 15000,
+   "docs_examined": 1,
+   "n_returned": 1,
+   "plan_summary": "IXSCAN { email: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "36838924FB269BC77333C87DC7B5C5F19C76E4B004A415D340FE74D2F22686BE",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:48.617000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s07.customers",
+   "command_name": "find",
+   "command": {
+    "find": "customers",
+    "filter": {
+     "email": {
+      "$regex": "^user942@",
+      "$options": "i"
+     }
+    }
+   },
+   "millis": 5.882,
+   "keys_examined": 15000,
+   "docs_examined": 1,
+   "n_returned": 1,
+   "plan_summary": "IXSCAN { email: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "36838924FB269BC77333C87DC7B5C5F19C76E4B004A415D340FE74D2F22686BE",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:48.624000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s07.customers",
+   "command_name": "find",
+   "command": {
+    "find": "customers",
+    "filter": {
+     "email": {
+      "$regex": "^user6608@",
+      "$options": "i"
+     }
+    }
+   },
+   "millis": 5.135,
+   "keys_examined": 15000,
+   "docs_examined": 1,
+   "n_returned": 1,
+   "plan_summary": "IXSCAN { email: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "36838924FB269BC77333C87DC7B5C5F19C76E4B004A415D340FE74D2F22686BE",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:48.630000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s07.customers",
+   "command_name": "find",
+   "command": {
+    "find": "customers",
+    "filter": {
+     "email": {
+      "$regex": "^user13168@",
+      "$options": "i"
+     }
+    }
+   },
+   "millis": 5.193,
+   "keys_examined": 15000,
+   "docs_examined": 1,
+   "n_returned": 1,
+   "plan_summary": "IXSCAN { email: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "36838924FB269BC77333C87DC7B5C5F19C76E4B004A415D340FE74D2F22686BE",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:48.635000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s07.customers",
+   "command_name": "find",
+   "command": {
+    "find": "customers",
+    "filter": {
+     "email": {
+      "$regex": "^user6275@",
+      "$options": "i"
+     }
+    }
+   },
+   "millis": 5.093,
+   "keys_examined": 15000,
+   "docs_examined": 1,
+   "n_returned": 1,
+   "plan_summary": "IXSCAN { email: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "36838924FB269BC77333C87DC7B5C5F19C76E4B004A415D340FE74D2F22686BE",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:48.641000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s07.customers",
+   "command_name": "find",
+   "command": {
+    "find": "customers",
+    "filter": {
+     "email": {
+      "$regex": "^user7943@",
+      "$options": "i"
+     }
+    }
+   },
+   "millis": 6.999,
+   "keys_examined": 15000,
+   "docs_examined": 1,
+   "n_returned": 1,
+   "plan_summary": "IXSCAN { email: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "36838924FB269BC77333C87DC7B5C5F19C76E4B004A415D340FE74D2F22686BE",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:48.649000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s07.customers",
+   "command_name": "find",
+   "command": {
+    "find": "customers",
+    "filter": {
+     "email": {
+      "$regex": "^user11552@",
+      "$options": "i"
+     }
+    }
+   },
+   "millis": 5.373,
+   "keys_examined": 15000,
+   "docs_examined": 1,
+   "n_returned": 1,
+   "plan_summary": "IXSCAN { email: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "36838924FB269BC77333C87DC7B5C5F19C76E4B004A415D340FE74D2F22686BE",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:48.655000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s07.customers",
+   "command_name": "find",
+   "command": {
+    "find": "customers",
+    "filter": {
+     "email": {
+      "$regex": "^user13269@",
+      "$options": "i"
+     }
+    }
+   },
+   "millis": 5.952,
+   "keys_examined": 15000,
+   "docs_examined": 1,
+   "n_returned": 1,
+   "plan_summary": "IXSCAN { email: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "36838924FB269BC77333C87DC7B5C5F19C76E4B004A415D340FE74D2F22686BE",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:48.662000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s07.customers",
+   "command_name": "find",
+   "command": {
+    "find": "customers",
+    "filter": {
+     "email": {
+      "$regex": "^user4192@",
+      "$options": "i"
+     }
+    }
+   },
+   "millis": 6.105,
+   "keys_examined": 15000,
+   "docs_examined": 1,
+   "n_returned": 1,
+   "plan_summary": "IXSCAN { email: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "36838924FB269BC77333C87DC7B5C5F19C76E4B004A415D340FE74D2F22686BE",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:48.668000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s07.customers",
+   "command_name": "find",
+   "command": {
+    "find": "customers",
+    "filter": {
+     "email": {
+      "$regex": "^user7496@",
+      "$options": "i"
+     }
+    }
+   },
+   "millis": 5.369,
+   "keys_examined": 15000,
+   "docs_examined": 1,
+   "n_returned": 1,
+   "plan_summary": "IXSCAN { email: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "36838924FB269BC77333C87DC7B5C5F19C76E4B004A415D340FE74D2F22686BE",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:48.674000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s07.customers",
+   "command_name": "find",
+   "command": {
+    "find": "customers",
+    "filter": {
+     "email": {
+      "$regex": "^user11929@",
+      "$options": "i"
+     }
+    }
+   },
+   "millis": 5.417,
+   "keys_examined": 15000,
+   "docs_examined": 1,
+   "n_returned": 1,
+   "plan_summary": "IXSCAN { email: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "36838924FB269BC77333C87DC7B5C5F19C76E4B004A415D340FE74D2F22686BE",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:48.680000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s07.customers",
+   "command_name": "find",
+   "command": {
+    "find": "customers",
+    "filter": {
+     "email": {
+      "$regex": "^user4094@",
+      "$options": "i"
+     }
+    }
+   },
+   "millis": 5.541,
+   "keys_examined": 15000,
+   "docs_examined": 1,
+   "n_returned": 1,
+   "plan_summary": "IXSCAN { email: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "36838924FB269BC77333C87DC7B5C5F19C76E4B004A415D340FE74D2F22686BE",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:48.686000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s07.customers",
+   "command_name": "find",
+   "command": {
+    "find": "customers",
+    "filter": {
+     "email": {
+      "$regex": "^user6064@",
+      "$options": "i"
+     }
+    }
+   },
+   "millis": 5.481,
+   "keys_examined": 15000,
+   "docs_examined": 1,
+   "n_returned": 1,
+   "plan_summary": "IXSCAN { email: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "36838924FB269BC77333C87DC7B5C5F19C76E4B004A415D340FE74D2F22686BE",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:48.693000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s07.customers",
+   "command_name": "find",
+   "command": {
+    "find": "customers",
+    "filter": {
+     "email": {
+      "$regex": "^user1001@",
+      "$options": "i"
+     }
+    }
+   },
+   "millis": 5.252,
+   "keys_examined": 15000,
+   "docs_examined": 1,
+   "n_returned": 1,
+   "plan_summary": "IXSCAN { email: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "36838924FB269BC77333C87DC7B5C5F19C76E4B004A415D340FE74D2F22686BE",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:48.698000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s07.customers",
+   "command_name": "find",
+   "command": {
+    "find": "customers",
+    "filter": {
+     "email": {
+      "$regex": "^user3362@",
+      "$options": "i"
+     }
+    }
+   },
+   "millis": 5.866,
+   "keys_examined": 15000,
+   "docs_examined": 1,
+   "n_returned": 1,
+   "plan_summary": "IXSCAN { email: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "36838924FB269BC77333C87DC7B5C5F19C76E4B004A415D340FE74D2F22686BE",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:48.705000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s07.customers",
+   "command_name": "find",
+   "command": {
+    "find": "customers",
+    "filter": {
+     "email": {
+      "$regex": "^user12745@",
+      "$options": "i"
+     }
+    }
+   },
+   "millis": 5.496,
+   "keys_examined": 15000,
+   "docs_examined": 1,
+   "n_returned": 1,
+   "plan_summary": "IXSCAN { email: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "36838924FB269BC77333C87DC7B5C5F19C76E4B004A415D340FE74D2F22686BE",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:48.711000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s07.customers",
+   "command_name": "find",
+   "command": {
+    "find": "customers",
+    "filter": {
+     "email": {
+      "$regex": "^user2704@",
+      "$options": "i"
+     }
+    }
+   },
+   "millis": 5.775,
+   "keys_examined": 15000,
+   "docs_examined": 1,
+   "n_returned": 1,
+   "plan_summary": "IXSCAN { email: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "36838924FB269BC77333C87DC7B5C5F19C76E4B004A415D340FE74D2F22686BE",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:48.717000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s07.customers",
+   "command_name": "find",
+   "command": {
+    "find": "customers",
+    "filter": {
+     "email": {
+      "$regex": "^user13718@",
+      "$options": "i"
+     }
+    }
+   },
+   "millis": 5.676,
+   "keys_examined": 15000,
+   "docs_examined": 1,
+   "n_returned": 1,
+   "plan_summary": "IXSCAN { email: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "36838924FB269BC77333C87DC7B5C5F19C76E4B004A415D340FE74D2F22686BE",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:48.724000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s07.customers",
+   "command_name": "find",
+   "command": {
+    "find": "customers",
+    "filter": {
+     "email": {
+      "$regex": "^user5285@",
+      "$options": "i"
+     }
+    }
+   },
+   "millis": 5.847,
+   "keys_examined": 15000,
+   "docs_examined": 1,
+   "n_returned": 1,
+   "plan_summary": "IXSCAN { email: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "36838924FB269BC77333C87DC7B5C5F19C76E4B004A415D340FE74D2F22686BE",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:48.730000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s07.customers",
+   "command_name": "find",
+   "command": {
+    "find": "customers",
+    "filter": {
+     "email": {
+      "$regex": "^user5497@",
+      "$options": "i"
+     }
+    }
+   },
+   "millis": 5.612,
+   "keys_examined": 15000,
+   "docs_examined": 1,
+   "n_returned": 1,
+   "plan_summary": "IXSCAN { email: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "36838924FB269BC77333C87DC7B5C5F19C76E4B004A415D340FE74D2F22686BE",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:48.736000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s07.customers",
+   "command_name": "find",
+   "command": {
+    "find": "customers",
+    "filter": {
+     "email": {
+      "$regex": "^user6821@",
+      "$options": "i"
+     }
+    }
+   },
+   "millis": 5.218,
+   "keys_examined": 15000,
+   "docs_examined": 1,
+   "n_returned": 1,
+   "plan_summary": "IXSCAN { email: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "36838924FB269BC77333C87DC7B5C5F19C76E4B004A415D340FE74D2F22686BE",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:48.742000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s07.customers",
+   "command_name": "find",
+   "command": {
+    "find": "customers",
+    "filter": {
+     "email": {
+      "$regex": "^user9498@",
+      "$options": "i"
+     }
+    }
+   },
+   "millis": 5.453,
+   "keys_examined": 15000,
+   "docs_examined": 1,
+   "n_returned": 1,
+   "plan_summary": "IXSCAN { email: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "36838924FB269BC77333C87DC7B5C5F19C76E4B004A415D340FE74D2F22686BE",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:48.748000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s07.customers",
+   "command_name": "find",
+   "command": {
+    "find": "customers",
+    "filter": {
+     "email": {
+      "$regex": "^user9022@",
+      "$options": "i"
+     }
+    }
+   },
+   "millis": 5.177,
+   "keys_examined": 15000,
+   "docs_examined": 1,
+   "n_returned": 1,
+   "plan_summary": "IXSCAN { email: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "36838924FB269BC77333C87DC7B5C5F19C76E4B004A415D340FE74D2F22686BE",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:48.754000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s07.customers",
+   "command_name": "find",
+   "command": {
+    "find": "customers",
+    "filter": {
+     "email": {
+      "$regex": "^user8817@",
+      "$options": "i"
+     }
+    }
+   },
+   "millis": 5.088,
+   "keys_examined": 15000,
+   "docs_examined": 1,
+   "n_returned": 1,
+   "plan_summary": "IXSCAN { email: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "36838924FB269BC77333C87DC7B5C5F19C76E4B004A415D340FE74D2F22686BE",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:48.760000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s07.customers",
+   "command_name": "find",
+   "command": {
+    "find": "customers",
+    "filter": {
+     "email": {
+      "$regex": "^user13010@",
+      "$options": "i"
+     }
+    }
+   },
+   "millis": 5.213,
+   "keys_examined": 15000,
+   "docs_examined": 1,
+   "n_returned": 1,
+   "plan_summary": "IXSCAN { email: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "36838924FB269BC77333C87DC7B5C5F19C76E4B004A415D340FE74D2F22686BE",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:48.765000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s07.customers",
+   "command_name": "find",
+   "command": {
+    "find": "customers",
+    "filter": {
+     "email": {
+      "$regex": "^user9572@",
+      "$options": "i"
+     }
+    }
+   },
+   "millis": 5.25,
+   "keys_examined": 15000,
+   "docs_examined": 1,
+   "n_returned": 1,
+   "plan_summary": "IXSCAN { email: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "36838924FB269BC77333C87DC7B5C5F19C76E4B004A415D340FE74D2F22686BE",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:48.771000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s07.customers",
+   "command_name": "find",
+   "command": {
+    "find": "customers",
+    "filter": {
+     "email": {
+      "$regex": "^user2888@",
+      "$options": "i"
+     }
+    }
+   },
+   "millis": 5.47,
+   "keys_examined": 15000,
+   "docs_examined": 1,
+   "n_returned": 1,
+   "plan_summary": "IXSCAN { email: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "36838924FB269BC77333C87DC7B5C5F19C76E4B004A415D340FE74D2F22686BE",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:48.777000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s07.customers",
+   "command_name": "find",
+   "command": {
+    "find": "customers",
+    "filter": {
+     "email": {
+      "$regex": "^user14158@",
+      "$options": "i"
+     }
+    }
+   },
+   "millis": 5.281,
+   "keys_examined": 15000,
+   "docs_examined": 1,
+   "n_returned": 1,
+   "plan_summary": "IXSCAN { email: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "36838924FB269BC77333C87DC7B5C5F19C76E4B004A415D340FE74D2F22686BE",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:48.783000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s07.customers",
+   "command_name": "find",
+   "command": {
+    "find": "customers",
+    "filter": {
+     "email": {
+      "$regex": "^user9938@",
+      "$options": "i"
+     }
+    }
+   },
+   "millis": 5.557,
+   "keys_examined": 15000,
+   "docs_examined": 1,
+   "n_returned": 1,
+   "plan_summary": "IXSCAN { email: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "36838924FB269BC77333C87DC7B5C5F19C76E4B004A415D340FE74D2F22686BE",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:48.789000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s07.customers",
+   "command_name": "find",
+   "command": {
+    "find": "customers",
+    "filter": {
+     "email": {
+      "$regex": "^user12249@",
+      "$options": "i"
+     }
+    }
+   },
+   "millis": 5.872,
+   "keys_examined": 15000,
+   "docs_examined": 1,
+   "n_returned": 1,
+   "plan_summary": "IXSCAN { email: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "36838924FB269BC77333C87DC7B5C5F19C76E4B004A415D340FE74D2F22686BE",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:48.796000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s07.customers",
+   "command_name": "find",
+   "command": {
+    "find": "customers",
+    "filter": {
+     "email": {
+      "$regex": "^user3774@",
+      "$options": "i"
+     }
+    }
+   },
+   "millis": 5.915,
+   "keys_examined": 15000,
+   "docs_examined": 1,
+   "n_returned": 1,
+   "plan_summary": "IXSCAN { email: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "36838924FB269BC77333C87DC7B5C5F19C76E4B004A415D340FE74D2F22686BE",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:48.802000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s07.customers",
+   "command_name": "find",
+   "command": {
+    "find": "customers",
+    "filter": {
+     "email": {
+      "$regex": "^user7886@",
+      "$options": "i"
+     }
+    }
+   },
+   "millis": 6.753,
+   "keys_examined": 15000,
+   "docs_examined": 1,
+   "n_returned": 1,
+   "plan_summary": "IXSCAN { email: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "36838924FB269BC77333C87DC7B5C5F19C76E4B004A415D340FE74D2F22686BE",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:48.809000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s07.customers",
+   "command_name": "find",
+   "command": {
+    "find": "customers",
+    "filter": {
+     "email": {
+      "$regex": "^user13474@",
+      "$options": "i"
+     }
+    }
+   },
+   "millis": 5.761,
+   "keys_examined": 15000,
+   "docs_examined": 1,
+   "n_returned": 1,
+   "plan_summary": "IXSCAN { email: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "36838924FB269BC77333C87DC7B5C5F19C76E4B004A415D340FE74D2F22686BE",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:48.816000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s07.customers",
+   "command_name": "find",
+   "command": {
+    "find": "customers",
+    "filter": {
+     "email": {
+      "$regex": "^user10215@",
+      "$options": "i"
+     }
+    }
+   },
+   "millis": 5.603,
+   "keys_examined": 15000,
+   "docs_examined": 1,
+   "n_returned": 1,
+   "plan_summary": "IXSCAN { email: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "36838924FB269BC77333C87DC7B5C5F19C76E4B004A415D340FE74D2F22686BE",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:48.822000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s07.customers",
+   "command_name": "find",
+   "command": {
+    "find": "customers",
+    "filter": {
+     "email": {
+      "$regex": "^user14091@",
+      "$options": "i"
+     }
+    }
+   },
+   "millis": 5.552,
+   "keys_examined": 15000,
+   "docs_examined": 1,
+   "n_returned": 1,
+   "plan_summary": "IXSCAN { email: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "36838924FB269BC77333C87DC7B5C5F19C76E4B004A415D340FE74D2F22686BE",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:48.828000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s07.customers",
+   "command_name": "find",
+   "command": {
+    "find": "customers",
+    "filter": {
+     "email": {
+      "$regex": "^user127@",
+      "$options": "i"
+     }
+    }
+   },
+   "millis": 5.733,
+   "keys_examined": 15000,
+   "docs_examined": 1,
+   "n_returned": 1,
+   "plan_summary": "IXSCAN { email: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "36838924FB269BC77333C87DC7B5C5F19C76E4B004A415D340FE74D2F22686BE",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:48.834000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s07.customers",
+   "command_name": "find",
+   "command": {
+    "find": "customers",
+    "filter": {
+     "email": {
+      "$regex": "^user12047@",
+      "$options": "i"
+     }
+    }
+   },
+   "millis": 5.678,
+   "keys_examined": 15000,
+   "docs_examined": 1,
+   "n_returned": 1,
+   "plan_summary": "IXSCAN { email: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "36838924FB269BC77333C87DC7B5C5F19C76E4B004A415D340FE74D2F22686BE",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:48.841000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s07.customers",
+   "command_name": "find",
+   "command": {
+    "find": "customers",
+    "filter": {
+     "email": {
+      "$regex": "^user14799@",
+      "$options": "i"
+     }
+    }
+   },
+   "millis": 6.171,
+   "keys_examined": 15000,
+   "docs_examined": 1,
+   "n_returned": 1,
+   "plan_summary": "IXSCAN { email: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "36838924FB269BC77333C87DC7B5C5F19C76E4B004A415D340FE74D2F22686BE",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:48.847000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s07.customers",
+   "command_name": "find",
+   "command": {
+    "find": "customers",
+    "filter": {
+     "email": {
+      "$regex": "^user3722@",
+      "$options": "i"
+     }
+    }
+   },
+   "millis": 6.328,
+   "keys_examined": 15000,
+   "docs_examined": 1,
+   "n_returned": 1,
+   "plan_summary": "IXSCAN { email: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "36838924FB269BC77333C87DC7B5C5F19C76E4B004A415D340FE74D2F22686BE",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:48.854000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s07.customers",
+   "command_name": "find",
+   "command": {
+    "find": "customers",
+    "filter": {
+     "email": {
+      "$regex": "^user8294@",
+      "$options": "i"
+     }
+    }
+   },
+   "millis": 5.608,
+   "keys_examined": 15000,
+   "docs_examined": 1,
+   "n_returned": 1,
+   "plan_summary": "IXSCAN { email: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "36838924FB269BC77333C87DC7B5C5F19C76E4B004A415D340FE74D2F22686BE",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:48.861000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s07.customers",
+   "command_name": "find",
+   "command": {
+    "find": "customers",
+    "filter": {
+     "email": {
+      "$regex": "^user11421@",
+      "$options": "i"
+     }
+    }
+   },
+   "millis": 5.894,
+   "keys_examined": 15000,
+   "docs_examined": 1,
+   "n_returned": 1,
+   "plan_summary": "IXSCAN { email: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "36838924FB269BC77333C87DC7B5C5F19C76E4B004A415D340FE74D2F22686BE",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:48.867000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s07.customers",
+   "command_name": "find",
+   "command": {
+    "find": "customers",
+    "filter": {
+     "email": {
+      "$regex": "^user2589@",
+      "$options": "i"
+     }
+    }
+   },
+   "millis": 5.838,
+   "keys_examined": 15000,
+   "docs_examined": 1,
+   "n_returned": 1,
+   "plan_summary": "IXSCAN { email: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "36838924FB269BC77333C87DC7B5C5F19C76E4B004A415D340FE74D2F22686BE",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:48.874000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s07.customers",
+   "command_name": "find",
+   "command": {
+    "find": "customers",
+    "filter": {
+     "email": {
+      "$regex": "^user4094@",
+      "$options": "i"
+     }
+    }
+   },
+   "millis": 5.872,
+   "keys_examined": 15000,
+   "docs_examined": 1,
+   "n_returned": 1,
+   "plan_summary": "IXSCAN { email: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "36838924FB269BC77333C87DC7B5C5F19C76E4B004A415D340FE74D2F22686BE",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:48.880000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s07.customers",
+   "command_name": "find",
+   "command": {
+    "find": "customers",
+    "filter": {
+     "email": {
+      "$regex": "^user8461@",
+      "$options": "i"
+     }
+    }
+   },
+   "millis": 5.749,
+   "keys_examined": 15000,
+   "docs_examined": 1,
+   "n_returned": 1,
+   "plan_summary": "IXSCAN { email: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "36838924FB269BC77333C87DC7B5C5F19C76E4B004A415D340FE74D2F22686BE",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:48.886000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s07.customers",
+   "command_name": "find",
+   "command": {
+    "find": "customers",
+    "filter": {
+     "email": {
+      "$regex": "^user6314@",
+      "$options": "i"
+     }
+    }
+   },
+   "millis": 5.65,
+   "keys_examined": 15000,
+   "docs_examined": 1,
+   "n_returned": 1,
+   "plan_summary": "IXSCAN { email: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "36838924FB269BC77333C87DC7B5C5F19C76E4B004A415D340FE74D2F22686BE",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:48.893000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s07.customers",
+   "command_name": "find",
+   "command": {
+    "find": "customers",
+    "filter": {
+     "email": {
+      "$regex": "^user5072@",
+      "$options": "i"
+     }
+    }
+   },
+   "millis": 5.521,
+   "keys_examined": 15000,
+   "docs_examined": 1,
+   "n_returned": 1,
+   "plan_summary": "IXSCAN { email: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "36838924FB269BC77333C87DC7B5C5F19C76E4B004A415D340FE74D2F22686BE",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:48.899000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s07.customers",
+   "command_name": "find",
+   "command": {
+    "find": "customers",
+    "filter": {
+     "email": {
+      "$regex": "^user2269@",
+      "$options": "i"
+     }
+    }
+   },
+   "millis": 5.229,
+   "keys_examined": 15000,
+   "docs_examined": 1,
+   "n_returned": 1,
+   "plan_summary": "IXSCAN { email: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "36838924FB269BC77333C87DC7B5C5F19C76E4B004A415D340FE74D2F22686BE",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:48.904000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s07.customers",
+   "command_name": "find",
+   "command": {
+    "find": "customers",
+    "filter": {
+     "email": {
+      "$regex": "^user11928@",
+      "$options": "i"
+     }
+    }
+   },
+   "millis": 5.098,
+   "keys_examined": 15000,
+   "docs_examined": 1,
+   "n_returned": 1,
+   "plan_summary": "IXSCAN { email: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "36838924FB269BC77333C87DC7B5C5F19C76E4B004A415D340FE74D2F22686BE",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:48.910000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s07.customers",
+   "command_name": "find",
+   "command": {
+    "find": "customers",
+    "filter": {
+     "email": {
+      "$regex": "^user14930@",
+      "$options": "i"
+     }
+    }
+   },
+   "millis": 7.196,
+   "keys_examined": 15000,
+   "docs_examined": 1,
+   "n_returned": 1,
+   "plan_summary": "IXSCAN { email: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "36838924FB269BC77333C87DC7B5C5F19C76E4B004A415D340FE74D2F22686BE",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:48.918000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s07.customers",
+   "command_name": "find",
+   "command": {
+    "find": "customers",
+    "filter": {
+     "email": {
+      "$regex": "^user9851@",
+      "$options": "i"
+     }
+    }
+   },
+   "millis": 5.312,
+   "keys_examined": 15000,
+   "docs_examined": 1,
+   "n_returned": 1,
+   "plan_summary": "IXSCAN { email: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "36838924FB269BC77333C87DC7B5C5F19C76E4B004A415D340FE74D2F22686BE",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:48.924000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s07.customers",
+   "command_name": "find",
+   "command": {
+    "find": "customers",
+    "filter": {
+     "email": {
+      "$regex": "^user8210@",
+      "$options": "i"
+     }
+    }
+   },
+   "millis": 5.874,
+   "keys_examined": 15000,
+   "docs_examined": 1,
+   "n_returned": 1,
+   "plan_summary": "IXSCAN { email: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "36838924FB269BC77333C87DC7B5C5F19C76E4B004A415D340FE74D2F22686BE",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:48.930000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s07.customers",
+   "command_name": "find",
+   "command": {
+    "find": "customers",
+    "filter": {
+     "email": {
+      "$regex": "^user1785@",
+      "$options": "i"
+     }
+    }
+   },
+   "millis": 5.654,
+   "keys_examined": 15000,
+   "docs_examined": 1,
+   "n_returned": 1,
+   "plan_summary": "IXSCAN { email: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "36838924FB269BC77333C87DC7B5C5F19C76E4B004A415D340FE74D2F22686BE",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:48.937000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s07.customers",
+   "command_name": "find",
+   "command": {
+    "find": "customers",
+    "filter": {
+     "email": {
+      "$regex": "^user1139@",
+      "$options": "i"
+     }
+    }
+   },
+   "millis": 5.616,
+   "keys_examined": 15000,
+   "docs_examined": 1,
+   "n_returned": 1,
+   "plan_summary": "IXSCAN { email: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "36838924FB269BC77333C87DC7B5C5F19C76E4B004A415D340FE74D2F22686BE",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:48.943000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s07.customers",
+   "command_name": "find",
+   "command": {
+    "find": "customers",
+    "filter": {
+     "email": {
+      "$regex": "^user11217@",
+      "$options": "i"
+     }
+    }
+   },
+   "millis": 5.471,
+   "keys_examined": 15000,
+   "docs_examined": 1,
+   "n_returned": 1,
+   "plan_summary": "IXSCAN { email: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "36838924FB269BC77333C87DC7B5C5F19C76E4B004A415D340FE74D2F22686BE",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:48.949000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s07.customers",
+   "command_name": "find",
+   "command": {
+    "find": "customers",
+    "filter": {
+     "email": {
+      "$regex": "^user3098@",
+      "$options": "i"
+     }
+    }
+   },
+   "millis": 10.344,
+   "keys_examined": 15000,
+   "docs_examined": 1,
+   "n_returned": 1,
+   "plan_summary": "IXSCAN { email: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "36838924FB269BC77333C87DC7B5C5F19C76E4B004A415D340FE74D2F22686BE",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:48.960000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s07.customers",
+   "command_name": "find",
+   "command": {
+    "find": "customers",
+    "filter": {
+     "email": {
+      "$regex": "^user7437@",
+      "$options": "i"
+     }
+    }
+   },
+   "millis": 5.408,
+   "keys_examined": 15000,
+   "docs_examined": 1,
+   "n_returned": 1,
+   "plan_summary": "IXSCAN { email: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "36838924FB269BC77333C87DC7B5C5F19C76E4B004A415D340FE74D2F22686BE",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:48.966000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s07.customers",
+   "command_name": "find",
+   "command": {
+    "find": "customers",
+    "filter": {
+     "email": {
+      "$regex": "^user13750@",
+      "$options": "i"
+     }
+    }
+   },
+   "millis": 5.154,
+   "keys_examined": 15000,
+   "docs_examined": 1,
+   "n_returned": 1,
+   "plan_summary": "IXSCAN { email: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "36838924FB269BC77333C87DC7B5C5F19C76E4B004A415D340FE74D2F22686BE",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:48.972000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s07.customers",
+   "command_name": "find",
+   "command": {
+    "find": "customers",
+    "filter": {
+     "email": {
+      "$regex": "^user7617@",
+      "$options": "i"
+     }
+    }
+   },
+   "millis": 5.168,
+   "keys_examined": 15000,
+   "docs_examined": 1,
+   "n_returned": 1,
+   "plan_summary": "IXSCAN { email: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "36838924FB269BC77333C87DC7B5C5F19C76E4B004A415D340FE74D2F22686BE",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:48.978000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s07.customers",
+   "command_name": "find",
+   "command": {
+    "find": "customers",
+    "filter": {
+     "email": {
+      "$regex": "^user4873@",
+      "$options": "i"
+     }
+    }
+   },
+   "millis": 10.225,
+   "keys_examined": 15000,
+   "docs_examined": 1,
+   "n_returned": 1,
+   "plan_summary": "IXSCAN { email: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "36838924FB269BC77333C87DC7B5C5F19C76E4B004A415D340FE74D2F22686BE",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:48.988000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s07.customers",
+   "command_name": "find",
+   "command": {
+    "find": "customers",
+    "filter": {
+     "email": {
+      "$regex": "^user10592@",
+      "$options": "i"
+     }
+    }
+   },
+   "millis": 6.838,
+   "keys_examined": 15000,
+   "docs_examined": 1,
+   "n_returned": 1,
+   "plan_summary": "IXSCAN { email: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "36838924FB269BC77333C87DC7B5C5F19C76E4B004A415D340FE74D2F22686BE",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:48.996000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s07.customers",
+   "command_name": "find",
+   "command": {
+    "find": "customers",
+    "filter": {
+     "email": {
+      "$regex": "^user6737@",
+      "$options": "i"
+     }
+    }
+   },
+   "millis": 6.175,
+   "keys_examined": 15000,
+   "docs_examined": 1,
+   "n_returned": 1,
+   "plan_summary": "IXSCAN { email: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "36838924FB269BC77333C87DC7B5C5F19C76E4B004A415D340FE74D2F22686BE",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:49.003000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s07.customers",
+   "command_name": "find",
+   "command": {
+    "find": "customers",
+    "filter": {
+     "email": {
+      "$regex": "^user11245@",
+      "$options": "i"
+     }
+    }
+   },
+   "millis": 5.718,
+   "keys_examined": 15000,
+   "docs_examined": 1,
+   "n_returned": 1,
+   "plan_summary": "IXSCAN { email: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "36838924FB269BC77333C87DC7B5C5F19C76E4B004A415D340FE74D2F22686BE",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:49.009000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s07.customers",
+   "command_name": "find",
+   "command": {
+    "find": "customers",
+    "filter": {
+     "email": {
+      "$regex": "^user7147@",
+      "$options": "i"
+     }
+    }
+   },
+   "millis": 6.058,
+   "keys_examined": 15000,
+   "docs_examined": 1,
+   "n_returned": 1,
+   "plan_summary": "IXSCAN { email: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "36838924FB269BC77333C87DC7B5C5F19C76E4B004A415D340FE74D2F22686BE",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:49.016000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s07.customers",
+   "command_name": "find",
+   "command": {
+    "find": "customers",
+    "filter": {
+     "email": {
+      "$regex": "^user11422@",
+      "$options": "i"
+     }
+    }
+   },
+   "millis": 5.518,
+   "keys_examined": 15000,
+   "docs_examined": 1,
+   "n_returned": 1,
+   "plan_summary": "IXSCAN { email: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "36838924FB269BC77333C87DC7B5C5F19C76E4B004A415D340FE74D2F22686BE",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:49.022000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s07.customers",
+   "command_name": "find",
+   "command": {
+    "find": "customers",
+    "filter": {
+     "email": {
+      "$regex": "^user5808@",
+      "$options": "i"
+     }
+    }
+   },
+   "millis": 5.607,
+   "keys_examined": 15000,
+   "docs_examined": 1,
+   "n_returned": 1,
+   "plan_summary": "IXSCAN { email: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "36838924FB269BC77333C87DC7B5C5F19C76E4B004A415D340FE74D2F22686BE",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:49.028000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s07.customers",
+   "command_name": "find",
+   "command": {
+    "find": "customers",
+    "filter": {
+     "email": {
+      "$regex": "^user7941@",
+      "$options": "i"
+     }
+    }
+   },
+   "millis": 5.391,
+   "keys_examined": 15000,
+   "docs_examined": 1,
+   "n_returned": 1,
+   "plan_summary": "IXSCAN { email: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "36838924FB269BC77333C87DC7B5C5F19C76E4B004A415D340FE74D2F22686BE",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:49.034000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s07.customers",
+   "command_name": "find",
+   "command": {
+    "find": "customers",
+    "filter": {
+     "email": {
+      "$regex": "^user8273@",
+      "$options": "i"
+     }
+    }
+   },
+   "millis": 5.101,
+   "keys_examined": 15000,
+   "docs_examined": 1,
+   "n_returned": 1,
+   "plan_summary": "IXSCAN { email: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "36838924FB269BC77333C87DC7B5C5F19C76E4B004A415D340FE74D2F22686BE",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:49.040000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s07.customers",
+   "command_name": "find",
+   "command": {
+    "find": "customers",
+    "filter": {
+     "email": {
+      "$regex": "^user11390@",
+      "$options": "i"
+     }
+    }
+   },
+   "millis": 5.138,
+   "keys_examined": 15000,
+   "docs_examined": 1,
+   "n_returned": 1,
+   "plan_summary": "IXSCAN { email: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "36838924FB269BC77333C87DC7B5C5F19C76E4B004A415D340FE74D2F22686BE",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:49.045000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s07.customers",
+   "command_name": "find",
+   "command": {
+    "find": "customers",
+    "filter": {
+     "email": {
+      "$regex": "^user14365@",
+      "$options": "i"
+     }
+    }
+   },
+   "millis": 5.678,
+   "keys_examined": 15000,
+   "docs_examined": 1,
+   "n_returned": 1,
+   "plan_summary": "IXSCAN { email: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "36838924FB269BC77333C87DC7B5C5F19C76E4B004A415D340FE74D2F22686BE",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:49.052000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s07.customers",
+   "command_name": "find",
+   "command": {
+    "find": "customers",
+    "filter": {
+     "email": {
+      "$regex": "^user1401@",
+      "$options": "i"
+     }
+    }
+   },
+   "millis": 5.648,
+   "keys_examined": 15000,
+   "docs_examined": 1,
+   "n_returned": 1,
+   "plan_summary": "IXSCAN { email: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "36838924FB269BC77333C87DC7B5C5F19C76E4B004A415D340FE74D2F22686BE",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:49.058000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s07.customers",
+   "command_name": "find",
+   "command": {
+    "find": "customers",
+    "filter": {
+     "email": {
+      "$regex": "^user11166@",
+      "$options": "i"
+     }
+    }
+   },
+   "millis": 5.376,
+   "keys_examined": 15000,
+   "docs_examined": 1,
+   "n_returned": 1,
+   "plan_summary": "IXSCAN { email: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "36838924FB269BC77333C87DC7B5C5F19C76E4B004A415D340FE74D2F22686BE",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:49.064000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s07.customers",
+   "command_name": "find",
+   "command": {
+    "find": "customers",
+    "filter": {
+     "email": {
+      "$regex": "^user5877@",
+      "$options": "i"
+     }
+    }
+   },
+   "millis": 5.148,
+   "keys_examined": 15000,
+   "docs_examined": 1,
+   "n_returned": 1,
+   "plan_summary": "IXSCAN { email: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "36838924FB269BC77333C87DC7B5C5F19C76E4B004A415D340FE74D2F22686BE",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:49.070000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s07.customers",
+   "command_name": "find",
+   "command": {
+    "find": "customers",
+    "filter": {
+     "email": {
+      "$regex": "^user9268@",
+      "$options": "i"
+     }
+    }
+   },
+   "millis": 5.689,
+   "keys_examined": 15000,
+   "docs_examined": 1,
+   "n_returned": 1,
+   "plan_summary": "IXSCAN { email: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "36838924FB269BC77333C87DC7B5C5F19C76E4B004A415D340FE74D2F22686BE",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:49.076000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s07.customers",
+   "command_name": "find",
+   "command": {
+    "find": "customers",
+    "filter": {
+     "email": {
+      "$regex": "^user10430@",
+      "$options": "i"
+     }
+    }
+   },
+   "millis": 5.142,
+   "keys_examined": 15000,
+   "docs_examined": 1,
+   "n_returned": 1,
+   "plan_summary": "IXSCAN { email: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "36838924FB269BC77333C87DC7B5C5F19C76E4B004A415D340FE74D2F22686BE",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:49.082000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s07.customers",
+   "command_name": "find",
+   "command": {
+    "find": "customers",
+    "filter": {
+     "email": {
+      "$regex": "^user6821@",
+      "$options": "i"
+     }
+    }
+   },
+   "millis": 5.124,
+   "keys_examined": 15000,
+   "docs_examined": 1,
+   "n_returned": 1,
+   "plan_summary": "IXSCAN { email: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "36838924FB269BC77333C87DC7B5C5F19C76E4B004A415D340FE74D2F22686BE",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:49.087000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s07.customers",
+   "command_name": "find",
+   "command": {
+    "find": "customers",
+    "filter": {
+     "email": {
+      "$regex": "^user10632@",
+      "$options": "i"
+     }
+    }
+   },
+   "millis": 5.911,
+   "keys_examined": 15000,
+   "docs_examined": 1,
+   "n_returned": 1,
+   "plan_summary": "IXSCAN { email: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "36838924FB269BC77333C87DC7B5C5F19C76E4B004A415D340FE74D2F22686BE",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:49.094000",
+   "getmores": 0
+  }
+ ],
+ "collections": [
+  {
+   "ns": "dl_s07.customers",
+   "count": 15000,
+   "size_bytes": 1507780,
+   "avg_obj_size": 100.0,
+   "storage_size_bytes": 397312,
+   "total_index_size_bytes": 790528,
+   "indexes": [
+    {
+     "name": "_id_",
+     "key": [
+      [
+       "_id",
+       1
+      ]
+     ],
+     "unique": false,
+     "sparse": false,
+     "hidden": false,
+     "partial": false,
+     "ttl": false,
+     "collation": false,
+     "accesses": 0,
+     "accesses_since": "2026-12-08T23:22:48.087000"
+    },
+    {
+     "name": "email_1",
+     "key": [
+      [
+       "email",
+       1
+      ]
+     ],
+     "unique": false,
+     "sparse": false,
+     "hidden": false,
+     "partial": false,
+     "ttl": false,
+     "collation": false,
+     "accesses": 120,
+     "accesses_since": "2026-12-08T23:22:48.203000"
+    }
+   ],
+   "sampled_docs": 200,
+   "doc_size_p50": 100.0,
+   "doc_size_p95": 102.0,
+   "doc_size_max": 102,
+   "fields": [
+    {
+     "path": "_id",
+     "present_ratio": 1.0,
+     "types": {
+      "number": 200
+     },
+     "array_len_p50": null,
+     "array_len_p95": null,
+     "array_len_max": null
+    },
+    {
+     "path": "country",
+     "present_ratio": 1.0,
+     "types": {
+      "string": 200
+     },
+     "array_len_p50": null,
+     "array_len_p95": null,
+     "array_len_max": null
+    },
+    {
+     "path": "createdAt",
+     "present_ratio": 1.0,
+     "types": {
+      "date": 200
+     },
+     "array_len_p50": null,
+     "array_len_p95": null,
+     "array_len_max": null
+    },
+    {
+     "path": "email",
+     "present_ratio": 1.0,
+     "types": {
+      "string": 200
+     },
+     "array_len_p50": null,
+     "array_len_p95": null,
+     "array_len_max": null
+    },
+    {
+     "path": "name",
+     "present_ratio": 1.0,
+     "types": {
+      "string": 200
+     },
+     "array_len_p50": null,
+     "array_len_p95": null,
+     "array_len_max": null
+    }
+   ],
+   "natural_order_monotonic": [
+    "_id",
+    "createdAt"
+   ]
+  }
+ ],
+ "explains": [
+  {
+   "shape_id": "8cdc5c9c28cf7062",
+   "winning_plan": "FETCH <- IXSCAN {'email': 1}",
+   "stages": [
+    "FETCH",
+    "IXSCAN {'email': 1}"
+   ],
+   "keys_examined": 15000,
+   "docs_examined": 1,
+   "n_returned": 1,
+   "execution_millis": 6,
+   "rejected_plans": 0
+  }
+ ],
+ "sources": [
+  "profiler",
+  "$collStats, listIndexes, $indexStats, $sample",
+  "explain executionStats (top 1 shapes)"
+ ],
+ "warnings": [],
+ "redacted": false
+}

@@ -1,0 +1,3301 @@
+{
+ "schema_version": 1,
+ "tool_version": "1.0.0",
+ "collected_at": "2026-12-08T23:22:50.075862Z",
+ "server": {
+  "version": "9.0.8",
+  "topology": "replica_set",
+  "host": "mongo1:27017",
+  "wt_cache_max_bytes": 268435456,
+  "wt_cache_used_bytes": 200136340,
+  "wt_cache_dirty_bytes": 5038244,
+  "profiler_levels": {
+   "dl_s09": 0
+  }
+ },
+ "databases": [
+  "dl_s09"
+ ],
+ "operations": [
+  {
+   "source": "profiler",
+   "ns": "dl_s09.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "new"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 50
+   },
+   "millis": 2.592,
+   "keys_examined": 938,
+   "docs_examined": 938,
+   "n_returned": 50,
+   "plan_summary": "IXSCAN { status: 1 }",
+   "has_sort_stage": true,
+   "used_disk": false,
+   "query_shape_hash": "6ECC98AE0EEADBEB422C8B003520F147F640C82EC12EB68A80A33CAF1D4E0AED",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:49.769000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s09.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "paid"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 50
+   },
+   "millis": 3.768,
+   "keys_examined": 2120,
+   "docs_examined": 2120,
+   "n_returned": 50,
+   "plan_summary": "IXSCAN { status: 1 }",
+   "has_sort_stage": true,
+   "used_disk": false,
+   "query_shape_hash": "6ECC98AE0EEADBEB422C8B003520F147F640C82EC12EB68A80A33CAF1D4E0AED",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:49.773000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s09.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "paid"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 50
+   },
+   "millis": 2.019,
+   "keys_examined": 2120,
+   "docs_examined": 2120,
+   "n_returned": 50,
+   "plan_summary": "IXSCAN { status: 1 }",
+   "has_sort_stage": true,
+   "used_disk": false,
+   "query_shape_hash": "6ECC98AE0EEADBEB422C8B003520F147F640C82EC12EB68A80A33CAF1D4E0AED",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:49.776000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s09.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "new"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 50
+   },
+   "millis": 1.692,
+   "keys_examined": 938,
+   "docs_examined": 938,
+   "n_returned": 50,
+   "plan_summary": "IXSCAN { status: 1 }",
+   "has_sort_stage": true,
+   "used_disk": false,
+   "query_shape_hash": "6ECC98AE0EEADBEB422C8B003520F147F640C82EC12EB68A80A33CAF1D4E0AED",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:49.778000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s09.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "new"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 50
+   },
+   "millis": 1.505,
+   "keys_examined": 938,
+   "docs_examined": 938,
+   "n_returned": 50,
+   "plan_summary": "IXSCAN { status: 1 }",
+   "has_sort_stage": true,
+   "used_disk": false,
+   "query_shape_hash": "6ECC98AE0EEADBEB422C8B003520F147F640C82EC12EB68A80A33CAF1D4E0AED",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:49.781000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s09.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "paid"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 50
+   },
+   "millis": 3.133,
+   "keys_examined": 2120,
+   "docs_examined": 2120,
+   "n_returned": 50,
+   "plan_summary": "IXSCAN { status: 1 }",
+   "has_sort_stage": true,
+   "used_disk": false,
+   "query_shape_hash": "6ECC98AE0EEADBEB422C8B003520F147F640C82EC12EB68A80A33CAF1D4E0AED",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:49.785000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s09.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "paid"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 50
+   },
+   "millis": 1.992,
+   "keys_examined": 2120,
+   "docs_examined": 2120,
+   "n_returned": 50,
+   "plan_summary": "IXSCAN { status: 1 }",
+   "has_sort_stage": true,
+   "used_disk": false,
+   "query_shape_hash": "6ECC98AE0EEADBEB422C8B003520F147F640C82EC12EB68A80A33CAF1D4E0AED",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:49.787000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s09.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "new"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 50
+   },
+   "millis": 1.672,
+   "keys_examined": 938,
+   "docs_examined": 938,
+   "n_returned": 50,
+   "plan_summary": "IXSCAN { status: 1 }",
+   "has_sort_stage": true,
+   "used_disk": false,
+   "query_shape_hash": "6ECC98AE0EEADBEB422C8B003520F147F640C82EC12EB68A80A33CAF1D4E0AED",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:49.790000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s09.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "new"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 50
+   },
+   "millis": 1.535,
+   "keys_examined": 938,
+   "docs_examined": 938,
+   "n_returned": 50,
+   "plan_summary": "IXSCAN { status: 1 }",
+   "has_sort_stage": true,
+   "used_disk": false,
+   "query_shape_hash": "6ECC98AE0EEADBEB422C8B003520F147F640C82EC12EB68A80A33CAF1D4E0AED",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:49.792000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s09.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "paid"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 50
+   },
+   "millis": 3.261,
+   "keys_examined": 2120,
+   "docs_examined": 2120,
+   "n_returned": 50,
+   "plan_summary": "IXSCAN { status: 1 }",
+   "has_sort_stage": true,
+   "used_disk": false,
+   "query_shape_hash": "6ECC98AE0EEADBEB422C8B003520F147F640C82EC12EB68A80A33CAF1D4E0AED",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:49.796000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s09.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "new"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 50
+   },
+   "millis": 0.944,
+   "keys_examined": 938,
+   "docs_examined": 938,
+   "n_returned": 50,
+   "plan_summary": "IXSCAN { status: 1 }",
+   "has_sort_stage": true,
+   "used_disk": false,
+   "query_shape_hash": "6ECC98AE0EEADBEB422C8B003520F147F640C82EC12EB68A80A33CAF1D4E0AED",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:49.798000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s09.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "new"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 50
+   },
+   "millis": 0.983,
+   "keys_examined": 938,
+   "docs_examined": 938,
+   "n_returned": 50,
+   "plan_summary": "IXSCAN { status: 1 }",
+   "has_sort_stage": true,
+   "used_disk": false,
+   "query_shape_hash": "6ECC98AE0EEADBEB422C8B003520F147F640C82EC12EB68A80A33CAF1D4E0AED",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:49.799000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s09.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "paid"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 50
+   },
+   "millis": 3.053,
+   "keys_examined": 2120,
+   "docs_examined": 2120,
+   "n_returned": 50,
+   "plan_summary": "IXSCAN { status: 1 }",
+   "has_sort_stage": true,
+   "used_disk": false,
+   "query_shape_hash": "6ECC98AE0EEADBEB422C8B003520F147F640C82EC12EB68A80A33CAF1D4E0AED",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:49.803000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s09.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "paid"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 50
+   },
+   "millis": 2.961,
+   "keys_examined": 2120,
+   "docs_examined": 2120,
+   "n_returned": 50,
+   "plan_summary": "IXSCAN { status: 1 }",
+   "has_sort_stage": true,
+   "used_disk": false,
+   "query_shape_hash": "6ECC98AE0EEADBEB422C8B003520F147F640C82EC12EB68A80A33CAF1D4E0AED",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:49.807000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s09.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "paid"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 50
+   },
+   "millis": 1.851,
+   "keys_examined": 2120,
+   "docs_examined": 2120,
+   "n_returned": 50,
+   "plan_summary": "IXSCAN { status: 1 }",
+   "has_sort_stage": true,
+   "used_disk": false,
+   "query_shape_hash": "6ECC98AE0EEADBEB422C8B003520F147F640C82EC12EB68A80A33CAF1D4E0AED",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:49.809000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s09.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "new"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 50
+   },
+   "millis": 1.214,
+   "keys_examined": 938,
+   "docs_examined": 938,
+   "n_returned": 50,
+   "plan_summary": "IXSCAN { status: 1 }",
+   "has_sort_stage": true,
+   "used_disk": false,
+   "query_shape_hash": "6ECC98AE0EEADBEB422C8B003520F147F640C82EC12EB68A80A33CAF1D4E0AED",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:49.811000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s09.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "new"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 50
+   },
+   "millis": 1.424,
+   "keys_examined": 938,
+   "docs_examined": 938,
+   "n_returned": 50,
+   "plan_summary": "IXSCAN { status: 1 }",
+   "has_sort_stage": true,
+   "used_disk": false,
+   "query_shape_hash": "6ECC98AE0EEADBEB422C8B003520F147F640C82EC12EB68A80A33CAF1D4E0AED",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:49.814000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s09.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "new"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 50
+   },
+   "millis": 1.499,
+   "keys_examined": 938,
+   "docs_examined": 938,
+   "n_returned": 50,
+   "plan_summary": "IXSCAN { status: 1 }",
+   "has_sort_stage": true,
+   "used_disk": false,
+   "query_shape_hash": "6ECC98AE0EEADBEB422C8B003520F147F640C82EC12EB68A80A33CAF1D4E0AED",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:49.816000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s09.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "paid"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 50
+   },
+   "millis": 1.96,
+   "keys_examined": 2120,
+   "docs_examined": 2120,
+   "n_returned": 50,
+   "plan_summary": "IXSCAN { status: 1 }",
+   "has_sort_stage": true,
+   "used_disk": false,
+   "query_shape_hash": "6ECC98AE0EEADBEB422C8B003520F147F640C82EC12EB68A80A33CAF1D4E0AED",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:49.819000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s09.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "paid"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 50
+   },
+   "millis": 1.931,
+   "keys_examined": 2120,
+   "docs_examined": 2120,
+   "n_returned": 50,
+   "plan_summary": "IXSCAN { status: 1 }",
+   "has_sort_stage": true,
+   "used_disk": false,
+   "query_shape_hash": "6ECC98AE0EEADBEB422C8B003520F147F640C82EC12EB68A80A33CAF1D4E0AED",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:49.821000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s09.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "new"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 50
+   },
+   "millis": 0.973,
+   "keys_examined": 938,
+   "docs_examined": 938,
+   "n_returned": 50,
+   "plan_summary": "IXSCAN { status: 1 }",
+   "has_sort_stage": true,
+   "used_disk": false,
+   "query_shape_hash": "6ECC98AE0EEADBEB422C8B003520F147F640C82EC12EB68A80A33CAF1D4E0AED",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:49.823000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s09.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "new"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 50
+   },
+   "millis": 0.978,
+   "keys_examined": 938,
+   "docs_examined": 938,
+   "n_returned": 50,
+   "plan_summary": "IXSCAN { status: 1 }",
+   "has_sort_stage": true,
+   "used_disk": false,
+   "query_shape_hash": "6ECC98AE0EEADBEB422C8B003520F147F640C82EC12EB68A80A33CAF1D4E0AED",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:49.825000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s09.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "paid"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 50
+   },
+   "millis": 2.034,
+   "keys_examined": 2120,
+   "docs_examined": 2120,
+   "n_returned": 50,
+   "plan_summary": "IXSCAN { status: 1 }",
+   "has_sort_stage": true,
+   "used_disk": false,
+   "query_shape_hash": "6ECC98AE0EEADBEB422C8B003520F147F640C82EC12EB68A80A33CAF1D4E0AED",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:49.827000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s09.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "paid"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 50
+   },
+   "millis": 2.082,
+   "keys_examined": 2120,
+   "docs_examined": 2120,
+   "n_returned": 50,
+   "plan_summary": "IXSCAN { status: 1 }",
+   "has_sort_stage": true,
+   "used_disk": false,
+   "query_shape_hash": "6ECC98AE0EEADBEB422C8B003520F147F640C82EC12EB68A80A33CAF1D4E0AED",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:49.830000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s09.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "paid"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 50
+   },
+   "millis": 2.039,
+   "keys_examined": 2120,
+   "docs_examined": 2120,
+   "n_returned": 50,
+   "plan_summary": "IXSCAN { status: 1 }",
+   "has_sort_stage": true,
+   "used_disk": false,
+   "query_shape_hash": "6ECC98AE0EEADBEB422C8B003520F147F640C82EC12EB68A80A33CAF1D4E0AED",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:49.833000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s09.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "paid"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 50
+   },
+   "millis": 1.924,
+   "keys_examined": 2120,
+   "docs_examined": 2120,
+   "n_returned": 50,
+   "plan_summary": "IXSCAN { status: 1 }",
+   "has_sort_stage": true,
+   "used_disk": false,
+   "query_shape_hash": "6ECC98AE0EEADBEB422C8B003520F147F640C82EC12EB68A80A33CAF1D4E0AED",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:49.836000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s09.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "paid"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 50
+   },
+   "millis": 1.845,
+   "keys_examined": 2120,
+   "docs_examined": 2120,
+   "n_returned": 50,
+   "plan_summary": "IXSCAN { status: 1 }",
+   "has_sort_stage": true,
+   "used_disk": false,
+   "query_shape_hash": "6ECC98AE0EEADBEB422C8B003520F147F640C82EC12EB68A80A33CAF1D4E0AED",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:49.838000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s09.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "new"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 50
+   },
+   "millis": 0.904,
+   "keys_examined": 938,
+   "docs_examined": 938,
+   "n_returned": 50,
+   "plan_summary": "IXSCAN { status: 1 }",
+   "has_sort_stage": true,
+   "used_disk": false,
+   "query_shape_hash": "6ECC98AE0EEADBEB422C8B003520F147F640C82EC12EB68A80A33CAF1D4E0AED",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:49.840000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s09.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "paid"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 50
+   },
+   "millis": 1.854,
+   "keys_examined": 2120,
+   "docs_examined": 2120,
+   "n_returned": 50,
+   "plan_summary": "IXSCAN { status: 1 }",
+   "has_sort_stage": true,
+   "used_disk": false,
+   "query_shape_hash": "6ECC98AE0EEADBEB422C8B003520F147F640C82EC12EB68A80A33CAF1D4E0AED",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:49.842000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s09.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "paid"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 50
+   },
+   "millis": 1.867,
+   "keys_examined": 2120,
+   "docs_examined": 2120,
+   "n_returned": 50,
+   "plan_summary": "IXSCAN { status: 1 }",
+   "has_sort_stage": true,
+   "used_disk": false,
+   "query_shape_hash": "6ECC98AE0EEADBEB422C8B003520F147F640C82EC12EB68A80A33CAF1D4E0AED",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:49.845000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s09.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "new"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 50
+   },
+   "millis": 1.041,
+   "keys_examined": 938,
+   "docs_examined": 938,
+   "n_returned": 50,
+   "plan_summary": "IXSCAN { status: 1 }",
+   "has_sort_stage": true,
+   "used_disk": false,
+   "query_shape_hash": "6ECC98AE0EEADBEB422C8B003520F147F640C82EC12EB68A80A33CAF1D4E0AED",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:49.846000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s09.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "new"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 50
+   },
+   "millis": 0.921,
+   "keys_examined": 938,
+   "docs_examined": 938,
+   "n_returned": 50,
+   "plan_summary": "IXSCAN { status: 1 }",
+   "has_sort_stage": true,
+   "used_disk": false,
+   "query_shape_hash": "6ECC98AE0EEADBEB422C8B003520F147F640C82EC12EB68A80A33CAF1D4E0AED",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:49.848000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s09.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "paid"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 50
+   },
+   "millis": 1.948,
+   "keys_examined": 2120,
+   "docs_examined": 2120,
+   "n_returned": 50,
+   "plan_summary": "IXSCAN { status: 1 }",
+   "has_sort_stage": true,
+   "used_disk": false,
+   "query_shape_hash": "6ECC98AE0EEADBEB422C8B003520F147F640C82EC12EB68A80A33CAF1D4E0AED",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:49.850000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s09.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "paid"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 50
+   },
+   "millis": 1.943,
+   "keys_examined": 2120,
+   "docs_examined": 2120,
+   "n_returned": 50,
+   "plan_summary": "IXSCAN { status: 1 }",
+   "has_sort_stage": true,
+   "used_disk": false,
+   "query_shape_hash": "6ECC98AE0EEADBEB422C8B003520F147F640C82EC12EB68A80A33CAF1D4E0AED",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:49.853000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s09.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "new"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 50
+   },
+   "millis": 1.196,
+   "keys_examined": 938,
+   "docs_examined": 938,
+   "n_returned": 50,
+   "plan_summary": "IXSCAN { status: 1 }",
+   "has_sort_stage": true,
+   "used_disk": false,
+   "query_shape_hash": "6ECC98AE0EEADBEB422C8B003520F147F640C82EC12EB68A80A33CAF1D4E0AED",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:49.855000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s09.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "paid"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 50
+   },
+   "millis": 2.175,
+   "keys_examined": 2120,
+   "docs_examined": 2120,
+   "n_returned": 50,
+   "plan_summary": "IXSCAN { status: 1 }",
+   "has_sort_stage": true,
+   "used_disk": false,
+   "query_shape_hash": "6ECC98AE0EEADBEB422C8B003520F147F640C82EC12EB68A80A33CAF1D4E0AED",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:49.858000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s09.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "new"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 50
+   },
+   "millis": 1.072,
+   "keys_examined": 938,
+   "docs_examined": 938,
+   "n_returned": 50,
+   "plan_summary": "IXSCAN { status: 1 }",
+   "has_sort_stage": true,
+   "used_disk": false,
+   "query_shape_hash": "6ECC98AE0EEADBEB422C8B003520F147F640C82EC12EB68A80A33CAF1D4E0AED",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:49.860000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s09.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "paid"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 50
+   },
+   "millis": 2.234,
+   "keys_examined": 2120,
+   "docs_examined": 2120,
+   "n_returned": 50,
+   "plan_summary": "IXSCAN { status: 1 }",
+   "has_sort_stage": true,
+   "used_disk": false,
+   "query_shape_hash": "6ECC98AE0EEADBEB422C8B003520F147F640C82EC12EB68A80A33CAF1D4E0AED",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:49.863000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s09.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "new"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 50
+   },
+   "millis": 1.113,
+   "keys_examined": 938,
+   "docs_examined": 938,
+   "n_returned": 50,
+   "plan_summary": "IXSCAN { status: 1 }",
+   "has_sort_stage": true,
+   "used_disk": false,
+   "query_shape_hash": "6ECC98AE0EEADBEB422C8B003520F147F640C82EC12EB68A80A33CAF1D4E0AED",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:49.865000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s09.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "paid"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 50
+   },
+   "millis": 2.078,
+   "keys_examined": 2120,
+   "docs_examined": 2120,
+   "n_returned": 50,
+   "plan_summary": "IXSCAN { status: 1 }",
+   "has_sort_stage": true,
+   "used_disk": false,
+   "query_shape_hash": "6ECC98AE0EEADBEB422C8B003520F147F640C82EC12EB68A80A33CAF1D4E0AED",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:49.867000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s09.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "new"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 50
+   },
+   "millis": 1.09,
+   "keys_examined": 938,
+   "docs_examined": 938,
+   "n_returned": 50,
+   "plan_summary": "IXSCAN { status: 1 }",
+   "has_sort_stage": true,
+   "used_disk": false,
+   "query_shape_hash": "6ECC98AE0EEADBEB422C8B003520F147F640C82EC12EB68A80A33CAF1D4E0AED",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:49.869000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s09.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "paid"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 50
+   },
+   "millis": 2.172,
+   "keys_examined": 2120,
+   "docs_examined": 2120,
+   "n_returned": 50,
+   "plan_summary": "IXSCAN { status: 1 }",
+   "has_sort_stage": true,
+   "used_disk": false,
+   "query_shape_hash": "6ECC98AE0EEADBEB422C8B003520F147F640C82EC12EB68A80A33CAF1D4E0AED",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:49.872000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s09.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "new"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 50
+   },
+   "millis": 1.044,
+   "keys_examined": 938,
+   "docs_examined": 938,
+   "n_returned": 50,
+   "plan_summary": "IXSCAN { status: 1 }",
+   "has_sort_stage": true,
+   "used_disk": false,
+   "query_shape_hash": "6ECC98AE0EEADBEB422C8B003520F147F640C82EC12EB68A80A33CAF1D4E0AED",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:49.874000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s09.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "paid"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 50
+   },
+   "millis": 2.091,
+   "keys_examined": 2120,
+   "docs_examined": 2120,
+   "n_returned": 50,
+   "plan_summary": "IXSCAN { status: 1 }",
+   "has_sort_stage": true,
+   "used_disk": false,
+   "query_shape_hash": "6ECC98AE0EEADBEB422C8B003520F147F640C82EC12EB68A80A33CAF1D4E0AED",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:49.877000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s09.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "new"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 50
+   },
+   "millis": 1.07,
+   "keys_examined": 938,
+   "docs_examined": 938,
+   "n_returned": 50,
+   "plan_summary": "IXSCAN { status: 1 }",
+   "has_sort_stage": true,
+   "used_disk": false,
+   "query_shape_hash": "6ECC98AE0EEADBEB422C8B003520F147F640C82EC12EB68A80A33CAF1D4E0AED",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:49.879000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s09.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "paid"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 50
+   },
+   "millis": 1.986,
+   "keys_examined": 2120,
+   "docs_examined": 2120,
+   "n_returned": 50,
+   "plan_summary": "IXSCAN { status: 1 }",
+   "has_sort_stage": true,
+   "used_disk": false,
+   "query_shape_hash": "6ECC98AE0EEADBEB422C8B003520F147F640C82EC12EB68A80A33CAF1D4E0AED",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:49.881000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s09.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "paid"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 50
+   },
+   "millis": 1.891,
+   "keys_examined": 2120,
+   "docs_examined": 2120,
+   "n_returned": 50,
+   "plan_summary": "IXSCAN { status: 1 }",
+   "has_sort_stage": true,
+   "used_disk": false,
+   "query_shape_hash": "6ECC98AE0EEADBEB422C8B003520F147F640C82EC12EB68A80A33CAF1D4E0AED",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:49.884000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s09.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "new"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 50
+   },
+   "millis": 0.897,
+   "keys_examined": 938,
+   "docs_examined": 938,
+   "n_returned": 50,
+   "plan_summary": "IXSCAN { status: 1 }",
+   "has_sort_stage": true,
+   "used_disk": false,
+   "query_shape_hash": "6ECC98AE0EEADBEB422C8B003520F147F640C82EC12EB68A80A33CAF1D4E0AED",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:49.886000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s09.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "new"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 50
+   },
+   "millis": 0.904,
+   "keys_examined": 938,
+   "docs_examined": 938,
+   "n_returned": 50,
+   "plan_summary": "IXSCAN { status: 1 }",
+   "has_sort_stage": true,
+   "used_disk": false,
+   "query_shape_hash": "6ECC98AE0EEADBEB422C8B003520F147F640C82EC12EB68A80A33CAF1D4E0AED",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:49.887000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s09.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "paid"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 50
+   },
+   "millis": 2.047,
+   "keys_examined": 2120,
+   "docs_examined": 2120,
+   "n_returned": 50,
+   "plan_summary": "IXSCAN { status: 1 }",
+   "has_sort_stage": true,
+   "used_disk": false,
+   "query_shape_hash": "6ECC98AE0EEADBEB422C8B003520F147F640C82EC12EB68A80A33CAF1D4E0AED",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:49.890000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s09.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "paid"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 50
+   },
+   "millis": 1.996,
+   "keys_examined": 2120,
+   "docs_examined": 2120,
+   "n_returned": 50,
+   "plan_summary": "IXSCAN { status: 1 }",
+   "has_sort_stage": true,
+   "used_disk": false,
+   "query_shape_hash": "6ECC98AE0EEADBEB422C8B003520F147F640C82EC12EB68A80A33CAF1D4E0AED",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:49.893000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s09.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "paid"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 50
+   },
+   "millis": 2.252,
+   "keys_examined": 2120,
+   "docs_examined": 2120,
+   "n_returned": 50,
+   "plan_summary": "IXSCAN { status: 1 }",
+   "has_sort_stage": true,
+   "used_disk": false,
+   "query_shape_hash": "6ECC98AE0EEADBEB422C8B003520F147F640C82EC12EB68A80A33CAF1D4E0AED",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:49.896000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s09.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "new"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 50
+   },
+   "millis": 0.932,
+   "keys_examined": 938,
+   "docs_examined": 938,
+   "n_returned": 50,
+   "plan_summary": "IXSCAN { status: 1 }",
+   "has_sort_stage": true,
+   "used_disk": false,
+   "query_shape_hash": "6ECC98AE0EEADBEB422C8B003520F147F640C82EC12EB68A80A33CAF1D4E0AED",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:49.898000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s09.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "paid"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 50
+   },
+   "millis": 1.88,
+   "keys_examined": 2120,
+   "docs_examined": 2120,
+   "n_returned": 50,
+   "plan_summary": "IXSCAN { status: 1 }",
+   "has_sort_stage": true,
+   "used_disk": false,
+   "query_shape_hash": "6ECC98AE0EEADBEB422C8B003520F147F640C82EC12EB68A80A33CAF1D4E0AED",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:49.900000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s09.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "paid"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 50
+   },
+   "millis": 2.065,
+   "keys_examined": 2120,
+   "docs_examined": 2120,
+   "n_returned": 50,
+   "plan_summary": "IXSCAN { status: 1 }",
+   "has_sort_stage": true,
+   "used_disk": false,
+   "query_shape_hash": "6ECC98AE0EEADBEB422C8B003520F147F640C82EC12EB68A80A33CAF1D4E0AED",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:49.903000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s09.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "paid"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 50
+   },
+   "millis": 1.788,
+   "keys_examined": 2120,
+   "docs_examined": 2120,
+   "n_returned": 50,
+   "plan_summary": "IXSCAN { status: 1 }",
+   "has_sort_stage": true,
+   "used_disk": false,
+   "query_shape_hash": "6ECC98AE0EEADBEB422C8B003520F147F640C82EC12EB68A80A33CAF1D4E0AED",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:49.906000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s09.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "paid"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 50
+   },
+   "millis": 1.814,
+   "keys_examined": 2120,
+   "docs_examined": 2120,
+   "n_returned": 50,
+   "plan_summary": "IXSCAN { status: 1 }",
+   "has_sort_stage": true,
+   "used_disk": false,
+   "query_shape_hash": "6ECC98AE0EEADBEB422C8B003520F147F640C82EC12EB68A80A33CAF1D4E0AED",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:49.908000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s09.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "paid"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 50
+   },
+   "millis": 2.005,
+   "keys_examined": 2120,
+   "docs_examined": 2120,
+   "n_returned": 50,
+   "plan_summary": "IXSCAN { status: 1 }",
+   "has_sort_stage": true,
+   "used_disk": false,
+   "query_shape_hash": "6ECC98AE0EEADBEB422C8B003520F147F640C82EC12EB68A80A33CAF1D4E0AED",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:49.911000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s09.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "new"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 50
+   },
+   "millis": 0.926,
+   "keys_examined": 938,
+   "docs_examined": 938,
+   "n_returned": 50,
+   "plan_summary": "IXSCAN { status: 1 }",
+   "has_sort_stage": true,
+   "used_disk": false,
+   "query_shape_hash": "6ECC98AE0EEADBEB422C8B003520F147F640C82EC12EB68A80A33CAF1D4E0AED",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:49.913000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s09.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "new"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 50
+   },
+   "millis": 0.976,
+   "keys_examined": 938,
+   "docs_examined": 938,
+   "n_returned": 50,
+   "plan_summary": "IXSCAN { status: 1 }",
+   "has_sort_stage": true,
+   "used_disk": false,
+   "query_shape_hash": "6ECC98AE0EEADBEB422C8B003520F147F640C82EC12EB68A80A33CAF1D4E0AED",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:49.914000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s09.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "new"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 50
+   },
+   "millis": 0.971,
+   "keys_examined": 938,
+   "docs_examined": 938,
+   "n_returned": 50,
+   "plan_summary": "IXSCAN { status: 1 }",
+   "has_sort_stage": true,
+   "used_disk": false,
+   "query_shape_hash": "6ECC98AE0EEADBEB422C8B003520F147F640C82EC12EB68A80A33CAF1D4E0AED",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:49.916000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s09.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "new"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 50
+   },
+   "millis": 0.992,
+   "keys_examined": 938,
+   "docs_examined": 938,
+   "n_returned": 50,
+   "plan_summary": "IXSCAN { status: 1 }",
+   "has_sort_stage": true,
+   "used_disk": false,
+   "query_shape_hash": "6ECC98AE0EEADBEB422C8B003520F147F640C82EC12EB68A80A33CAF1D4E0AED",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:49.918000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s09.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "paid"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 50
+   },
+   "millis": 2.07,
+   "keys_examined": 2120,
+   "docs_examined": 2120,
+   "n_returned": 50,
+   "plan_summary": "IXSCAN { status: 1 }",
+   "has_sort_stage": true,
+   "used_disk": false,
+   "query_shape_hash": "6ECC98AE0EEADBEB422C8B003520F147F640C82EC12EB68A80A33CAF1D4E0AED",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:49.920000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s09.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "paid"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 50
+   },
+   "millis": 2.044,
+   "keys_examined": 2120,
+   "docs_examined": 2120,
+   "n_returned": 50,
+   "plan_summary": "IXSCAN { status: 1 }",
+   "has_sort_stage": true,
+   "used_disk": false,
+   "query_shape_hash": "6ECC98AE0EEADBEB422C8B003520F147F640C82EC12EB68A80A33CAF1D4E0AED",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:49.923000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s09.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "paid"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 50
+   },
+   "millis": 1.895,
+   "keys_examined": 2120,
+   "docs_examined": 2120,
+   "n_returned": 50,
+   "plan_summary": "IXSCAN { status: 1 }",
+   "has_sort_stage": true,
+   "used_disk": false,
+   "query_shape_hash": "6ECC98AE0EEADBEB422C8B003520F147F640C82EC12EB68A80A33CAF1D4E0AED",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:49.926000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s09.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "paid"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 50
+   },
+   "millis": 1.793,
+   "keys_examined": 2120,
+   "docs_examined": 2120,
+   "n_returned": 50,
+   "plan_summary": "IXSCAN { status: 1 }",
+   "has_sort_stage": true,
+   "used_disk": false,
+   "query_shape_hash": "6ECC98AE0EEADBEB422C8B003520F147F640C82EC12EB68A80A33CAF1D4E0AED",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:49.928000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s09.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "new"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 50
+   },
+   "millis": 0.968,
+   "keys_examined": 938,
+   "docs_examined": 938,
+   "n_returned": 50,
+   "plan_summary": "IXSCAN { status: 1 }",
+   "has_sort_stage": true,
+   "used_disk": false,
+   "query_shape_hash": "6ECC98AE0EEADBEB422C8B003520F147F640C82EC12EB68A80A33CAF1D4E0AED",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:49.930000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s09.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "new"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 50
+   },
+   "millis": 0.928,
+   "keys_examined": 938,
+   "docs_examined": 938,
+   "n_returned": 50,
+   "plan_summary": "IXSCAN { status: 1 }",
+   "has_sort_stage": true,
+   "used_disk": false,
+   "query_shape_hash": "6ECC98AE0EEADBEB422C8B003520F147F640C82EC12EB68A80A33CAF1D4E0AED",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:49.931000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s09.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "paid"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 50
+   },
+   "millis": 1.795,
+   "keys_examined": 2120,
+   "docs_examined": 2120,
+   "n_returned": 50,
+   "plan_summary": "IXSCAN { status: 1 }",
+   "has_sort_stage": true,
+   "used_disk": false,
+   "query_shape_hash": "6ECC98AE0EEADBEB422C8B003520F147F640C82EC12EB68A80A33CAF1D4E0AED",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:49.934000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s09.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "paid"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 50
+   },
+   "millis": 1.814,
+   "keys_examined": 2120,
+   "docs_examined": 2120,
+   "n_returned": 50,
+   "plan_summary": "IXSCAN { status: 1 }",
+   "has_sort_stage": true,
+   "used_disk": false,
+   "query_shape_hash": "6ECC98AE0EEADBEB422C8B003520F147F640C82EC12EB68A80A33CAF1D4E0AED",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:49.936000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s09.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "new"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 50
+   },
+   "millis": 0.957,
+   "keys_examined": 938,
+   "docs_examined": 938,
+   "n_returned": 50,
+   "plan_summary": "IXSCAN { status: 1 }",
+   "has_sort_stage": true,
+   "used_disk": false,
+   "query_shape_hash": "6ECC98AE0EEADBEB422C8B003520F147F640C82EC12EB68A80A33CAF1D4E0AED",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:49.938000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s09.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "new"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 50
+   },
+   "millis": 0.92,
+   "keys_examined": 938,
+   "docs_examined": 938,
+   "n_returned": 50,
+   "plan_summary": "IXSCAN { status: 1 }",
+   "has_sort_stage": true,
+   "used_disk": false,
+   "query_shape_hash": "6ECC98AE0EEADBEB422C8B003520F147F640C82EC12EB68A80A33CAF1D4E0AED",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:49.940000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s09.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "new"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 50
+   },
+   "millis": 0.94,
+   "keys_examined": 938,
+   "docs_examined": 938,
+   "n_returned": 50,
+   "plan_summary": "IXSCAN { status: 1 }",
+   "has_sort_stage": true,
+   "used_disk": false,
+   "query_shape_hash": "6ECC98AE0EEADBEB422C8B003520F147F640C82EC12EB68A80A33CAF1D4E0AED",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:49.941000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s09.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "new"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 50
+   },
+   "millis": 1.004,
+   "keys_examined": 938,
+   "docs_examined": 938,
+   "n_returned": 50,
+   "plan_summary": "IXSCAN { status: 1 }",
+   "has_sort_stage": true,
+   "used_disk": false,
+   "query_shape_hash": "6ECC98AE0EEADBEB422C8B003520F147F640C82EC12EB68A80A33CAF1D4E0AED",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:49.943000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s09.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "paid"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 50
+   },
+   "millis": 1.825,
+   "keys_examined": 2120,
+   "docs_examined": 2120,
+   "n_returned": 50,
+   "plan_summary": "IXSCAN { status: 1 }",
+   "has_sort_stage": true,
+   "used_disk": false,
+   "query_shape_hash": "6ECC98AE0EEADBEB422C8B003520F147F640C82EC12EB68A80A33CAF1D4E0AED",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:49.946000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s09.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "new"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 50
+   },
+   "millis": 1.041,
+   "keys_examined": 938,
+   "docs_examined": 938,
+   "n_returned": 50,
+   "plan_summary": "IXSCAN { status: 1 }",
+   "has_sort_stage": true,
+   "used_disk": false,
+   "query_shape_hash": "6ECC98AE0EEADBEB422C8B003520F147F640C82EC12EB68A80A33CAF1D4E0AED",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:49.947000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s09.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "new"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 50
+   },
+   "millis": 1.062,
+   "keys_examined": 938,
+   "docs_examined": 938,
+   "n_returned": 50,
+   "plan_summary": "IXSCAN { status: 1 }",
+   "has_sort_stage": true,
+   "used_disk": false,
+   "query_shape_hash": "6ECC98AE0EEADBEB422C8B003520F147F640C82EC12EB68A80A33CAF1D4E0AED",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:49.949000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s09.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "new"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 50
+   },
+   "millis": 1.037,
+   "keys_examined": 938,
+   "docs_examined": 938,
+   "n_returned": 50,
+   "plan_summary": "IXSCAN { status: 1 }",
+   "has_sort_stage": true,
+   "used_disk": false,
+   "query_shape_hash": "6ECC98AE0EEADBEB422C8B003520F147F640C82EC12EB68A80A33CAF1D4E0AED",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:49.951000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s09.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "paid"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 50
+   },
+   "millis": 2.11,
+   "keys_examined": 2120,
+   "docs_examined": 2120,
+   "n_returned": 50,
+   "plan_summary": "IXSCAN { status: 1 }",
+   "has_sort_stage": true,
+   "used_disk": false,
+   "query_shape_hash": "6ECC98AE0EEADBEB422C8B003520F147F640C82EC12EB68A80A33CAF1D4E0AED",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:49.954000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s09.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "paid"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 50
+   },
+   "millis": 2.017,
+   "keys_examined": 2120,
+   "docs_examined": 2120,
+   "n_returned": 50,
+   "plan_summary": "IXSCAN { status: 1 }",
+   "has_sort_stage": true,
+   "used_disk": false,
+   "query_shape_hash": "6ECC98AE0EEADBEB422C8B003520F147F640C82EC12EB68A80A33CAF1D4E0AED",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:49.957000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s09.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "new"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 50
+   },
+   "millis": 1.043,
+   "keys_examined": 938,
+   "docs_examined": 938,
+   "n_returned": 50,
+   "plan_summary": "IXSCAN { status: 1 }",
+   "has_sort_stage": true,
+   "used_disk": false,
+   "query_shape_hash": "6ECC98AE0EEADBEB422C8B003520F147F640C82EC12EB68A80A33CAF1D4E0AED",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:49.958000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s09.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "paid"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 50
+   },
+   "millis": 2.056,
+   "keys_examined": 2120,
+   "docs_examined": 2120,
+   "n_returned": 50,
+   "plan_summary": "IXSCAN { status: 1 }",
+   "has_sort_stage": true,
+   "used_disk": false,
+   "query_shape_hash": "6ECC98AE0EEADBEB422C8B003520F147F640C82EC12EB68A80A33CAF1D4E0AED",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:49.961000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s09.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "paid"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 50
+   },
+   "millis": 2.145,
+   "keys_examined": 2120,
+   "docs_examined": 2120,
+   "n_returned": 50,
+   "plan_summary": "IXSCAN { status: 1 }",
+   "has_sort_stage": true,
+   "used_disk": false,
+   "query_shape_hash": "6ECC98AE0EEADBEB422C8B003520F147F640C82EC12EB68A80A33CAF1D4E0AED",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:49.964000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s09.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "paid"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 50
+   },
+   "millis": 2.066,
+   "keys_examined": 2120,
+   "docs_examined": 2120,
+   "n_returned": 50,
+   "plan_summary": "IXSCAN { status: 1 }",
+   "has_sort_stage": true,
+   "used_disk": false,
+   "query_shape_hash": "6ECC98AE0EEADBEB422C8B003520F147F640C82EC12EB68A80A33CAF1D4E0AED",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:49.967000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s09.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "paid"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 50
+   },
+   "millis": 2.103,
+   "keys_examined": 2120,
+   "docs_examined": 2120,
+   "n_returned": 50,
+   "plan_summary": "IXSCAN { status: 1 }",
+   "has_sort_stage": true,
+   "used_disk": false,
+   "query_shape_hash": "6ECC98AE0EEADBEB422C8B003520F147F640C82EC12EB68A80A33CAF1D4E0AED",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:49.970000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s09.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "new"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 50
+   },
+   "millis": 1.001,
+   "keys_examined": 938,
+   "docs_examined": 938,
+   "n_returned": 50,
+   "plan_summary": "IXSCAN { status: 1 }",
+   "has_sort_stage": true,
+   "used_disk": false,
+   "query_shape_hash": "6ECC98AE0EEADBEB422C8B003520F147F640C82EC12EB68A80A33CAF1D4E0AED",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:49.972000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s09.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "new"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 50
+   },
+   "millis": 1.025,
+   "keys_examined": 938,
+   "docs_examined": 938,
+   "n_returned": 50,
+   "plan_summary": "IXSCAN { status: 1 }",
+   "has_sort_stage": true,
+   "used_disk": false,
+   "query_shape_hash": "6ECC98AE0EEADBEB422C8B003520F147F640C82EC12EB68A80A33CAF1D4E0AED",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:49.973000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s09.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "new"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 50
+   },
+   "millis": 0.947,
+   "keys_examined": 938,
+   "docs_examined": 938,
+   "n_returned": 50,
+   "plan_summary": "IXSCAN { status: 1 }",
+   "has_sort_stage": true,
+   "used_disk": false,
+   "query_shape_hash": "6ECC98AE0EEADBEB422C8B003520F147F640C82EC12EB68A80A33CAF1D4E0AED",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:49.975000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s09.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "new"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 50
+   },
+   "millis": 0.927,
+   "keys_examined": 938,
+   "docs_examined": 938,
+   "n_returned": 50,
+   "plan_summary": "IXSCAN { status: 1 }",
+   "has_sort_stage": true,
+   "used_disk": false,
+   "query_shape_hash": "6ECC98AE0EEADBEB422C8B003520F147F640C82EC12EB68A80A33CAF1D4E0AED",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:49.977000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s09.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "paid"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 50
+   },
+   "millis": 2.032,
+   "keys_examined": 2120,
+   "docs_examined": 2120,
+   "n_returned": 50,
+   "plan_summary": "IXSCAN { status: 1 }",
+   "has_sort_stage": true,
+   "used_disk": false,
+   "query_shape_hash": "6ECC98AE0EEADBEB422C8B003520F147F640C82EC12EB68A80A33CAF1D4E0AED",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:49.979000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s09.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "paid"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 50
+   },
+   "millis": 2.05,
+   "keys_examined": 2120,
+   "docs_examined": 2120,
+   "n_returned": 50,
+   "plan_summary": "IXSCAN { status: 1 }",
+   "has_sort_stage": true,
+   "used_disk": false,
+   "query_shape_hash": "6ECC98AE0EEADBEB422C8B003520F147F640C82EC12EB68A80A33CAF1D4E0AED",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:49.982000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s09.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "paid"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 50
+   },
+   "millis": 1.943,
+   "keys_examined": 2120,
+   "docs_examined": 2120,
+   "n_returned": 50,
+   "plan_summary": "IXSCAN { status: 1 }",
+   "has_sort_stage": true,
+   "used_disk": false,
+   "query_shape_hash": "6ECC98AE0EEADBEB422C8B003520F147F640C82EC12EB68A80A33CAF1D4E0AED",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:49.985000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s09.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "paid"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 50
+   },
+   "millis": 1.998,
+   "keys_examined": 2120,
+   "docs_examined": 2120,
+   "n_returned": 50,
+   "plan_summary": "IXSCAN { status: 1 }",
+   "has_sort_stage": true,
+   "used_disk": false,
+   "query_shape_hash": "6ECC98AE0EEADBEB422C8B003520F147F640C82EC12EB68A80A33CAF1D4E0AED",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:49.988000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s09.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "paid"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 50
+   },
+   "millis": 6.05,
+   "keys_examined": 2120,
+   "docs_examined": 2120,
+   "n_returned": 50,
+   "plan_summary": "IXSCAN { status: 1 }",
+   "has_sort_stage": true,
+   "used_disk": false,
+   "query_shape_hash": "6ECC98AE0EEADBEB422C8B003520F147F640C82EC12EB68A80A33CAF1D4E0AED",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:49.995000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s09.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "paid"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 50
+   },
+   "millis": 1.823,
+   "keys_examined": 2120,
+   "docs_examined": 2120,
+   "n_returned": 50,
+   "plan_summary": "IXSCAN { status: 1 }",
+   "has_sort_stage": true,
+   "used_disk": false,
+   "query_shape_hash": "6ECC98AE0EEADBEB422C8B003520F147F640C82EC12EB68A80A33CAF1D4E0AED",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:49.997000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s09.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "paid"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 50
+   },
+   "millis": 1.844,
+   "keys_examined": 2120,
+   "docs_examined": 2120,
+   "n_returned": 50,
+   "plan_summary": "IXSCAN { status: 1 }",
+   "has_sort_stage": true,
+   "used_disk": false,
+   "query_shape_hash": "6ECC98AE0EEADBEB422C8B003520F147F640C82EC12EB68A80A33CAF1D4E0AED",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s09.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "paid"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 50
+   },
+   "millis": 1.757,
+   "keys_examined": 2120,
+   "docs_examined": 2120,
+   "n_returned": 50,
+   "plan_summary": "IXSCAN { status: 1 }",
+   "has_sort_stage": true,
+   "used_disk": false,
+   "query_shape_hash": "6ECC98AE0EEADBEB422C8B003520F147F640C82EC12EB68A80A33CAF1D4E0AED",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.002000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s09.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "new"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 50
+   },
+   "millis": 0.854,
+   "keys_examined": 938,
+   "docs_examined": 938,
+   "n_returned": 50,
+   "plan_summary": "IXSCAN { status: 1 }",
+   "has_sort_stage": true,
+   "used_disk": false,
+   "query_shape_hash": "6ECC98AE0EEADBEB422C8B003520F147F640C82EC12EB68A80A33CAF1D4E0AED",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.004000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s09.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "paid"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 50
+   },
+   "millis": 1.661,
+   "keys_examined": 2120,
+   "docs_examined": 2120,
+   "n_returned": 50,
+   "plan_summary": "IXSCAN { status: 1 }",
+   "has_sort_stage": true,
+   "used_disk": false,
+   "query_shape_hash": "6ECC98AE0EEADBEB422C8B003520F147F640C82EC12EB68A80A33CAF1D4E0AED",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.006000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s09.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "paid"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 50
+   },
+   "millis": 1.662,
+   "keys_examined": 2120,
+   "docs_examined": 2120,
+   "n_returned": 50,
+   "plan_summary": "IXSCAN { status: 1 }",
+   "has_sort_stage": true,
+   "used_disk": false,
+   "query_shape_hash": "6ECC98AE0EEADBEB422C8B003520F147F640C82EC12EB68A80A33CAF1D4E0AED",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.008000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s09.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "paid"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 50
+   },
+   "millis": 1.783,
+   "keys_examined": 2120,
+   "docs_examined": 2120,
+   "n_returned": 50,
+   "plan_summary": "IXSCAN { status: 1 }",
+   "has_sort_stage": true,
+   "used_disk": false,
+   "query_shape_hash": "6ECC98AE0EEADBEB422C8B003520F147F640C82EC12EB68A80A33CAF1D4E0AED",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.011000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s09.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "new"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 50
+   },
+   "millis": 0.859,
+   "keys_examined": 938,
+   "docs_examined": 938,
+   "n_returned": 50,
+   "plan_summary": "IXSCAN { status: 1 }",
+   "has_sort_stage": true,
+   "used_disk": false,
+   "query_shape_hash": "6ECC98AE0EEADBEB422C8B003520F147F640C82EC12EB68A80A33CAF1D4E0AED",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.012000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s09.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "new"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 50
+   },
+   "millis": 0.835,
+   "keys_examined": 938,
+   "docs_examined": 938,
+   "n_returned": 50,
+   "plan_summary": "IXSCAN { status: 1 }",
+   "has_sort_stage": true,
+   "used_disk": false,
+   "query_shape_hash": "6ECC98AE0EEADBEB422C8B003520F147F640C82EC12EB68A80A33CAF1D4E0AED",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.014000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s09.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "new"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 50
+   },
+   "millis": 0.857,
+   "keys_examined": 938,
+   "docs_examined": 938,
+   "n_returned": 50,
+   "plan_summary": "IXSCAN { status: 1 }",
+   "has_sort_stage": true,
+   "used_disk": false,
+   "query_shape_hash": "6ECC98AE0EEADBEB422C8B003520F147F640C82EC12EB68A80A33CAF1D4E0AED",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.015000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s09.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "paid"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 50
+   },
+   "millis": 1.75,
+   "keys_examined": 2120,
+   "docs_examined": 2120,
+   "n_returned": 50,
+   "plan_summary": "IXSCAN { status: 1 }",
+   "has_sort_stage": true,
+   "used_disk": false,
+   "query_shape_hash": "6ECC98AE0EEADBEB422C8B003520F147F640C82EC12EB68A80A33CAF1D4E0AED",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.018000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s09.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "new"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 50
+   },
+   "millis": 0.915,
+   "keys_examined": 938,
+   "docs_examined": 938,
+   "n_returned": 50,
+   "plan_summary": "IXSCAN { status: 1 }",
+   "has_sort_stage": true,
+   "used_disk": false,
+   "query_shape_hash": "6ECC98AE0EEADBEB422C8B003520F147F640C82EC12EB68A80A33CAF1D4E0AED",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.020000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s09.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "paid"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 50
+   },
+   "millis": 1.711,
+   "keys_examined": 2120,
+   "docs_examined": 2120,
+   "n_returned": 50,
+   "plan_summary": "IXSCAN { status: 1 }",
+   "has_sort_stage": true,
+   "used_disk": false,
+   "query_shape_hash": "6ECC98AE0EEADBEB422C8B003520F147F640C82EC12EB68A80A33CAF1D4E0AED",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.022000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s09.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "paid"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 50
+   },
+   "millis": 1.748,
+   "keys_examined": 2120,
+   "docs_examined": 2120,
+   "n_returned": 50,
+   "plan_summary": "IXSCAN { status: 1 }",
+   "has_sort_stage": true,
+   "used_disk": false,
+   "query_shape_hash": "6ECC98AE0EEADBEB422C8B003520F147F640C82EC12EB68A80A33CAF1D4E0AED",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.024000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s09.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "paid"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 50
+   },
+   "millis": 1.666,
+   "keys_examined": 2120,
+   "docs_examined": 2120,
+   "n_returned": 50,
+   "plan_summary": "IXSCAN { status: 1 }",
+   "has_sort_stage": true,
+   "used_disk": false,
+   "query_shape_hash": "6ECC98AE0EEADBEB422C8B003520F147F640C82EC12EB68A80A33CAF1D4E0AED",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.027000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s09.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "new"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 50
+   },
+   "millis": 0.887,
+   "keys_examined": 938,
+   "docs_examined": 938,
+   "n_returned": 50,
+   "plan_summary": "IXSCAN { status: 1 }",
+   "has_sort_stage": true,
+   "used_disk": false,
+   "query_shape_hash": "6ECC98AE0EEADBEB422C8B003520F147F640C82EC12EB68A80A33CAF1D4E0AED",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.028000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s09.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "paid"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 50
+   },
+   "millis": 1.95,
+   "keys_examined": 2120,
+   "docs_examined": 2120,
+   "n_returned": 50,
+   "plan_summary": "IXSCAN { status: 1 }",
+   "has_sort_stage": true,
+   "used_disk": false,
+   "query_shape_hash": "6ECC98AE0EEADBEB422C8B003520F147F640C82EC12EB68A80A33CAF1D4E0AED",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.031000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s09.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "new"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 50
+   },
+   "millis": 0.957,
+   "keys_examined": 938,
+   "docs_examined": 938,
+   "n_returned": 50,
+   "plan_summary": "IXSCAN { status: 1 }",
+   "has_sort_stage": true,
+   "used_disk": false,
+   "query_shape_hash": "6ECC98AE0EEADBEB422C8B003520F147F640C82EC12EB68A80A33CAF1D4E0AED",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.033000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s09.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "paid"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 50
+   },
+   "millis": 1.706,
+   "keys_examined": 2120,
+   "docs_examined": 2120,
+   "n_returned": 50,
+   "plan_summary": "IXSCAN { status: 1 }",
+   "has_sort_stage": true,
+   "used_disk": false,
+   "query_shape_hash": "6ECC98AE0EEADBEB422C8B003520F147F640C82EC12EB68A80A33CAF1D4E0AED",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.035000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s09.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "paid"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 50
+   },
+   "millis": 1.729,
+   "keys_examined": 2120,
+   "docs_examined": 2120,
+   "n_returned": 50,
+   "plan_summary": "IXSCAN { status: 1 }",
+   "has_sort_stage": true,
+   "used_disk": false,
+   "query_shape_hash": "6ECC98AE0EEADBEB422C8B003520F147F640C82EC12EB68A80A33CAF1D4E0AED",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.038000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s09.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "paid"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 50
+   },
+   "millis": 1.862,
+   "keys_examined": 2120,
+   "docs_examined": 2120,
+   "n_returned": 50,
+   "plan_summary": "IXSCAN { status: 1 }",
+   "has_sort_stage": true,
+   "used_disk": false,
+   "query_shape_hash": "6ECC98AE0EEADBEB422C8B003520F147F640C82EC12EB68A80A33CAF1D4E0AED",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.040000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s09.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "paid"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 50
+   },
+   "millis": 1.986,
+   "keys_examined": 2120,
+   "docs_examined": 2120,
+   "n_returned": 50,
+   "plan_summary": "IXSCAN { status: 1 }",
+   "has_sort_stage": true,
+   "used_disk": false,
+   "query_shape_hash": "6ECC98AE0EEADBEB422C8B003520F147F640C82EC12EB68A80A33CAF1D4E0AED",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.043000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s09.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "new"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 50
+   },
+   "millis": 0.925,
+   "keys_examined": 938,
+   "docs_examined": 938,
+   "n_returned": 50,
+   "plan_summary": "IXSCAN { status: 1 }",
+   "has_sort_stage": true,
+   "used_disk": false,
+   "query_shape_hash": "6ECC98AE0EEADBEB422C8B003520F147F640C82EC12EB68A80A33CAF1D4E0AED",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.045000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s09.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "paid"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 50
+   },
+   "millis": 1.921,
+   "keys_examined": 2120,
+   "docs_examined": 2120,
+   "n_returned": 50,
+   "plan_summary": "IXSCAN { status: 1 }",
+   "has_sort_stage": true,
+   "used_disk": false,
+   "query_shape_hash": "6ECC98AE0EEADBEB422C8B003520F147F640C82EC12EB68A80A33CAF1D4E0AED",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.047000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s09.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "new"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 50
+   },
+   "millis": 0.936,
+   "keys_examined": 938,
+   "docs_examined": 938,
+   "n_returned": 50,
+   "plan_summary": "IXSCAN { status: 1 }",
+   "has_sort_stage": true,
+   "used_disk": false,
+   "query_shape_hash": "6ECC98AE0EEADBEB422C8B003520F147F640C82EC12EB68A80A33CAF1D4E0AED",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.049000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s09.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "new"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 50
+   },
+   "millis": 0.923,
+   "keys_examined": 938,
+   "docs_examined": 938,
+   "n_returned": 50,
+   "plan_summary": "IXSCAN { status: 1 }",
+   "has_sort_stage": true,
+   "used_disk": false,
+   "query_shape_hash": "6ECC98AE0EEADBEB422C8B003520F147F640C82EC12EB68A80A33CAF1D4E0AED",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:50.051000",
+   "getmores": 0
+  }
+ ],
+ "collections": [
+  {
+   "ns": "dl_s09.orders",
+   "count": 6000,
+   "size_bytes": 1534231,
+   "avg_obj_size": 255.0,
+   "storage_size_bytes": 520192,
+   "total_index_size_bytes": 212992,
+   "indexes": [
+    {
+     "name": "_id_",
+     "key": [
+      [
+       "_id",
+       1
+      ]
+     ],
+     "unique": false,
+     "sparse": false,
+     "hidden": false,
+     "partial": false,
+     "ttl": false,
+     "collation": false,
+     "accesses": 0,
+     "accesses_since": "2026-12-08T23:22:49.588000"
+    },
+    {
+     "name": "status_1",
+     "key": [
+      [
+       "status",
+       1
+      ]
+     ],
+     "unique": false,
+     "sparse": false,
+     "hidden": false,
+     "partial": false,
+     "ttl": false,
+     "collation": false,
+     "accesses": 120,
+     "accesses_since": "2026-12-08T23:22:49.654000"
+    }
+   ],
+   "sampled_docs": 200,
+   "doc_size_p50": 278.0,
+   "doc_size_p95": 337.0,
+   "doc_size_max": 346,
+   "fields": [
+    {
+     "path": "_id",
+     "present_ratio": 1.0,
+     "types": {
+      "number": 200
+     },
+     "array_len_p50": null,
+     "array_len_p95": null,
+     "array_len_max": null
+    },
+    {
+     "path": "channel",
+     "present_ratio": 1.0,
+     "types": {
+      "string": 200
+     },
+     "array_len_p50": null,
+     "array_len_p95": null,
+     "array_len_max": null
+    },
+    {
+     "path": "couponCode",
+     "present_ratio": 1.0,
+     "types": {
+      "string": 29,
+      "null": 171
+     },
+     "array_len_p50": null,
+     "array_len_p95": null,
+     "array_len_max": null
+    },
+    {
+     "path": "createdAt",
+     "present_ratio": 1.0,
+     "types": {
+      "date": 200
+     },
+     "array_len_p50": null,
+     "array_len_p95": null,
+     "array_len_max": null
+    },
+    {
+     "path": "customerId",
+     "present_ratio": 1.0,
+     "types": {
+      "number": 200
+     },
+     "array_len_p50": null,
+     "array_len_p95": null,
+     "array_len_max": null
+    },
+    {
+     "path": "items",
+     "present_ratio": 1.0,
+     "types": {
+      "array": 200
+     },
+     "array_len_p50": 3.0,
+     "array_len_p95": 4.0,
+     "array_len_max": 4
+    },
+    {
+     "path": "status",
+     "present_ratio": 1.0,
+     "types": {
+      "string": 200
+     },
+     "array_len_p50": null,
+     "array_len_p95": null,
+     "array_len_max": null
+    },
+    {
+     "path": "total",
+     "present_ratio": 1.0,
+     "types": {
+      "number": 200
+     },
+     "array_len_p50": null,
+     "array_len_p95": null,
+     "array_len_max": null
+    }
+   ],
+   "natural_order_monotonic": [
+    "_id",
+    "createdAt"
+   ]
+  }
+ ],
+ "explains": [
+  {
+   "shape_id": "c64eda6c6c447b1b",
+   "winning_plan": "SORT <- FETCH <- IXSCAN {'status': 1}",
+   "stages": [
+    "SORT",
+    "FETCH",
+    "IXSCAN {'status': 1}"
+   ],
+   "keys_examined": 938,
+   "docs_examined": 938,
+   "n_returned": 50,
+   "execution_millis": 0,
+   "rejected_plans": 0
+  }
+ ],
+ "sources": [
+  "profiler",
+  "$collStats, listIndexes, $indexStats, $sample",
+  "explain executionStats (top 1 shapes)"
+ ],
+ "warnings": [],
+ "redacted": false
+}

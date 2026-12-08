@@ -1,0 +1,3322 @@
+{
+ "schema_version": 1,
+ "tool_version": "1.0.0",
+ "collected_at": "2026-12-08T23:22:45.861721Z",
+ "server": {
+  "version": "9.0.8",
+  "topology": "replica_set",
+  "host": "mongo1:27017",
+  "wt_cache_max_bytes": 268435456,
+  "wt_cache_used_bytes": 207957534,
+  "wt_cache_dirty_bytes": 9990444,
+  "profiler_levels": {
+   "dl_s02": 0
+  }
+ },
+ "databases": [
+  "dl_s02"
+ ],
+ "operations": [
+  {
+   "source": "profiler",
+   "ns": "dl_s02.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "new"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 20
+   },
+   "millis": 2.152,
+   "keys_examined": 20,
+   "docs_examined": 20,
+   "n_returned": 20,
+   "plan_summary": "IXSCAN { status: 1, createdAt: -1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "0C4A6B1159BC2265C3C53A61B24DCB697E29E6356E917ED92FBFA28CDE632F4C",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:45.740000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s02.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "new"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 20
+   },
+   "millis": 0.242,
+   "keys_examined": 20,
+   "docs_examined": 20,
+   "n_returned": 20,
+   "plan_summary": "IXSCAN { status: 1, createdAt: -1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "0C4A6B1159BC2265C3C53A61B24DCB697E29E6356E917ED92FBFA28CDE632F4C",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:45.741000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s02.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "cancelled"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 20
+   },
+   "millis": 0.171,
+   "keys_examined": 20,
+   "docs_examined": 20,
+   "n_returned": 20,
+   "plan_summary": "IXSCAN { status: 1, createdAt: -1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "0C4A6B1159BC2265C3C53A61B24DCB697E29E6356E917ED92FBFA28CDE632F4C",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:45.742000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s02.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "paid"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 20
+   },
+   "millis": 0.121,
+   "keys_examined": 20,
+   "docs_examined": 20,
+   "n_returned": 20,
+   "plan_summary": "IXSCAN { status: 1, createdAt: -1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "0C4A6B1159BC2265C3C53A61B24DCB697E29E6356E917ED92FBFA28CDE632F4C",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:45.743000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s02.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "paid"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 20
+   },
+   "millis": 0.124,
+   "keys_examined": 20,
+   "docs_examined": 20,
+   "n_returned": 20,
+   "plan_summary": "IXSCAN { status: 1, createdAt: -1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "0C4A6B1159BC2265C3C53A61B24DCB697E29E6356E917ED92FBFA28CDE632F4C",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:45.743000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s02.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "new"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 20
+   },
+   "millis": 0.112,
+   "keys_examined": 20,
+   "docs_examined": 20,
+   "n_returned": 20,
+   "plan_summary": "IXSCAN { status: 1, createdAt: -1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "0C4A6B1159BC2265C3C53A61B24DCB697E29E6356E917ED92FBFA28CDE632F4C",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:45.744000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s02.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "shipped"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 20
+   },
+   "millis": 0.146,
+   "keys_examined": 20,
+   "docs_examined": 20,
+   "n_returned": 20,
+   "plan_summary": "IXSCAN { status: 1, createdAt: -1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "0C4A6B1159BC2265C3C53A61B24DCB697E29E6356E917ED92FBFA28CDE632F4C",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:45.745000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s02.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "new"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 20
+   },
+   "millis": 0.182,
+   "keys_examined": 20,
+   "docs_examined": 20,
+   "n_returned": 20,
+   "plan_summary": "IXSCAN { status: 1, createdAt: -1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "0C4A6B1159BC2265C3C53A61B24DCB697E29E6356E917ED92FBFA28CDE632F4C",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:45.746000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s02.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "new"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 20
+   },
+   "millis": 0.164,
+   "keys_examined": 20,
+   "docs_examined": 20,
+   "n_returned": 20,
+   "plan_summary": "IXSCAN { status: 1, createdAt: -1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "0C4A6B1159BC2265C3C53A61B24DCB697E29E6356E917ED92FBFA28CDE632F4C",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:45.747000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s02.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "cancelled"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 20
+   },
+   "millis": 0.159,
+   "keys_examined": 20,
+   "docs_examined": 20,
+   "n_returned": 20,
+   "plan_summary": "IXSCAN { status: 1, createdAt: -1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "0C4A6B1159BC2265C3C53A61B24DCB697E29E6356E917ED92FBFA28CDE632F4C",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:45.748000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s02.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "new"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 20
+   },
+   "millis": 0.146,
+   "keys_examined": 20,
+   "docs_examined": 20,
+   "n_returned": 20,
+   "plan_summary": "IXSCAN { status: 1, createdAt: -1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "0C4A6B1159BC2265C3C53A61B24DCB697E29E6356E917ED92FBFA28CDE632F4C",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:45.749000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s02.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "shipped"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 20
+   },
+   "millis": 0.154,
+   "keys_examined": 20,
+   "docs_examined": 20,
+   "n_returned": 20,
+   "plan_summary": "IXSCAN { status: 1, createdAt: -1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "0C4A6B1159BC2265C3C53A61B24DCB697E29E6356E917ED92FBFA28CDE632F4C",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:45.750000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s02.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "new"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 20
+   },
+   "millis": 0.165,
+   "keys_examined": 20,
+   "docs_examined": 20,
+   "n_returned": 20,
+   "plan_summary": "IXSCAN { status: 1, createdAt: -1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "0C4A6B1159BC2265C3C53A61B24DCB697E29E6356E917ED92FBFA28CDE632F4C",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:45.751000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s02.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "shipped"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 20
+   },
+   "millis": 0.143,
+   "keys_examined": 20,
+   "docs_examined": 20,
+   "n_returned": 20,
+   "plan_summary": "IXSCAN { status: 1, createdAt: -1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "0C4A6B1159BC2265C3C53A61B24DCB697E29E6356E917ED92FBFA28CDE632F4C",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:45.752000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s02.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "new"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 20
+   },
+   "millis": 0.14,
+   "keys_examined": 20,
+   "docs_examined": 20,
+   "n_returned": 20,
+   "plan_summary": "IXSCAN { status: 1, createdAt: -1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "0C4A6B1159BC2265C3C53A61B24DCB697E29E6356E917ED92FBFA28CDE632F4C",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:45.752000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s02.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "paid"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 20
+   },
+   "millis": 0.136,
+   "keys_examined": 20,
+   "docs_examined": 20,
+   "n_returned": 20,
+   "plan_summary": "IXSCAN { status: 1, createdAt: -1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "0C4A6B1159BC2265C3C53A61B24DCB697E29E6356E917ED92FBFA28CDE632F4C",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:45.753000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s02.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "shipped"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 20
+   },
+   "millis": 0.189,
+   "keys_examined": 20,
+   "docs_examined": 20,
+   "n_returned": 20,
+   "plan_summary": "IXSCAN { status: 1, createdAt: -1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "0C4A6B1159BC2265C3C53A61B24DCB697E29E6356E917ED92FBFA28CDE632F4C",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:45.754000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s02.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "paid"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 20
+   },
+   "millis": 0.15,
+   "keys_examined": 20,
+   "docs_examined": 20,
+   "n_returned": 20,
+   "plan_summary": "IXSCAN { status: 1, createdAt: -1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "0C4A6B1159BC2265C3C53A61B24DCB697E29E6356E917ED92FBFA28CDE632F4C",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:45.755000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s02.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "paid"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 20
+   },
+   "millis": 0.15,
+   "keys_examined": 20,
+   "docs_examined": 20,
+   "n_returned": 20,
+   "plan_summary": "IXSCAN { status: 1, createdAt: -1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "0C4A6B1159BC2265C3C53A61B24DCB697E29E6356E917ED92FBFA28CDE632F4C",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:45.756000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s02.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "new"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 20
+   },
+   "millis": 0.169,
+   "keys_examined": 20,
+   "docs_examined": 20,
+   "n_returned": 20,
+   "plan_summary": "IXSCAN { status: 1, createdAt: -1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "0C4A6B1159BC2265C3C53A61B24DCB697E29E6356E917ED92FBFA28CDE632F4C",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:45.757000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s02.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "cancelled"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 20
+   },
+   "millis": 0.14,
+   "keys_examined": 20,
+   "docs_examined": 20,
+   "n_returned": 20,
+   "plan_summary": "IXSCAN { status: 1, createdAt: -1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "0C4A6B1159BC2265C3C53A61B24DCB697E29E6356E917ED92FBFA28CDE632F4C",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:45.758000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s02.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "paid"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 20
+   },
+   "millis": 0.144,
+   "keys_examined": 20,
+   "docs_examined": 20,
+   "n_returned": 20,
+   "plan_summary": "IXSCAN { status: 1, createdAt: -1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "0C4A6B1159BC2265C3C53A61B24DCB697E29E6356E917ED92FBFA28CDE632F4C",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:45.759000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s02.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "shipped"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 20
+   },
+   "millis": 0.12,
+   "keys_examined": 20,
+   "docs_examined": 20,
+   "n_returned": 20,
+   "plan_summary": "IXSCAN { status: 1, createdAt: -1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "0C4A6B1159BC2265C3C53A61B24DCB697E29E6356E917ED92FBFA28CDE632F4C",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:45.759000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s02.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "new"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 20
+   },
+   "millis": 0.215,
+   "keys_examined": 20,
+   "docs_examined": 20,
+   "n_returned": 20,
+   "plan_summary": "IXSCAN { status: 1, createdAt: -1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "0C4A6B1159BC2265C3C53A61B24DCB697E29E6356E917ED92FBFA28CDE632F4C",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:45.761000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s02.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "paid"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 20
+   },
+   "millis": 0.191,
+   "keys_examined": 20,
+   "docs_examined": 20,
+   "n_returned": 20,
+   "plan_summary": "IXSCAN { status: 1, createdAt: -1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "0C4A6B1159BC2265C3C53A61B24DCB697E29E6356E917ED92FBFA28CDE632F4C",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:45.761000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s02.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "cancelled"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 20
+   },
+   "millis": 0.191,
+   "keys_examined": 20,
+   "docs_examined": 20,
+   "n_returned": 20,
+   "plan_summary": "IXSCAN { status: 1, createdAt: -1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "0C4A6B1159BC2265C3C53A61B24DCB697E29E6356E917ED92FBFA28CDE632F4C",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:45.762000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s02.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "paid"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 20
+   },
+   "millis": 0.166,
+   "keys_examined": 20,
+   "docs_examined": 20,
+   "n_returned": 20,
+   "plan_summary": "IXSCAN { status: 1, createdAt: -1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "0C4A6B1159BC2265C3C53A61B24DCB697E29E6356E917ED92FBFA28CDE632F4C",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:45.763000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s02.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "paid"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 20
+   },
+   "millis": 0.143,
+   "keys_examined": 20,
+   "docs_examined": 20,
+   "n_returned": 20,
+   "plan_summary": "IXSCAN { status: 1, createdAt: -1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "0C4A6B1159BC2265C3C53A61B24DCB697E29E6356E917ED92FBFA28CDE632F4C",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:45.764000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s02.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "paid"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 20
+   },
+   "millis": 0.146,
+   "keys_examined": 20,
+   "docs_examined": 20,
+   "n_returned": 20,
+   "plan_summary": "IXSCAN { status: 1, createdAt: -1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "0C4A6B1159BC2265C3C53A61B24DCB697E29E6356E917ED92FBFA28CDE632F4C",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:45.765000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s02.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "shipped"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 20
+   },
+   "millis": 0.141,
+   "keys_examined": 20,
+   "docs_examined": 20,
+   "n_returned": 20,
+   "plan_summary": "IXSCAN { status: 1, createdAt: -1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "0C4A6B1159BC2265C3C53A61B24DCB697E29E6356E917ED92FBFA28CDE632F4C",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:45.766000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s02.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "shipped"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 20
+   },
+   "millis": 0.165,
+   "keys_examined": 20,
+   "docs_examined": 20,
+   "n_returned": 20,
+   "plan_summary": "IXSCAN { status: 1, createdAt: -1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "0C4A6B1159BC2265C3C53A61B24DCB697E29E6356E917ED92FBFA28CDE632F4C",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:45.767000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s02.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "paid"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 20
+   },
+   "millis": 0.172,
+   "keys_examined": 20,
+   "docs_examined": 20,
+   "n_returned": 20,
+   "plan_summary": "IXSCAN { status: 1, createdAt: -1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "0C4A6B1159BC2265C3C53A61B24DCB697E29E6356E917ED92FBFA28CDE632F4C",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:45.768000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s02.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "new"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 20
+   },
+   "millis": 0.124,
+   "keys_examined": 20,
+   "docs_examined": 20,
+   "n_returned": 20,
+   "plan_summary": "IXSCAN { status: 1, createdAt: -1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "0C4A6B1159BC2265C3C53A61B24DCB697E29E6356E917ED92FBFA28CDE632F4C",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:45.768000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s02.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "cancelled"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 20
+   },
+   "millis": 0.151,
+   "keys_examined": 20,
+   "docs_examined": 20,
+   "n_returned": 20,
+   "plan_summary": "IXSCAN { status: 1, createdAt: -1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "0C4A6B1159BC2265C3C53A61B24DCB697E29E6356E917ED92FBFA28CDE632F4C",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:45.769000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s02.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "shipped"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 20
+   },
+   "millis": 0.179,
+   "keys_examined": 20,
+   "docs_examined": 20,
+   "n_returned": 20,
+   "plan_summary": "IXSCAN { status: 1, createdAt: -1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "0C4A6B1159BC2265C3C53A61B24DCB697E29E6356E917ED92FBFA28CDE632F4C",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:45.770000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s02.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "cancelled"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 20
+   },
+   "millis": 0.142,
+   "keys_examined": 20,
+   "docs_examined": 20,
+   "n_returned": 20,
+   "plan_summary": "IXSCAN { status: 1, createdAt: -1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "0C4A6B1159BC2265C3C53A61B24DCB697E29E6356E917ED92FBFA28CDE632F4C",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:45.771000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s02.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "shipped"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 20
+   },
+   "millis": 0.125,
+   "keys_examined": 20,
+   "docs_examined": 20,
+   "n_returned": 20,
+   "plan_summary": "IXSCAN { status: 1, createdAt: -1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "0C4A6B1159BC2265C3C53A61B24DCB697E29E6356E917ED92FBFA28CDE632F4C",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:45.771000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s02.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "new"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 20
+   },
+   "millis": 0.109,
+   "keys_examined": 20,
+   "docs_examined": 20,
+   "n_returned": 20,
+   "plan_summary": "IXSCAN { status: 1, createdAt: -1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "0C4A6B1159BC2265C3C53A61B24DCB697E29E6356E917ED92FBFA28CDE632F4C",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:45.772000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s02.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "cancelled"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 20
+   },
+   "millis": 0.143,
+   "keys_examined": 20,
+   "docs_examined": 20,
+   "n_returned": 20,
+   "plan_summary": "IXSCAN { status: 1, createdAt: -1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "0C4A6B1159BC2265C3C53A61B24DCB697E29E6356E917ED92FBFA28CDE632F4C",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:45.773000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s02.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "new"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 20
+   },
+   "millis": 0.146,
+   "keys_examined": 20,
+   "docs_examined": 20,
+   "n_returned": 20,
+   "plan_summary": "IXSCAN { status: 1, createdAt: -1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "0C4A6B1159BC2265C3C53A61B24DCB697E29E6356E917ED92FBFA28CDE632F4C",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:45.774000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s02.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "paid"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 20
+   },
+   "millis": 0.189,
+   "keys_examined": 20,
+   "docs_examined": 20,
+   "n_returned": 20,
+   "plan_summary": "IXSCAN { status: 1, createdAt: -1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "0C4A6B1159BC2265C3C53A61B24DCB697E29E6356E917ED92FBFA28CDE632F4C",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:45.775000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s02.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "cancelled"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 20
+   },
+   "millis": 0.155,
+   "keys_examined": 20,
+   "docs_examined": 20,
+   "n_returned": 20,
+   "plan_summary": "IXSCAN { status: 1, createdAt: -1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "0C4A6B1159BC2265C3C53A61B24DCB697E29E6356E917ED92FBFA28CDE632F4C",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:45.775000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s02.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "cancelled"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 20
+   },
+   "millis": 0.163,
+   "keys_examined": 20,
+   "docs_examined": 20,
+   "n_returned": 20,
+   "plan_summary": "IXSCAN { status: 1, createdAt: -1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "0C4A6B1159BC2265C3C53A61B24DCB697E29E6356E917ED92FBFA28CDE632F4C",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:45.776000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s02.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "paid"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 20
+   },
+   "millis": 0.162,
+   "keys_examined": 20,
+   "docs_examined": 20,
+   "n_returned": 20,
+   "plan_summary": "IXSCAN { status: 1, createdAt: -1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "0C4A6B1159BC2265C3C53A61B24DCB697E29E6356E917ED92FBFA28CDE632F4C",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:45.777000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s02.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "shipped"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 20
+   },
+   "millis": 0.191,
+   "keys_examined": 20,
+   "docs_examined": 20,
+   "n_returned": 20,
+   "plan_summary": "IXSCAN { status: 1, createdAt: -1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "0C4A6B1159BC2265C3C53A61B24DCB697E29E6356E917ED92FBFA28CDE632F4C",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:45.778000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s02.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "shipped"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 20
+   },
+   "millis": 0.15,
+   "keys_examined": 20,
+   "docs_examined": 20,
+   "n_returned": 20,
+   "plan_summary": "IXSCAN { status: 1, createdAt: -1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "0C4A6B1159BC2265C3C53A61B24DCB697E29E6356E917ED92FBFA28CDE632F4C",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:45.779000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s02.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "new"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 20
+   },
+   "millis": 0.123,
+   "keys_examined": 20,
+   "docs_examined": 20,
+   "n_returned": 20,
+   "plan_summary": "IXSCAN { status: 1, createdAt: -1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "0C4A6B1159BC2265C3C53A61B24DCB697E29E6356E917ED92FBFA28CDE632F4C",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:45.780000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s02.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "paid"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 20
+   },
+   "millis": 0.108,
+   "keys_examined": 20,
+   "docs_examined": 20,
+   "n_returned": 20,
+   "plan_summary": "IXSCAN { status: 1, createdAt: -1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "0C4A6B1159BC2265C3C53A61B24DCB697E29E6356E917ED92FBFA28CDE632F4C",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:45.781000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s02.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "shipped"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 20
+   },
+   "millis": 0.108,
+   "keys_examined": 20,
+   "docs_examined": 20,
+   "n_returned": 20,
+   "plan_summary": "IXSCAN { status: 1, createdAt: -1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "0C4A6B1159BC2265C3C53A61B24DCB697E29E6356E917ED92FBFA28CDE632F4C",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:45.782000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s02.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "new"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 20
+   },
+   "millis": 0.105,
+   "keys_examined": 20,
+   "docs_examined": 20,
+   "n_returned": 20,
+   "plan_summary": "IXSCAN { status: 1, createdAt: -1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "0C4A6B1159BC2265C3C53A61B24DCB697E29E6356E917ED92FBFA28CDE632F4C",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:45.782000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s02.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "paid"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 20
+   },
+   "millis": 0.116,
+   "keys_examined": 20,
+   "docs_examined": 20,
+   "n_returned": 20,
+   "plan_summary": "IXSCAN { status: 1, createdAt: -1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "0C4A6B1159BC2265C3C53A61B24DCB697E29E6356E917ED92FBFA28CDE632F4C",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:45.783000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s02.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "cancelled"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 20
+   },
+   "millis": 0.15,
+   "keys_examined": 20,
+   "docs_examined": 20,
+   "n_returned": 20,
+   "plan_summary": "IXSCAN { status: 1, createdAt: -1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "0C4A6B1159BC2265C3C53A61B24DCB697E29E6356E917ED92FBFA28CDE632F4C",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:45.784000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s02.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "new"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 20
+   },
+   "millis": 0.11,
+   "keys_examined": 20,
+   "docs_examined": 20,
+   "n_returned": 20,
+   "plan_summary": "IXSCAN { status: 1, createdAt: -1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "0C4A6B1159BC2265C3C53A61B24DCB697E29E6356E917ED92FBFA28CDE632F4C",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:45.785000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s02.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "paid"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 20
+   },
+   "millis": 0.109,
+   "keys_examined": 20,
+   "docs_examined": 20,
+   "n_returned": 20,
+   "plan_summary": "IXSCAN { status: 1, createdAt: -1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "0C4A6B1159BC2265C3C53A61B24DCB697E29E6356E917ED92FBFA28CDE632F4C",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:45.785000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s02.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "shipped"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 20
+   },
+   "millis": 0.117,
+   "keys_examined": 20,
+   "docs_examined": 20,
+   "n_returned": 20,
+   "plan_summary": "IXSCAN { status: 1, createdAt: -1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "0C4A6B1159BC2265C3C53A61B24DCB697E29E6356E917ED92FBFA28CDE632F4C",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:45.786000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s02.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "cancelled"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 20
+   },
+   "millis": 0.114,
+   "keys_examined": 20,
+   "docs_examined": 20,
+   "n_returned": 20,
+   "plan_summary": "IXSCAN { status: 1, createdAt: -1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "0C4A6B1159BC2265C3C53A61B24DCB697E29E6356E917ED92FBFA28CDE632F4C",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:45.787000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s02.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "new"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 20
+   },
+   "millis": 0.108,
+   "keys_examined": 20,
+   "docs_examined": 20,
+   "n_returned": 20,
+   "plan_summary": "IXSCAN { status: 1, createdAt: -1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "0C4A6B1159BC2265C3C53A61B24DCB697E29E6356E917ED92FBFA28CDE632F4C",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:45.787000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s02.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "paid"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 20
+   },
+   "millis": 0.153,
+   "keys_examined": 20,
+   "docs_examined": 20,
+   "n_returned": 20,
+   "plan_summary": "IXSCAN { status: 1, createdAt: -1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "0C4A6B1159BC2265C3C53A61B24DCB697E29E6356E917ED92FBFA28CDE632F4C",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:45.788000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s02.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "cancelled"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 20
+   },
+   "millis": 0.143,
+   "keys_examined": 20,
+   "docs_examined": 20,
+   "n_returned": 20,
+   "plan_summary": "IXSCAN { status: 1, createdAt: -1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "0C4A6B1159BC2265C3C53A61B24DCB697E29E6356E917ED92FBFA28CDE632F4C",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:45.789000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s02.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "shipped"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 20
+   },
+   "millis": 0.17,
+   "keys_examined": 20,
+   "docs_examined": 20,
+   "n_returned": 20,
+   "plan_summary": "IXSCAN { status: 1, createdAt: -1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "0C4A6B1159BC2265C3C53A61B24DCB697E29E6356E917ED92FBFA28CDE632F4C",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:45.790000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s02.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "shipped"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 20
+   },
+   "millis": 0.172,
+   "keys_examined": 20,
+   "docs_examined": 20,
+   "n_returned": 20,
+   "plan_summary": "IXSCAN { status: 1, createdAt: -1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "0C4A6B1159BC2265C3C53A61B24DCB697E29E6356E917ED92FBFA28CDE632F4C",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:45.791000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s02.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "paid"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 20
+   },
+   "millis": 0.127,
+   "keys_examined": 20,
+   "docs_examined": 20,
+   "n_returned": 20,
+   "plan_summary": "IXSCAN { status: 1, createdAt: -1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "0C4A6B1159BC2265C3C53A61B24DCB697E29E6356E917ED92FBFA28CDE632F4C",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:45.791000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s02.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "new"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 20
+   },
+   "millis": 0.107,
+   "keys_examined": 20,
+   "docs_examined": 20,
+   "n_returned": 20,
+   "plan_summary": "IXSCAN { status: 1, createdAt: -1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "0C4A6B1159BC2265C3C53A61B24DCB697E29E6356E917ED92FBFA28CDE632F4C",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:45.792000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s02.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "shipped"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 20
+   },
+   "millis": 0.114,
+   "keys_examined": 20,
+   "docs_examined": 20,
+   "n_returned": 20,
+   "plan_summary": "IXSCAN { status: 1, createdAt: -1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "0C4A6B1159BC2265C3C53A61B24DCB697E29E6356E917ED92FBFA28CDE632F4C",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:45.793000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s02.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "paid"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 20
+   },
+   "millis": 0.124,
+   "keys_examined": 20,
+   "docs_examined": 20,
+   "n_returned": 20,
+   "plan_summary": "IXSCAN { status: 1, createdAt: -1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "0C4A6B1159BC2265C3C53A61B24DCB697E29E6356E917ED92FBFA28CDE632F4C",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:45.794000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s02.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "new"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 20
+   },
+   "millis": 0.157,
+   "keys_examined": 20,
+   "docs_examined": 20,
+   "n_returned": 20,
+   "plan_summary": "IXSCAN { status: 1, createdAt: -1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "0C4A6B1159BC2265C3C53A61B24DCB697E29E6356E917ED92FBFA28CDE632F4C",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:45.795000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s02.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "paid"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 20
+   },
+   "millis": 0.146,
+   "keys_examined": 20,
+   "docs_examined": 20,
+   "n_returned": 20,
+   "plan_summary": "IXSCAN { status: 1, createdAt: -1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "0C4A6B1159BC2265C3C53A61B24DCB697E29E6356E917ED92FBFA28CDE632F4C",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:45.795000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s02.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "shipped"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 20
+   },
+   "millis": 0.148,
+   "keys_examined": 20,
+   "docs_examined": 20,
+   "n_returned": 20,
+   "plan_summary": "IXSCAN { status: 1, createdAt: -1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "0C4A6B1159BC2265C3C53A61B24DCB697E29E6356E917ED92FBFA28CDE632F4C",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:45.796000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s02.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "paid"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 20
+   },
+   "millis": 0.183,
+   "keys_examined": 20,
+   "docs_examined": 20,
+   "n_returned": 20,
+   "plan_summary": "IXSCAN { status: 1, createdAt: -1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "0C4A6B1159BC2265C3C53A61B24DCB697E29E6356E917ED92FBFA28CDE632F4C",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:45.797000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s02.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "new"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 20
+   },
+   "millis": 0.186,
+   "keys_examined": 20,
+   "docs_examined": 20,
+   "n_returned": 20,
+   "plan_summary": "IXSCAN { status: 1, createdAt: -1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "0C4A6B1159BC2265C3C53A61B24DCB697E29E6356E917ED92FBFA28CDE632F4C",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:45.798000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s02.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "new"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 20
+   },
+   "millis": 0.14,
+   "keys_examined": 20,
+   "docs_examined": 20,
+   "n_returned": 20,
+   "plan_summary": "IXSCAN { status: 1, createdAt: -1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "0C4A6B1159BC2265C3C53A61B24DCB697E29E6356E917ED92FBFA28CDE632F4C",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:45.799000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s02.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "paid"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 20
+   },
+   "millis": 0.173,
+   "keys_examined": 20,
+   "docs_examined": 20,
+   "n_returned": 20,
+   "plan_summary": "IXSCAN { status: 1, createdAt: -1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "0C4A6B1159BC2265C3C53A61B24DCB697E29E6356E917ED92FBFA28CDE632F4C",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:45.800000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s02.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "cancelled"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 20
+   },
+   "millis": 0.174,
+   "keys_examined": 20,
+   "docs_examined": 20,
+   "n_returned": 20,
+   "plan_summary": "IXSCAN { status: 1, createdAt: -1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "0C4A6B1159BC2265C3C53A61B24DCB697E29E6356E917ED92FBFA28CDE632F4C",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:45.801000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s02.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "shipped"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 20
+   },
+   "millis": 0.128,
+   "keys_examined": 20,
+   "docs_examined": 20,
+   "n_returned": 20,
+   "plan_summary": "IXSCAN { status: 1, createdAt: -1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "0C4A6B1159BC2265C3C53A61B24DCB697E29E6356E917ED92FBFA28CDE632F4C",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:45.802000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s02.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "cancelled"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 20
+   },
+   "millis": 0.114,
+   "keys_examined": 20,
+   "docs_examined": 20,
+   "n_returned": 20,
+   "plan_summary": "IXSCAN { status: 1, createdAt: -1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "0C4A6B1159BC2265C3C53A61B24DCB697E29E6356E917ED92FBFA28CDE632F4C",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:45.803000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s02.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "paid"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 20
+   },
+   "millis": 0.146,
+   "keys_examined": 20,
+   "docs_examined": 20,
+   "n_returned": 20,
+   "plan_summary": "IXSCAN { status: 1, createdAt: -1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "0C4A6B1159BC2265C3C53A61B24DCB697E29E6356E917ED92FBFA28CDE632F4C",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:45.803000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s02.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "shipped"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 20
+   },
+   "millis": 0.136,
+   "keys_examined": 20,
+   "docs_examined": 20,
+   "n_returned": 20,
+   "plan_summary": "IXSCAN { status: 1, createdAt: -1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "0C4A6B1159BC2265C3C53A61B24DCB697E29E6356E917ED92FBFA28CDE632F4C",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:45.804000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s02.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "paid"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 20
+   },
+   "millis": 0.13,
+   "keys_examined": 20,
+   "docs_examined": 20,
+   "n_returned": 20,
+   "plan_summary": "IXSCAN { status: 1, createdAt: -1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "0C4A6B1159BC2265C3C53A61B24DCB697E29E6356E917ED92FBFA28CDE632F4C",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:45.805000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s02.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "shipped"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 20
+   },
+   "millis": 0.126,
+   "keys_examined": 20,
+   "docs_examined": 20,
+   "n_returned": 20,
+   "plan_summary": "IXSCAN { status: 1, createdAt: -1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "0C4A6B1159BC2265C3C53A61B24DCB697E29E6356E917ED92FBFA28CDE632F4C",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:45.805000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s02.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "shipped"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 20
+   },
+   "millis": 0.116,
+   "keys_examined": 20,
+   "docs_examined": 20,
+   "n_returned": 20,
+   "plan_summary": "IXSCAN { status: 1, createdAt: -1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "0C4A6B1159BC2265C3C53A61B24DCB697E29E6356E917ED92FBFA28CDE632F4C",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:45.806000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s02.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "shipped"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 20
+   },
+   "millis": 0.153,
+   "keys_examined": 20,
+   "docs_examined": 20,
+   "n_returned": 20,
+   "plan_summary": "IXSCAN { status: 1, createdAt: -1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "0C4A6B1159BC2265C3C53A61B24DCB697E29E6356E917ED92FBFA28CDE632F4C",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:45.807000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s02.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "shipped"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 20
+   },
+   "millis": 0.122,
+   "keys_examined": 20,
+   "docs_examined": 20,
+   "n_returned": 20,
+   "plan_summary": "IXSCAN { status: 1, createdAt: -1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "0C4A6B1159BC2265C3C53A61B24DCB697E29E6356E917ED92FBFA28CDE632F4C",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:45.807000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s02.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "cancelled"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 20
+   },
+   "millis": 0.115,
+   "keys_examined": 20,
+   "docs_examined": 20,
+   "n_returned": 20,
+   "plan_summary": "IXSCAN { status: 1, createdAt: -1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "0C4A6B1159BC2265C3C53A61B24DCB697E29E6356E917ED92FBFA28CDE632F4C",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:45.808000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s02.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "cancelled"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 20
+   },
+   "millis": 0.113,
+   "keys_examined": 20,
+   "docs_examined": 20,
+   "n_returned": 20,
+   "plan_summary": "IXSCAN { status: 1, createdAt: -1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "0C4A6B1159BC2265C3C53A61B24DCB697E29E6356E917ED92FBFA28CDE632F4C",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:45.809000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s02.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "cancelled"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 20
+   },
+   "millis": 0.158,
+   "keys_examined": 20,
+   "docs_examined": 20,
+   "n_returned": 20,
+   "plan_summary": "IXSCAN { status: 1, createdAt: -1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "0C4A6B1159BC2265C3C53A61B24DCB697E29E6356E917ED92FBFA28CDE632F4C",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:45.810000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s02.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "paid"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 20
+   },
+   "millis": 0.197,
+   "keys_examined": 20,
+   "docs_examined": 20,
+   "n_returned": 20,
+   "plan_summary": "IXSCAN { status: 1, createdAt: -1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "0C4A6B1159BC2265C3C53A61B24DCB697E29E6356E917ED92FBFA28CDE632F4C",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:45.810000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s02.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "cancelled"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 20
+   },
+   "millis": 0.15,
+   "keys_examined": 20,
+   "docs_examined": 20,
+   "n_returned": 20,
+   "plan_summary": "IXSCAN { status: 1, createdAt: -1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "0C4A6B1159BC2265C3C53A61B24DCB697E29E6356E917ED92FBFA28CDE632F4C",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:45.811000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s02.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "shipped"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 20
+   },
+   "millis": 0.165,
+   "keys_examined": 20,
+   "docs_examined": 20,
+   "n_returned": 20,
+   "plan_summary": "IXSCAN { status: 1, createdAt: -1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "0C4A6B1159BC2265C3C53A61B24DCB697E29E6356E917ED92FBFA28CDE632F4C",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:45.812000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s02.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "paid"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 20
+   },
+   "millis": 0.123,
+   "keys_examined": 20,
+   "docs_examined": 20,
+   "n_returned": 20,
+   "plan_summary": "IXSCAN { status: 1, createdAt: -1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "0C4A6B1159BC2265C3C53A61B24DCB697E29E6356E917ED92FBFA28CDE632F4C",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:45.813000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s02.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "new"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 20
+   },
+   "millis": 0.115,
+   "keys_examined": 20,
+   "docs_examined": 20,
+   "n_returned": 20,
+   "plan_summary": "IXSCAN { status: 1, createdAt: -1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "0C4A6B1159BC2265C3C53A61B24DCB697E29E6356E917ED92FBFA28CDE632F4C",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:45.813000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s02.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "paid"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 20
+   },
+   "millis": 0.12,
+   "keys_examined": 20,
+   "docs_examined": 20,
+   "n_returned": 20,
+   "plan_summary": "IXSCAN { status: 1, createdAt: -1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "0C4A6B1159BC2265C3C53A61B24DCB697E29E6356E917ED92FBFA28CDE632F4C",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:45.814000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s02.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "new"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 20
+   },
+   "millis": 0.121,
+   "keys_examined": 20,
+   "docs_examined": 20,
+   "n_returned": 20,
+   "plan_summary": "IXSCAN { status: 1, createdAt: -1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "0C4A6B1159BC2265C3C53A61B24DCB697E29E6356E917ED92FBFA28CDE632F4C",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:45.815000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s02.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "shipped"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 20
+   },
+   "millis": 0.105,
+   "keys_examined": 20,
+   "docs_examined": 20,
+   "n_returned": 20,
+   "plan_summary": "IXSCAN { status: 1, createdAt: -1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "0C4A6B1159BC2265C3C53A61B24DCB697E29E6356E917ED92FBFA28CDE632F4C",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:45.815000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s02.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "shipped"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 20
+   },
+   "millis": 0.101,
+   "keys_examined": 20,
+   "docs_examined": 20,
+   "n_returned": 20,
+   "plan_summary": "IXSCAN { status: 1, createdAt: -1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "0C4A6B1159BC2265C3C53A61B24DCB697E29E6356E917ED92FBFA28CDE632F4C",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:45.816000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s02.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "shipped"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 20
+   },
+   "millis": 0.119,
+   "keys_examined": 20,
+   "docs_examined": 20,
+   "n_returned": 20,
+   "plan_summary": "IXSCAN { status: 1, createdAt: -1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "0C4A6B1159BC2265C3C53A61B24DCB697E29E6356E917ED92FBFA28CDE632F4C",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:45.816000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s02.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "new"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 20
+   },
+   "millis": 0.12,
+   "keys_examined": 20,
+   "docs_examined": 20,
+   "n_returned": 20,
+   "plan_summary": "IXSCAN { status: 1, createdAt: -1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "0C4A6B1159BC2265C3C53A61B24DCB697E29E6356E917ED92FBFA28CDE632F4C",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:45.817000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s02.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "paid"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 20
+   },
+   "millis": 0.131,
+   "keys_examined": 20,
+   "docs_examined": 20,
+   "n_returned": 20,
+   "plan_summary": "IXSCAN { status: 1, createdAt: -1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "0C4A6B1159BC2265C3C53A61B24DCB697E29E6356E917ED92FBFA28CDE632F4C",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:45.818000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s02.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "paid"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 20
+   },
+   "millis": 0.109,
+   "keys_examined": 20,
+   "docs_examined": 20,
+   "n_returned": 20,
+   "plan_summary": "IXSCAN { status: 1, createdAt: -1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "0C4A6B1159BC2265C3C53A61B24DCB697E29E6356E917ED92FBFA28CDE632F4C",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:45.819000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s02.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "cancelled"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 20
+   },
+   "millis": 0.111,
+   "keys_examined": 20,
+   "docs_examined": 20,
+   "n_returned": 20,
+   "plan_summary": "IXSCAN { status: 1, createdAt: -1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "0C4A6B1159BC2265C3C53A61B24DCB697E29E6356E917ED92FBFA28CDE632F4C",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:45.819000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s02.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "new"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 20
+   },
+   "millis": 0.119,
+   "keys_examined": 20,
+   "docs_examined": 20,
+   "n_returned": 20,
+   "plan_summary": "IXSCAN { status: 1, createdAt: -1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "0C4A6B1159BC2265C3C53A61B24DCB697E29E6356E917ED92FBFA28CDE632F4C",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:45.820000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s02.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "paid"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 20
+   },
+   "millis": 0.113,
+   "keys_examined": 20,
+   "docs_examined": 20,
+   "n_returned": 20,
+   "plan_summary": "IXSCAN { status: 1, createdAt: -1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "0C4A6B1159BC2265C3C53A61B24DCB697E29E6356E917ED92FBFA28CDE632F4C",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:45.820000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s02.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "shipped"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 20
+   },
+   "millis": 0.112,
+   "keys_examined": 20,
+   "docs_examined": 20,
+   "n_returned": 20,
+   "plan_summary": "IXSCAN { status: 1, createdAt: -1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "0C4A6B1159BC2265C3C53A61B24DCB697E29E6356E917ED92FBFA28CDE632F4C",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:45.821000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s02.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "cancelled"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 20
+   },
+   "millis": 0.143,
+   "keys_examined": 20,
+   "docs_examined": 20,
+   "n_returned": 20,
+   "plan_summary": "IXSCAN { status: 1, createdAt: -1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "0C4A6B1159BC2265C3C53A61B24DCB697E29E6356E917ED92FBFA28CDE632F4C",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:45.822000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s02.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "paid"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 20
+   },
+   "millis": 0.138,
+   "keys_examined": 20,
+   "docs_examined": 20,
+   "n_returned": 20,
+   "plan_summary": "IXSCAN { status: 1, createdAt: -1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "0C4A6B1159BC2265C3C53A61B24DCB697E29E6356E917ED92FBFA28CDE632F4C",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:45.823000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s02.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "shipped"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 20
+   },
+   "millis": 0.136,
+   "keys_examined": 20,
+   "docs_examined": 20,
+   "n_returned": 20,
+   "plan_summary": "IXSCAN { status: 1, createdAt: -1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "0C4A6B1159BC2265C3C53A61B24DCB697E29E6356E917ED92FBFA28CDE632F4C",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:45.823000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s02.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "new"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 20
+   },
+   "millis": 0.108,
+   "keys_examined": 20,
+   "docs_examined": 20,
+   "n_returned": 20,
+   "plan_summary": "IXSCAN { status: 1, createdAt: -1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "0C4A6B1159BC2265C3C53A61B24DCB697E29E6356E917ED92FBFA28CDE632F4C",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:45.824000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s02.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "shipped"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 20
+   },
+   "millis": 0.141,
+   "keys_examined": 20,
+   "docs_examined": 20,
+   "n_returned": 20,
+   "plan_summary": "IXSCAN { status: 1, createdAt: -1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "0C4A6B1159BC2265C3C53A61B24DCB697E29E6356E917ED92FBFA28CDE632F4C",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:45.825000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s02.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "cancelled"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 20
+   },
+   "millis": 0.125,
+   "keys_examined": 20,
+   "docs_examined": 20,
+   "n_returned": 20,
+   "plan_summary": "IXSCAN { status: 1, createdAt: -1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "0C4A6B1159BC2265C3C53A61B24DCB697E29E6356E917ED92FBFA28CDE632F4C",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:45.826000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s02.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "paid"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 20
+   },
+   "millis": 0.116,
+   "keys_examined": 20,
+   "docs_examined": 20,
+   "n_returned": 20,
+   "plan_summary": "IXSCAN { status: 1, createdAt: -1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "0C4A6B1159BC2265C3C53A61B24DCB697E29E6356E917ED92FBFA28CDE632F4C",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:45.827000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s02.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "shipped"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 20
+   },
+   "millis": 0.104,
+   "keys_examined": 20,
+   "docs_examined": 20,
+   "n_returned": 20,
+   "plan_summary": "IXSCAN { status: 1, createdAt: -1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "0C4A6B1159BC2265C3C53A61B24DCB697E29E6356E917ED92FBFA28CDE632F4C",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:45.827000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s02.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "shipped"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 20
+   },
+   "millis": 0.101,
+   "keys_examined": 20,
+   "docs_examined": 20,
+   "n_returned": 20,
+   "plan_summary": "IXSCAN { status: 1, createdAt: -1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "0C4A6B1159BC2265C3C53A61B24DCB697E29E6356E917ED92FBFA28CDE632F4C",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:45.828000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s02.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "new"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 20
+   },
+   "millis": 0.109,
+   "keys_examined": 20,
+   "docs_examined": 20,
+   "n_returned": 20,
+   "plan_summary": "IXSCAN { status: 1, createdAt: -1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "0C4A6B1159BC2265C3C53A61B24DCB697E29E6356E917ED92FBFA28CDE632F4C",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:45.828000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s02.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "cancelled"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 20
+   },
+   "millis": 0.122,
+   "keys_examined": 20,
+   "docs_examined": 20,
+   "n_returned": 20,
+   "plan_summary": "IXSCAN { status: 1, createdAt: -1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "0C4A6B1159BC2265C3C53A61B24DCB697E29E6356E917ED92FBFA28CDE632F4C",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:45.829000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s02.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "cancelled"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 20
+   },
+   "millis": 0.107,
+   "keys_examined": 20,
+   "docs_examined": 20,
+   "n_returned": 20,
+   "plan_summary": "IXSCAN { status: 1, createdAt: -1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "0C4A6B1159BC2265C3C53A61B24DCB697E29E6356E917ED92FBFA28CDE632F4C",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:45.830000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s02.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "shipped"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 20
+   },
+   "millis": 0.109,
+   "keys_examined": 20,
+   "docs_examined": 20,
+   "n_returned": 20,
+   "plan_summary": "IXSCAN { status: 1, createdAt: -1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "0C4A6B1159BC2265C3C53A61B24DCB697E29E6356E917ED92FBFA28CDE632F4C",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:45.831000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s02.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "new"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 20
+   },
+   "millis": 0.15,
+   "keys_examined": 20,
+   "docs_examined": 20,
+   "n_returned": 20,
+   "plan_summary": "IXSCAN { status: 1, createdAt: -1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "0C4A6B1159BC2265C3C53A61B24DCB697E29E6356E917ED92FBFA28CDE632F4C",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:45.832000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s02.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "shipped"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 20
+   },
+   "millis": 0.106,
+   "keys_examined": 20,
+   "docs_examined": 20,
+   "n_returned": 20,
+   "plan_summary": "IXSCAN { status: 1, createdAt: -1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "0C4A6B1159BC2265C3C53A61B24DCB697E29E6356E917ED92FBFA28CDE632F4C",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:45.833000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s02.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "cancelled"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 20
+   },
+   "millis": 0.151,
+   "keys_examined": 20,
+   "docs_examined": 20,
+   "n_returned": 20,
+   "plan_summary": "IXSCAN { status: 1, createdAt: -1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "0C4A6B1159BC2265C3C53A61B24DCB697E29E6356E917ED92FBFA28CDE632F4C",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:45.833000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s02.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "paid"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 20
+   },
+   "millis": 0.118,
+   "keys_examined": 20,
+   "docs_examined": 20,
+   "n_returned": 20,
+   "plan_summary": "IXSCAN { status: 1, createdAt: -1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "0C4A6B1159BC2265C3C53A61B24DCB697E29E6356E917ED92FBFA28CDE632F4C",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:45.834000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s02.orders",
+   "command_name": "find",
+   "command": {
+    "find": "orders",
+    "filter": {
+     "status": "paid"
+    },
+    "sort": {
+     "createdAt": -1
+    },
+    "limit": 20
+   },
+   "millis": 0.111,
+   "keys_examined": 20,
+   "docs_examined": 20,
+   "n_returned": 20,
+   "plan_summary": "IXSCAN { status: 1, createdAt: -1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "0C4A6B1159BC2265C3C53A61B24DCB697E29E6356E917ED92FBFA28CDE632F4C",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:45.835000",
+   "getmores": 0
+  }
+ ],
+ "collections": [
+  {
+   "ns": "dl_s02.orders",
+   "count": 6000,
+   "size_bytes": 1534231,
+   "avg_obj_size": 255.0,
+   "storage_size_bytes": 516096,
+   "total_index_size_bytes": 290816,
+   "indexes": [
+    {
+     "name": "_id_",
+     "key": [
+      [
+       "_id",
+       1
+      ]
+     ],
+     "unique": false,
+     "sparse": false,
+     "hidden": false,
+     "partial": false,
+     "ttl": false,
+     "collation": false,
+     "accesses": 0,
+     "accesses_since": "2026-12-08T23:22:45.448000"
+    },
+    {
+     "name": "status_1",
+     "key": [
+      [
+       "status",
+       1
+      ]
+     ],
+     "unique": false,
+     "sparse": false,
+     "hidden": false,
+     "partial": false,
+     "ttl": false,
+     "collation": false,
+     "accesses": 0,
+     "accesses_since": "2026-12-08T23:22:45.509000"
+    },
+    {
+     "name": "status_1_createdAt_-1",
+     "key": [
+      [
+       "status",
+       1
+      ],
+      [
+       "createdAt",
+       -1
+      ]
+     ],
+     "unique": false,
+     "sparse": false,
+     "hidden": false,
+     "partial": false,
+     "ttl": false,
+     "collation": false,
+     "accesses": 120,
+     "accesses_since": "2026-12-08T23:22:45.622000"
+    }
+   ],
+   "sampled_docs": 200,
+   "doc_size_p50": 235.0,
+   "doc_size_p95": 335.0,
+   "doc_size_max": 344,
+   "fields": [
+    {
+     "path": "_id",
+     "present_ratio": 1.0,
+     "types": {
+      "number": 200
+     },
+     "array_len_p50": null,
+     "array_len_p95": null,
+     "array_len_max": null
+    },
+    {
+     "path": "channel",
+     "present_ratio": 1.0,
+     "types": {
+      "string": 200
+     },
+     "array_len_p50": null,
+     "array_len_p95": null,
+     "array_len_max": null
+    },
+    {
+     "path": "couponCode",
+     "present_ratio": 1.0,
+     "types": {
+      "null": 152,
+      "string": 48
+     },
+     "array_len_p50": null,
+     "array_len_p95": null,
+     "array_len_max": null
+    },
+    {
+     "path": "createdAt",
+     "present_ratio": 1.0,
+     "types": {
+      "date": 200
+     },
+     "array_len_p50": null,
+     "array_len_p95": null,
+     "array_len_max": null
+    },
+    {
+     "path": "customerId",
+     "present_ratio": 1.0,
+     "types": {
+      "number": 200
+     },
+     "array_len_p50": null,
+     "array_len_p95": null,
+     "array_len_max": null
+    },
+    {
+     "path": "items",
+     "present_ratio": 1.0,
+     "types": {
+      "array": 200
+     },
+     "array_len_p50": 2.0,
+     "array_len_p95": 4.0,
+     "array_len_max": 4
+    },
+    {
+     "path": "status",
+     "present_ratio": 1.0,
+     "types": {
+      "string": 200
+     },
+     "array_len_p50": null,
+     "array_len_p95": null,
+     "array_len_max": null
+    },
+    {
+     "path": "total",
+     "present_ratio": 1.0,
+     "types": {
+      "number": 200
+     },
+     "array_len_p50": null,
+     "array_len_p95": null,
+     "array_len_max": null
+    }
+   ],
+   "natural_order_monotonic": [
+    "_id",
+    "createdAt"
+   ]
+  }
+ ],
+ "explains": [
+  {
+   "shape_id": "294dd3cc93a03014",
+   "winning_plan": "LIMIT <- FETCH <- IXSCAN {'status': 1, 'createdAt': -1}",
+   "stages": [
+    "LIMIT",
+    "FETCH",
+    "IXSCAN {'status': 1, 'createdAt': -1}"
+   ],
+   "keys_examined": 20,
+   "docs_examined": 20,
+   "n_returned": 20,
+   "execution_millis": 0,
+   "rejected_plans": 1
+  }
+ ],
+ "sources": [
+  "profiler",
+  "$collStats, listIndexes, $indexStats, $sample",
+  "explain executionStats (top 1 shapes)"
+ ],
+ "warnings": [],
+ "redacted": false
+}

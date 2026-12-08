@@ -11,6 +11,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
+from bson import json_util
 from rich.console import Console
 from rich.table import Table
 
@@ -22,7 +23,7 @@ from deploylens.evaluation.scoring import ScenarioScore, per_rule, score, score_
 from deploylens.lab.runner import run_scenario
 from deploylens.lab.scenarios import SCENARIOS, Scale
 from deploylens.models import ScanResult
-from deploylens.report.explain import OpenAICompatibleClient
+from deploylens.report.explain import ChatClient, OpenAICompatibleClient
 from deploylens.verify.verifier import VerifyOptions, verify_all
 
 Progress = Callable[[str], None]
@@ -79,18 +80,13 @@ def run_evaluation(
     console = console or Console()
     target = connect(uri)
     shadow = connect(shadow_uri) if options.verify else None
-    llm = None
-    if options.baseline:
-        llm = OpenAICompatibleClient(options.llm_url, options.llm_model, timeout=300)
-        if not llm.available():
-            console.print(f"[yellow]No LLM at {options.llm_url}; baseline skipped.[/]")
-            llm = None
     scale = Scale.small() if options.small else Scale()
     sids = options.scenarios or list(SCENARIOS)
 
     ours: list[ScenarioScore] = []
     theirs: list[ScenarioScore] = []
     fixes: list[VerifiedFix] = []
+    packs: list[dict[str, Any]] = []
     timings: dict[str, float] = {"scan_s": 0.0, "verify_s": 0.0, "baseline_s": 0.0}
     for seed in options.seeds:
         for sid in sids:
@@ -134,24 +130,15 @@ def run_evaluation(
                         )
                 timings["verify_s"] += time.perf_counter() - t
 
-            if llm is not None:
-                t = time.perf_counter()
-                db = target[scenario.database]
-                profile = list(
-                    db["system.profile"].find({"ns": {"$not": {"$regex": r"\.system\."}}})
-                )
-                indexes = {
-                    c: list(db[c].list_indexes())
-                    for c in db.list_collection_names()
-                    if not c.startswith("system.")
-                }
-                try:
-                    predicted = llm_baseline.diagnose(llm, profile, indexes)
-                except Exception as exc:
-                    say(f"baseline error: {exc}")
-                    predicted = []
-                theirs.append(score(scenario, seed, predicted))
-                timings["baseline_s"] += time.perf_counter() - t
+            if options.baseline:
+                # Save what the baseline model will read; the model runs only after every
+                # measurement is done, so it never competes with MongoDB for CPU or RAM.
+                packs.append(_baseline_pack(target, scenario.database, sid, seed))
+
+    if packs:
+        _write_packs(out / "baseline_packs", packs)
+        theirs = run_baseline(packs, options, say, console)
+        timings["baseline_s"] = sum(p.get("seconds", 0.0) for p in packs)
 
     results = _summarize(ours, theirs, fixes, timings, options)
     out.mkdir(parents=True, exist_ok=True)
@@ -162,6 +149,95 @@ def run_evaluation(
     return results
 
 
+def _baseline_pack(target: Any, database: str, sid: str, seed: int) -> dict[str, Any]:
+    db = target[database]
+    profile = list(db["system.profile"].find({"ns": {"$not": {"$regex": r"\.system\."}}}))
+    indexes = {
+        c: list(db[c].list_indexes())
+        for c in db.list_collection_names()
+        if not c.startswith("system.")
+    }
+    return {"sid": sid, "seed": seed, "profile": profile, "indexes": indexes}
+
+
+def _write_packs(folder: Path, packs: list[dict[str, Any]]) -> None:
+    folder.mkdir(parents=True, exist_ok=True)
+    for p in packs:
+        name = f"{p['sid']}_{p['seed']}.json"
+        body = {k: p[k] for k in ("sid", "seed", "profile", "indexes")}
+        (folder / name).write_text(json_util.dumps(body), encoding="utf-8")
+
+
+def load_packs(folder: Path) -> list[dict[str, Any]]:
+    return [
+        dict(json_util.loads(path.read_text(encoding="utf-8")))
+        for path in sorted(folder.glob("S*_*.json"))
+    ]
+
+
+def run_baseline(
+    packs: list[dict[str, Any]],
+    options: EvalOptions,
+    say: Progress,
+    console: Console,
+    client: ChatClient | None = None,
+) -> list[ScenarioScore]:
+    """Ask the model about each saved pack. Runs after the lab work, or later on its own."""
+    if client is None:
+        llm = OpenAICompatibleClient(options.llm_url, options.llm_model, timeout=300)
+        if not llm.available():
+            console.print(f"[yellow]No LLM at {options.llm_url}; baseline skipped.[/]")
+            return []
+        client = llm
+    scores: list[ScenarioScore] = []
+    for p in packs:
+        say(f"baseline: {options.llm_model} reads {p['sid']} seed {p['seed']}")
+        t = time.perf_counter()
+        try:
+            predicted = llm_baseline.diagnose(client, p["profile"], p["indexes"])
+        except Exception as exc:
+            say(f"baseline error: {exc}")
+            predicted = []
+        p["seconds"] = time.perf_counter() - t
+        scores.append(score(SCENARIOS[p["sid"]], int(p["seed"]), predicted))
+    return scores
+
+
+def run_baseline_only(
+    packs_dir: Path, options: EvalOptions, out: Path, console: Console | None = None
+) -> list[ScenarioScore]:
+    """Replay saved packs through the model (for example on a laptop after a cloud run)."""
+    console = console or Console()
+    packs = load_packs(packs_dir)
+    scores = run_baseline(packs, options, lambda m: console.print(f"[dim]· {m}[/]"), console)
+    results_path = out / "results.json"
+    if results_path.exists() and scores:
+        results = json.loads(results_path.read_text(encoding="utf-8"))
+        results["baseline"] = _block(scores) | {"model": options.llm_model}
+        results["timings_s"]["baseline_s"] = round(sum(p.get("seconds", 0.0) for p in packs), 1)
+        results_path.write_text(json.dumps(results, indent=1, default=str), encoding="utf-8")
+        (out / "results.md").write_text(_markdown(results), encoding="utf-8")
+        _print(results, console)
+    return scores
+
+
+def _block(scores: list[ScenarioScore]) -> dict[str, Any]:
+    t = totals(scores)
+    return {
+        "precision": t.precision,
+        "recall": t.recall,
+        "tp": t.tp,
+        "fp": t.fp,
+        "fn": t.fn,
+        "per_rule": {
+            r: {"tp": m.tp, "fp": m.fp, "fn": m.fn, "precision": m.precision, "recall": m.recall}
+            for r, m in per_rule(scores).items()
+        },
+        "false_positives_on_healthy": sum(len(s.fp) for s in scores if SCENARIOS[s.sid].healthy),
+        "scenarios": [asdict(s) for s in scores],
+    }
+
+
 def _summarize(
     ours: list[ScenarioScore],
     theirs: list[ScenarioScore],
@@ -169,30 +245,6 @@ def _summarize(
     timings: dict[str, float],
     options: EvalOptions,
 ) -> dict[str, Any]:
-    def block(scores: list[ScenarioScore]) -> dict[str, Any]:
-        t = totals(scores)
-        return {
-            "precision": t.precision,
-            "recall": t.recall,
-            "tp": t.tp,
-            "fp": t.fp,
-            "fn": t.fn,
-            "per_rule": {
-                r: {
-                    "tp": m.tp,
-                    "fp": m.fp,
-                    "fn": m.fn,
-                    "precision": m.precision,
-                    "recall": m.recall,
-                }
-                for r, m in per_rule(scores).items()
-            },
-            "false_positives_on_healthy": sum(
-                len(s.fp) for s in scores if SCENARIOS[s.sid].healthy
-            ),
-            "scenarios": [asdict(s) for s in scores],
-        }
-
     verifiable = list(fixes)
     verified = [f for f in verifiable if f.verdict == "verified"]
     changes = [f.p95_change_pct for f in verified if f.p95_change_pct is not None]
@@ -203,7 +255,7 @@ def _summarize(
         "finished_at": datetime.now(UTC).isoformat(),
         "seeds": options.seeds,
         "scale": "small" if options.small else "full",
-        "deploylens": block(ours),
+        "deploylens": _block(ours),
         "index_keys_correct": {"correct": kc, "expected": ke},
         "verification": {
             "fixes": len(verifiable),
@@ -212,7 +264,7 @@ def _summarize(
             "median_p95_change_pct_index_fixes": statistics.median(changes) if changes else None,
             "verdicts": [asdict(f) for f in fixes],
         },
-        "baseline": block(theirs) | {"model": options.llm_model} if theirs else None,
+        "baseline": _block(theirs) | {"model": options.llm_model} if theirs else None,
         "timings_s": {k: round(v, 1) for k, v in timings.items()},
     }
 

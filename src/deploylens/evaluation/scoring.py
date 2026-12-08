@@ -40,7 +40,7 @@ def score_keys(
 ) -> tuple[int, int]:
     """(correct, expected) for expected index keys, given (collection, keys) pairs."""
     recs = set(recommended)
-    wanted = [(e.collection, e.keys) for e in scenario.expected if e.keys]
+    wanted = [(e.index_collection, e.keys) for e in scenario.expected if e.keys]
     return sum(1 for w in wanted if w in recs), len(wanted)
 
 

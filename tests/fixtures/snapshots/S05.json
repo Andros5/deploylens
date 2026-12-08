@@ -1,0 +1,1634 @@
+{
+ "schema_version": 1,
+ "tool_version": "1.0.0",
+ "collected_at": "2026-12-08T23:22:46.967496Z",
+ "server": {
+  "version": "9.0.8",
+  "topology": "replica_set",
+  "host": "mongo1:27017",
+  "wt_cache_max_bytes": 268435456,
+  "wt_cache_used_bytes": 181591836,
+  "wt_cache_dirty_bytes": 5355505,
+  "profiler_levels": {
+   "dl_s05": 0
+  }
+ },
+ "databases": [
+  "dl_s05"
+ ],
+ "operations": [
+  {
+   "source": "profiler",
+   "ns": "dl_s05.customers",
+   "command_name": "aggregate",
+   "command": {
+    "aggregate": "customers",
+    "pipeline": [
+     {
+      "$match": {
+       "_id": {
+        "$in": [
+         1364,
+         1352,
+         1056
+        ]
+       }
+      }
+     },
+     {
+      "$lookup": {
+       "from": "orders",
+       "localField": "_id",
+       "foreignField": "customerId",
+       "as": "orders"
+      }
+     },
+     {
+      "$project": {
+       "name": 1,
+       "orders.total": 1
+      }
+     }
+    ]
+   },
+   "millis": 4.782,
+   "keys_examined": 3,
+   "docs_examined": 6003,
+   "n_returned": 3,
+   "plan_summary": "COLLSCAN, IXSCAN { _id: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "4C9553AAAC1FDEE3527DF5309C1ED66C8127E6825F3E516CAE13F1902DAB45D8",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:46.799000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s05.customers",
+   "command_name": "aggregate",
+   "command": {
+    "aggregate": "customers",
+    "pipeline": [
+     {
+      "$match": {
+       "_id": {
+        "$in": [
+         1352,
+         648,
+         1045
+        ]
+       }
+      }
+     },
+     {
+      "$lookup": {
+       "from": "orders",
+       "localField": "_id",
+       "foreignField": "customerId",
+       "as": "orders"
+      }
+     },
+     {
+      "$project": {
+       "name": 1,
+       "orders.total": 1
+      }
+     }
+    ]
+   },
+   "millis": 4.84,
+   "keys_examined": 3,
+   "docs_examined": 6003,
+   "n_returned": 3,
+   "plan_summary": "COLLSCAN, IXSCAN { _id: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "4C9553AAAC1FDEE3527DF5309C1ED66C8127E6825F3E516CAE13F1902DAB45D8",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:46.804000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s05.customers",
+   "command_name": "aggregate",
+   "command": {
+    "aggregate": "customers",
+    "pipeline": [
+     {
+      "$match": {
+       "_id": {
+        "$in": [
+         344,
+         330,
+         1191
+        ]
+       }
+      }
+     },
+     {
+      "$lookup": {
+       "from": "orders",
+       "localField": "_id",
+       "foreignField": "customerId",
+       "as": "orders"
+      }
+     },
+     {
+      "$project": {
+       "name": 1,
+       "orders.total": 1
+      }
+     }
+    ]
+   },
+   "millis": 3.98,
+   "keys_examined": 3,
+   "docs_examined": 6003,
+   "n_returned": 3,
+   "plan_summary": "COLLSCAN, IXSCAN { _id: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "4C9553AAAC1FDEE3527DF5309C1ED66C8127E6825F3E516CAE13F1902DAB45D8",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:46.809000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s05.customers",
+   "command_name": "aggregate",
+   "command": {
+    "aggregate": "customers",
+    "pipeline": [
+     {
+      "$match": {
+       "_id": {
+        "$in": [
+         1374,
+         927,
+         455
+        ]
+       }
+      }
+     },
+     {
+      "$lookup": {
+       "from": "orders",
+       "localField": "_id",
+       "foreignField": "customerId",
+       "as": "orders"
+      }
+     },
+     {
+      "$project": {
+       "name": 1,
+       "orders.total": 1
+      }
+     }
+    ]
+   },
+   "millis": 3.767,
+   "keys_examined": 3,
+   "docs_examined": 6003,
+   "n_returned": 3,
+   "plan_summary": "COLLSCAN, IXSCAN { _id: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "4C9553AAAC1FDEE3527DF5309C1ED66C8127E6825F3E516CAE13F1902DAB45D8",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:46.813000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s05.customers",
+   "command_name": "aggregate",
+   "command": {
+    "aggregate": "customers",
+    "pipeline": [
+     {
+      "$match": {
+       "_id": {
+        "$in": [
+         43,
+         24,
+         838
+        ]
+       }
+      }
+     },
+     {
+      "$lookup": {
+       "from": "orders",
+       "localField": "_id",
+       "foreignField": "customerId",
+       "as": "orders"
+      }
+     },
+     {
+      "$project": {
+       "name": 1,
+       "orders.total": 1
+      }
+     }
+    ]
+   },
+   "millis": 3.399,
+   "keys_examined": 3,
+   "docs_examined": 6003,
+   "n_returned": 3,
+   "plan_summary": "COLLSCAN, IXSCAN { _id: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "4C9553AAAC1FDEE3527DF5309C1ED66C8127E6825F3E516CAE13F1902DAB45D8",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:46.817000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s05.customers",
+   "command_name": "aggregate",
+   "command": {
+    "aggregate": "customers",
+    "pipeline": [
+     {
+      "$match": {
+       "_id": {
+        "$in": [
+         945,
+         559,
+         282
+        ]
+       }
+      }
+     },
+     {
+      "$lookup": {
+       "from": "orders",
+       "localField": "_id",
+       "foreignField": "customerId",
+       "as": "orders"
+      }
+     },
+     {
+      "$project": {
+       "name": 1,
+       "orders.total": 1
+      }
+     }
+    ]
+   },
+   "millis": 3.538,
+   "keys_examined": 3,
+   "docs_examined": 6003,
+   "n_returned": 3,
+   "plan_summary": "COLLSCAN, IXSCAN { _id: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "4C9553AAAC1FDEE3527DF5309C1ED66C8127E6825F3E516CAE13F1902DAB45D8",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:46.821000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s05.customers",
+   "command_name": "aggregate",
+   "command": {
+    "aggregate": "customers",
+    "pipeline": [
+     {
+      "$match": {
+       "_id": {
+        "$in": [
+         246,
+         51,
+         1426
+        ]
+       }
+      }
+     },
+     {
+      "$lookup": {
+       "from": "orders",
+       "localField": "_id",
+       "foreignField": "customerId",
+       "as": "orders"
+      }
+     },
+     {
+      "$project": {
+       "name": 1,
+       "orders.total": 1
+      }
+     }
+    ]
+   },
+   "millis": 5.395,
+   "keys_examined": 3,
+   "docs_examined": 6003,
+   "n_returned": 3,
+   "plan_summary": "COLLSCAN, IXSCAN { _id: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "4C9553AAAC1FDEE3527DF5309C1ED66C8127E6825F3E516CAE13F1902DAB45D8",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:46.827000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s05.customers",
+   "command_name": "aggregate",
+   "command": {
+    "aggregate": "customers",
+    "pipeline": [
+     {
+      "$match": {
+       "_id": {
+        "$in": [
+         340,
+         266,
+         481
+        ]
+       }
+      }
+     },
+     {
+      "$lookup": {
+       "from": "orders",
+       "localField": "_id",
+       "foreignField": "customerId",
+       "as": "orders"
+      }
+     },
+     {
+      "$project": {
+       "name": 1,
+       "orders.total": 1
+      }
+     }
+    ]
+   },
+   "millis": 3.272,
+   "keys_examined": 3,
+   "docs_examined": 6003,
+   "n_returned": 3,
+   "plan_summary": "COLLSCAN, IXSCAN { _id: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "4C9553AAAC1FDEE3527DF5309C1ED66C8127E6825F3E516CAE13F1902DAB45D8",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:46.831000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s05.customers",
+   "command_name": "aggregate",
+   "command": {
+    "aggregate": "customers",
+    "pipeline": [
+     {
+      "$match": {
+       "_id": {
+        "$in": [
+         312,
+         1492,
+         1157
+        ]
+       }
+      }
+     },
+     {
+      "$lookup": {
+       "from": "orders",
+       "localField": "_id",
+       "foreignField": "customerId",
+       "as": "orders"
+      }
+     },
+     {
+      "$project": {
+       "name": 1,
+       "orders.total": 1
+      }
+     }
+    ]
+   },
+   "millis": 3.244,
+   "keys_examined": 3,
+   "docs_examined": 6003,
+   "n_returned": 3,
+   "plan_summary": "COLLSCAN, IXSCAN { _id: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "4C9553AAAC1FDEE3527DF5309C1ED66C8127E6825F3E516CAE13F1902DAB45D8",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:46.835000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s05.customers",
+   "command_name": "aggregate",
+   "command": {
+    "aggregate": "customers",
+    "pipeline": [
+     {
+      "$match": {
+       "_id": {
+        "$in": [
+         540,
+         407,
+         491
+        ]
+       }
+      }
+     },
+     {
+      "$lookup": {
+       "from": "orders",
+       "localField": "_id",
+       "foreignField": "customerId",
+       "as": "orders"
+      }
+     },
+     {
+      "$project": {
+       "name": 1,
+       "orders.total": 1
+      }
+     }
+    ]
+   },
+   "millis": 5.527,
+   "keys_examined": 3,
+   "docs_examined": 6003,
+   "n_returned": 3,
+   "plan_summary": "COLLSCAN, IXSCAN { _id: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "4C9553AAAC1FDEE3527DF5309C1ED66C8127E6825F3E516CAE13F1902DAB45D8",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:46.841000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s05.customers",
+   "command_name": "aggregate",
+   "command": {
+    "aggregate": "customers",
+    "pipeline": [
+     {
+      "$match": {
+       "_id": {
+        "$in": [
+         190,
+         54,
+         1239
+        ]
+       }
+      }
+     },
+     {
+      "$lookup": {
+       "from": "orders",
+       "localField": "_id",
+       "foreignField": "customerId",
+       "as": "orders"
+      }
+     },
+     {
+      "$project": {
+       "name": 1,
+       "orders.total": 1
+      }
+     }
+    ]
+   },
+   "millis": 3.407,
+   "keys_examined": 3,
+   "docs_examined": 6003,
+   "n_returned": 3,
+   "plan_summary": "COLLSCAN, IXSCAN { _id: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "4C9553AAAC1FDEE3527DF5309C1ED66C8127E6825F3E516CAE13F1902DAB45D8",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:46.845000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s05.customers",
+   "command_name": "aggregate",
+   "command": {
+    "aggregate": "customers",
+    "pipeline": [
+     {
+      "$match": {
+       "_id": {
+        "$in": [
+         1176,
+         1063,
+         1
+        ]
+       }
+      }
+     },
+     {
+      "$lookup": {
+       "from": "orders",
+       "localField": "_id",
+       "foreignField": "customerId",
+       "as": "orders"
+      }
+     },
+     {
+      "$project": {
+       "name": 1,
+       "orders.total": 1
+      }
+     }
+    ]
+   },
+   "millis": 3.593,
+   "keys_examined": 3,
+   "docs_examined": 6003,
+   "n_returned": 3,
+   "plan_summary": "COLLSCAN, IXSCAN { _id: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "4C9553AAAC1FDEE3527DF5309C1ED66C8127E6825F3E516CAE13F1902DAB45D8",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:46.849000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s05.customers",
+   "command_name": "aggregate",
+   "command": {
+    "aggregate": "customers",
+    "pipeline": [
+     {
+      "$match": {
+       "_id": {
+        "$in": [
+         163,
+         269,
+         543
+        ]
+       }
+      }
+     },
+     {
+      "$lookup": {
+       "from": "orders",
+       "localField": "_id",
+       "foreignField": "customerId",
+       "as": "orders"
+      }
+     },
+     {
+      "$project": {
+       "name": 1,
+       "orders.total": 1
+      }
+     }
+    ]
+   },
+   "millis": 3.594,
+   "keys_examined": 3,
+   "docs_examined": 6003,
+   "n_returned": 3,
+   "plan_summary": "COLLSCAN, IXSCAN { _id: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "4C9553AAAC1FDEE3527DF5309C1ED66C8127E6825F3E516CAE13F1902DAB45D8",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:46.853000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s05.customers",
+   "command_name": "aggregate",
+   "command": {
+    "aggregate": "customers",
+    "pipeline": [
+     {
+      "$match": {
+       "_id": {
+        "$in": [
+         556,
+         1390,
+         1447
+        ]
+       }
+      }
+     },
+     {
+      "$lookup": {
+       "from": "orders",
+       "localField": "_id",
+       "foreignField": "customerId",
+       "as": "orders"
+      }
+     },
+     {
+      "$project": {
+       "name": 1,
+       "orders.total": 1
+      }
+     }
+    ]
+   },
+   "millis": 3.643,
+   "keys_examined": 3,
+   "docs_examined": 6003,
+   "n_returned": 3,
+   "plan_summary": "COLLSCAN, IXSCAN { _id: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "4C9553AAAC1FDEE3527DF5309C1ED66C8127E6825F3E516CAE13F1902DAB45D8",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:46.858000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s05.customers",
+   "command_name": "aggregate",
+   "command": {
+    "aggregate": "customers",
+    "pipeline": [
+     {
+      "$match": {
+       "_id": {
+        "$in": [
+         1000,
+         685,
+         511
+        ]
+       }
+      }
+     },
+     {
+      "$lookup": {
+       "from": "orders",
+       "localField": "_id",
+       "foreignField": "customerId",
+       "as": "orders"
+      }
+     },
+     {
+      "$project": {
+       "name": 1,
+       "orders.total": 1
+      }
+     }
+    ]
+   },
+   "millis": 8.072,
+   "keys_examined": 3,
+   "docs_examined": 6003,
+   "n_returned": 3,
+   "plan_summary": "COLLSCAN, IXSCAN { _id: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "4C9553AAAC1FDEE3527DF5309C1ED66C8127E6825F3E516CAE13F1902DAB45D8",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:46.866000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s05.customers",
+   "command_name": "aggregate",
+   "command": {
+    "aggregate": "customers",
+    "pipeline": [
+     {
+      "$match": {
+       "_id": {
+        "$in": [
+         238,
+         239,
+         1479
+        ]
+       }
+      }
+     },
+     {
+      "$lookup": {
+       "from": "orders",
+       "localField": "_id",
+       "foreignField": "customerId",
+       "as": "orders"
+      }
+     },
+     {
+      "$project": {
+       "name": 1,
+       "orders.total": 1
+      }
+     }
+    ]
+   },
+   "millis": 3.358,
+   "keys_examined": 3,
+   "docs_examined": 6003,
+   "n_returned": 3,
+   "plan_summary": "COLLSCAN, IXSCAN { _id: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "4C9553AAAC1FDEE3527DF5309C1ED66C8127E6825F3E516CAE13F1902DAB45D8",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:46.870000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s05.customers",
+   "command_name": "aggregate",
+   "command": {
+    "aggregate": "customers",
+    "pipeline": [
+     {
+      "$match": {
+       "_id": {
+        "$in": [
+         1039,
+         998,
+         227
+        ]
+       }
+      }
+     },
+     {
+      "$lookup": {
+       "from": "orders",
+       "localField": "_id",
+       "foreignField": "customerId",
+       "as": "orders"
+      }
+     },
+     {
+      "$project": {
+       "name": 1,
+       "orders.total": 1
+      }
+     }
+    ]
+   },
+   "millis": 3.343,
+   "keys_examined": 3,
+   "docs_examined": 6003,
+   "n_returned": 3,
+   "plan_summary": "COLLSCAN, IXSCAN { _id: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "4C9553AAAC1FDEE3527DF5309C1ED66C8127E6825F3E516CAE13F1902DAB45D8",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:46.874000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s05.customers",
+   "command_name": "aggregate",
+   "command": {
+    "aggregate": "customers",
+    "pipeline": [
+     {
+      "$match": {
+       "_id": {
+        "$in": [
+         628,
+         83,
+         1284
+        ]
+       }
+      }
+     },
+     {
+      "$lookup": {
+       "from": "orders",
+       "localField": "_id",
+       "foreignField": "customerId",
+       "as": "orders"
+      }
+     },
+     {
+      "$project": {
+       "name": 1,
+       "orders.total": 1
+      }
+     }
+    ]
+   },
+   "millis": 3.627,
+   "keys_examined": 3,
+   "docs_examined": 6003,
+   "n_returned": 3,
+   "plan_summary": "COLLSCAN, IXSCAN { _id: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "4C9553AAAC1FDEE3527DF5309C1ED66C8127E6825F3E516CAE13F1902DAB45D8",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:46.878000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s05.customers",
+   "command_name": "aggregate",
+   "command": {
+    "aggregate": "customers",
+    "pipeline": [
+     {
+      "$match": {
+       "_id": {
+        "$in": [
+         1056,
+         1246,
+         1044
+        ]
+       }
+      }
+     },
+     {
+      "$lookup": {
+       "from": "orders",
+       "localField": "_id",
+       "foreignField": "customerId",
+       "as": "orders"
+      }
+     },
+     {
+      "$project": {
+       "name": 1,
+       "orders.total": 1
+      }
+     }
+    ]
+   },
+   "millis": 3.487,
+   "keys_examined": 3,
+   "docs_examined": 6003,
+   "n_returned": 3,
+   "plan_summary": "COLLSCAN, IXSCAN { _id: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "4C9553AAAC1FDEE3527DF5309C1ED66C8127E6825F3E516CAE13F1902DAB45D8",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:46.883000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s05.customers",
+   "command_name": "aggregate",
+   "command": {
+    "aggregate": "customers",
+    "pipeline": [
+     {
+      "$match": {
+       "_id": {
+        "$in": [
+         365,
+         448,
+         75
+        ]
+       }
+      }
+     },
+     {
+      "$lookup": {
+       "from": "orders",
+       "localField": "_id",
+       "foreignField": "customerId",
+       "as": "orders"
+      }
+     },
+     {
+      "$project": {
+       "name": 1,
+       "orders.total": 1
+      }
+     }
+    ]
+   },
+   "millis": 3.721,
+   "keys_examined": 3,
+   "docs_examined": 6003,
+   "n_returned": 3,
+   "plan_summary": "COLLSCAN, IXSCAN { _id: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "4C9553AAAC1FDEE3527DF5309C1ED66C8127E6825F3E516CAE13F1902DAB45D8",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:46.887000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s05.customers",
+   "command_name": "aggregate",
+   "command": {
+    "aggregate": "customers",
+    "pipeline": [
+     {
+      "$match": {
+       "_id": {
+        "$in": [
+         384,
+         169,
+         1202
+        ]
+       }
+      }
+     },
+     {
+      "$lookup": {
+       "from": "orders",
+       "localField": "_id",
+       "foreignField": "customerId",
+       "as": "orders"
+      }
+     },
+     {
+      "$project": {
+       "name": 1,
+       "orders.total": 1
+      }
+     }
+    ]
+   },
+   "millis": 3.709,
+   "keys_examined": 3,
+   "docs_examined": 6003,
+   "n_returned": 3,
+   "plan_summary": "COLLSCAN, IXSCAN { _id: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "4C9553AAAC1FDEE3527DF5309C1ED66C8127E6825F3E516CAE13F1902DAB45D8",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:46.891000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s05.customers",
+   "command_name": "aggregate",
+   "command": {
+    "aggregate": "customers",
+    "pipeline": [
+     {
+      "$match": {
+       "_id": {
+        "$in": [
+         1029,
+         1009,
+         319
+        ]
+       }
+      }
+     },
+     {
+      "$lookup": {
+       "from": "orders",
+       "localField": "_id",
+       "foreignField": "customerId",
+       "as": "orders"
+      }
+     },
+     {
+      "$project": {
+       "name": 1,
+       "orders.total": 1
+      }
+     }
+    ]
+   },
+   "millis": 3.814,
+   "keys_examined": 3,
+   "docs_examined": 6003,
+   "n_returned": 3,
+   "plan_summary": "COLLSCAN, IXSCAN { _id: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "4C9553AAAC1FDEE3527DF5309C1ED66C8127E6825F3E516CAE13F1902DAB45D8",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:46.896000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s05.customers",
+   "command_name": "aggregate",
+   "command": {
+    "aggregate": "customers",
+    "pipeline": [
+     {
+      "$match": {
+       "_id": {
+        "$in": [
+         1251,
+         798,
+         1175
+        ]
+       }
+      }
+     },
+     {
+      "$lookup": {
+       "from": "orders",
+       "localField": "_id",
+       "foreignField": "customerId",
+       "as": "orders"
+      }
+     },
+     {
+      "$project": {
+       "name": 1,
+       "orders.total": 1
+      }
+     }
+    ]
+   },
+   "millis": 3.336,
+   "keys_examined": 3,
+   "docs_examined": 6003,
+   "n_returned": 3,
+   "plan_summary": "COLLSCAN, IXSCAN { _id: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "4C9553AAAC1FDEE3527DF5309C1ED66C8127E6825F3E516CAE13F1902DAB45D8",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:46.900000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s05.customers",
+   "command_name": "aggregate",
+   "command": {
+    "aggregate": "customers",
+    "pipeline": [
+     {
+      "$match": {
+       "_id": {
+        "$in": [
+         791,
+         1187,
+         1186
+        ]
+       }
+      }
+     },
+     {
+      "$lookup": {
+       "from": "orders",
+       "localField": "_id",
+       "foreignField": "customerId",
+       "as": "orders"
+      }
+     },
+     {
+      "$project": {
+       "name": 1,
+       "orders.total": 1
+      }
+     }
+    ]
+   },
+   "millis": 3.439,
+   "keys_examined": 3,
+   "docs_examined": 6003,
+   "n_returned": 3,
+   "plan_summary": "COLLSCAN, IXSCAN { _id: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "4C9553AAAC1FDEE3527DF5309C1ED66C8127E6825F3E516CAE13F1902DAB45D8",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:46.904000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s05.customers",
+   "command_name": "aggregate",
+   "command": {
+    "aggregate": "customers",
+    "pipeline": [
+     {
+      "$match": {
+       "_id": {
+        "$in": [
+         1153,
+         290,
+         890
+        ]
+       }
+      }
+     },
+     {
+      "$lookup": {
+       "from": "orders",
+       "localField": "_id",
+       "foreignField": "customerId",
+       "as": "orders"
+      }
+     },
+     {
+      "$project": {
+       "name": 1,
+       "orders.total": 1
+      }
+     }
+    ]
+   },
+   "millis": 3.521,
+   "keys_examined": 3,
+   "docs_examined": 6003,
+   "n_returned": 3,
+   "plan_summary": "COLLSCAN, IXSCAN { _id: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "4C9553AAAC1FDEE3527DF5309C1ED66C8127E6825F3E516CAE13F1902DAB45D8",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:46.908000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s05.customers",
+   "command_name": "aggregate",
+   "command": {
+    "aggregate": "customers",
+    "pipeline": [
+     {
+      "$match": {
+       "_id": {
+        "$in": [
+         286,
+         1040,
+         1181
+        ]
+       }
+      }
+     },
+     {
+      "$lookup": {
+       "from": "orders",
+       "localField": "_id",
+       "foreignField": "customerId",
+       "as": "orders"
+      }
+     },
+     {
+      "$project": {
+       "name": 1,
+       "orders.total": 1
+      }
+     }
+    ]
+   },
+   "millis": 3.841,
+   "keys_examined": 3,
+   "docs_examined": 6003,
+   "n_returned": 3,
+   "plan_summary": "COLLSCAN, IXSCAN { _id: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "4C9553AAAC1FDEE3527DF5309C1ED66C8127E6825F3E516CAE13F1902DAB45D8",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:46.912000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s05.customers",
+   "command_name": "aggregate",
+   "command": {
+    "aggregate": "customers",
+    "pipeline": [
+     {
+      "$match": {
+       "_id": {
+        "$in": [
+         905,
+         439,
+         562
+        ]
+       }
+      }
+     },
+     {
+      "$lookup": {
+       "from": "orders",
+       "localField": "_id",
+       "foreignField": "customerId",
+       "as": "orders"
+      }
+     },
+     {
+      "$project": {
+       "name": 1,
+       "orders.total": 1
+      }
+     }
+    ]
+   },
+   "millis": 3.749,
+   "keys_examined": 3,
+   "docs_examined": 6003,
+   "n_returned": 3,
+   "plan_summary": "COLLSCAN, IXSCAN { _id: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "4C9553AAAC1FDEE3527DF5309C1ED66C8127E6825F3E516CAE13F1902DAB45D8",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:46.916000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s05.customers",
+   "command_name": "aggregate",
+   "command": {
+    "aggregate": "customers",
+    "pipeline": [
+     {
+      "$match": {
+       "_id": {
+        "$in": [
+         1158,
+         1248,
+         919
+        ]
+       }
+      }
+     },
+     {
+      "$lookup": {
+       "from": "orders",
+       "localField": "_id",
+       "foreignField": "customerId",
+       "as": "orders"
+      }
+     },
+     {
+      "$project": {
+       "name": 1,
+       "orders.total": 1
+      }
+     }
+    ]
+   },
+   "millis": 3.293,
+   "keys_examined": 3,
+   "docs_examined": 6003,
+   "n_returned": 3,
+   "plan_summary": "COLLSCAN, IXSCAN { _id: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "4C9553AAAC1FDEE3527DF5309C1ED66C8127E6825F3E516CAE13F1902DAB45D8",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:46.920000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s05.customers",
+   "command_name": "aggregate",
+   "command": {
+    "aggregate": "customers",
+    "pipeline": [
+     {
+      "$match": {
+       "_id": {
+        "$in": [
+         673,
+         1103,
+         701
+        ]
+       }
+      }
+     },
+     {
+      "$lookup": {
+       "from": "orders",
+       "localField": "_id",
+       "foreignField": "customerId",
+       "as": "orders"
+      }
+     },
+     {
+      "$project": {
+       "name": 1,
+       "orders.total": 1
+      }
+     }
+    ]
+   },
+   "millis": 3.359,
+   "keys_examined": 3,
+   "docs_examined": 6003,
+   "n_returned": 3,
+   "plan_summary": "COLLSCAN, IXSCAN { _id: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "4C9553AAAC1FDEE3527DF5309C1ED66C8127E6825F3E516CAE13F1902DAB45D8",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:46.924000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s05.customers",
+   "command_name": "aggregate",
+   "command": {
+    "aggregate": "customers",
+    "pipeline": [
+     {
+      "$match": {
+       "_id": {
+        "$in": [
+         869,
+         1142,
+         1171
+        ]
+       }
+      }
+     },
+     {
+      "$lookup": {
+       "from": "orders",
+       "localField": "_id",
+       "foreignField": "customerId",
+       "as": "orders"
+      }
+     },
+     {
+      "$project": {
+       "name": 1,
+       "orders.total": 1
+      }
+     }
+    ]
+   },
+   "millis": 3.336,
+   "keys_examined": 3,
+   "docs_examined": 6003,
+   "n_returned": 3,
+   "plan_summary": "COLLSCAN, IXSCAN { _id: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "4C9553AAAC1FDEE3527DF5309C1ED66C8127E6825F3E516CAE13F1902DAB45D8",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:46.928000",
+   "getmores": 0
+  }
+ ],
+ "collections": [
+  {
+   "ns": "dl_s05.customers",
+   "count": 1500,
+   "size_bytes": 147780,
+   "avg_obj_size": 98.0,
+   "storage_size_bytes": 45056,
+   "total_index_size_bytes": 40960,
+   "indexes": [
+    {
+     "name": "_id_",
+     "key": [
+      [
+       "_id",
+       1
+      ]
+     ],
+     "unique": false,
+     "sparse": false,
+     "hidden": false,
+     "partial": false,
+     "ttl": false,
+     "collation": false,
+     "accesses": 30,
+     "accesses_since": "2026-12-08T23:22:46.702000"
+    }
+   ],
+   "sampled_docs": 200,
+   "doc_size_p50": 98.0,
+   "doc_size_p95": 100.0,
+   "doc_size_max": 100,
+   "fields": [
+    {
+     "path": "_id",
+     "present_ratio": 1.0,
+     "types": {
+      "number": 200
+     },
+     "array_len_p50": null,
+     "array_len_p95": null,
+     "array_len_max": null
+    },
+    {
+     "path": "country",
+     "present_ratio": 1.0,
+     "types": {
+      "string": 200
+     },
+     "array_len_p50": null,
+     "array_len_p95": null,
+     "array_len_max": null
+    },
+    {
+     "path": "createdAt",
+     "present_ratio": 1.0,
+     "types": {
+      "date": 200
+     },
+     "array_len_p50": null,
+     "array_len_p95": null,
+     "array_len_max": null
+    },
+    {
+     "path": "email",
+     "present_ratio": 1.0,
+     "types": {
+      "string": 200
+     },
+     "array_len_p50": null,
+     "array_len_p95": null,
+     "array_len_max": null
+    },
+    {
+     "path": "name",
+     "present_ratio": 1.0,
+     "types": {
+      "string": 200
+     },
+     "array_len_p50": null,
+     "array_len_p95": null,
+     "array_len_max": null
+    }
+   ],
+   "natural_order_monotonic": [
+    "_id",
+    "createdAt"
+   ]
+  },
+  {
+   "ns": "dl_s05.orders",
+   "count": 6000,
+   "size_bytes": 1534231,
+   "avg_obj_size": 255.0,
+   "storage_size_bytes": 516096,
+   "total_index_size_bytes": 155648,
+   "indexes": [
+    {
+     "name": "_id_",
+     "key": [
+      [
+       "_id",
+       1
+      ]
+     ],
+     "unique": false,
+     "sparse": false,
+     "hidden": false,
+     "partial": false,
+     "ttl": false,
+     "collation": false,
+     "accesses": 0,
+     "accesses_since": "2026-12-08T23:22:46.730000"
+    }
+   ],
+   "sampled_docs": 200,
+   "doc_size_p50": 278.0,
+   "doc_size_p95": 335.0,
+   "doc_size_max": 344,
+   "fields": [
+    {
+     "path": "_id",
+     "present_ratio": 1.0,
+     "types": {
+      "number": 200
+     },
+     "array_len_p50": null,
+     "array_len_p95": null,
+     "array_len_max": null
+    },
+    {
+     "path": "channel",
+     "present_ratio": 1.0,
+     "types": {
+      "string": 200
+     },
+     "array_len_p50": null,
+     "array_len_p95": null,
+     "array_len_max": null
+    },
+    {
+     "path": "couponCode",
+     "present_ratio": 1.0,
+     "types": {
+      "null": 159,
+      "string": 41
+     },
+     "array_len_p50": null,
+     "array_len_p95": null,
+     "array_len_max": null
+    },
+    {
+     "path": "createdAt",
+     "present_ratio": 1.0,
+     "types": {
+      "date": 200
+     },
+     "array_len_p50": null,
+     "array_len_p95": null,
+     "array_len_max": null
+    },
+    {
+     "path": "customerId",
+     "present_ratio": 1.0,
+     "types": {
+      "number": 200
+     },
+     "array_len_p50": null,
+     "array_len_p95": null,
+     "array_len_max": null
+    },
+    {
+     "path": "items",
+     "present_ratio": 1.0,
+     "types": {
+      "array": 200
+     },
+     "array_len_p50": 3.0,
+     "array_len_p95": 4.0,
+     "array_len_max": 4
+    },
+    {
+     "path": "status",
+     "present_ratio": 1.0,
+     "types": {
+      "string": 200
+     },
+     "array_len_p50": null,
+     "array_len_p95": null,
+     "array_len_max": null
+    },
+    {
+     "path": "total",
+     "present_ratio": 1.0,
+     "types": {
+      "number": 200
+     },
+     "array_len_p50": null,
+     "array_len_p95": null,
+     "array_len_max": null
+    }
+   ],
+   "natural_order_monotonic": [
+    "_id",
+    "createdAt"
+   ]
+  }
+ ],
+ "explains": [
+  {
+   "shape_id": "6b5726fe8fc83189",
+   "winning_plan": "PROJECTION_DEFAULT <- EQ_LOOKUP <- COLLSCAN <- PROJECTION_SIMPLE <- FETCH <- IXSCAN {'_id': 1}",
+   "stages": [
+    "PROJECTION_DEFAULT",
+    "EQ_LOOKUP",
+    "COLLSCAN",
+    "PROJECTION_SIMPLE",
+    "FETCH",
+    "IXSCAN {'_id': 1}"
+   ],
+   "keys_examined": 3,
+   "docs_examined": 6003,
+   "n_returned": 3,
+   "execution_millis": 3,
+   "rejected_plans": 0
+  }
+ ],
+ "sources": [
+  "profiler",
+  "$collStats, listIndexes, $indexStats, $sample",
+  "explain executionStats (top 1 shapes)"
+ ],
+ "warnings": [],
+ "redacted": false
+}

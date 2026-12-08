@@ -1,5 +1,7 @@
 # DeployLens lab. Sized for an 8 GB laptop: each mongod gets a 0.25 GB WiredTiger
-# cache and a 1 GB memory limit (DEPLOYLENS_LAB_MEM).
+# cache and a hard memory limit (target 1 GB, DEPLOYLENS_LAB_MEM; shadow 768 MB,
+# DEPLOYLENS_SHADOW_MEM). Measured peak for `lab demo` at full scale: target 640 MB,
+# shadow 230 MB. 512 MB on the target was OOM-killed at full scale.
 #   default:            mongo1 (single-node replica set, port 27017) + shadow (27030)
 #   --profile replica:  adds mongo2 and mongo3 and joins them to rs0
 # MONGO_VERSION selects the image tag (8.0 or 9.0, default 9.0).
@@ -66,6 +68,7 @@ services:
 
   shadow:
     <<: *mongod
+    mem_limit: ${DEPLOYLENS_SHADOW_MEM:-768m}
     hostname: shadow
     command: ["mongod", "--bind_ip_all", "--wiredTigerCacheSizeGB", "0.25"]
     ports: ["${DEPLOYLENS_SHADOW_PORT:-27030}:27017"]

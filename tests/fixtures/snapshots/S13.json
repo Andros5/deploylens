@@ -1,0 +1,3256 @@
+{
+ "schema_version": 1,
+ "tool_version": "1.0.0",
+ "collected_at": "2026-12-08T23:22:51.988514Z",
+ "server": {
+  "version": "9.0.8",
+  "topology": "replica_set",
+  "host": "mongo1:27017",
+  "wt_cache_max_bytes": 268435456,
+  "wt_cache_used_bytes": 197770225,
+  "wt_cache_dirty_bytes": 2798394,
+  "profiler_levels": {
+   "dl_s13": 0
+  }
+ },
+ "databases": [
+  "dl_s13"
+ ],
+ "operations": [
+  {
+   "source": "profiler",
+   "ns": "dl_s13.products",
+   "command_name": "find",
+   "command": {
+    "find": "products",
+    "filter": {
+     "sku": "SKU-004313"
+    }
+   },
+   "millis": 0.071,
+   "keys_examined": 1,
+   "docs_examined": 1,
+   "n_returned": 1,
+   "plan_summary": "EXPRESS_IXSCAN { sku: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "92838AB1F6C4A841984EAB8AED356B1C4BC8FE4269BB219DB79CBFB581378D24",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:51.879000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s13.products",
+   "command_name": "find",
+   "command": {
+    "find": "products",
+    "filter": {
+     "sku": "SKU-004723"
+    }
+   },
+   "millis": 0.774,
+   "keys_examined": 1,
+   "docs_examined": 1,
+   "n_returned": 1,
+   "plan_summary": "EXPRESS_IXSCAN { sku: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "92838AB1F6C4A841984EAB8AED356B1C4BC8FE4269BB219DB79CBFB581378D24",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:51.879000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s13.products",
+   "command_name": "find",
+   "command": {
+    "find": "products",
+    "filter": {
+     "sku": "SKU-009286"
+    }
+   },
+   "millis": 0.104,
+   "keys_examined": 1,
+   "docs_examined": 1,
+   "n_returned": 1,
+   "plan_summary": "EXPRESS_IXSCAN { sku: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "92838AB1F6C4A841984EAB8AED356B1C4BC8FE4269BB219DB79CBFB581378D24",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:51.880000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s13.products",
+   "command_name": "find",
+   "command": {
+    "find": "products",
+    "filter": {
+     "category": "sports",
+     "price": {
+      "$lt": 117.05819353294041
+     }
+    },
+    "sort": {
+     "price": 1
+    },
+    "limit": 10
+   },
+   "millis": 0.767,
+   "keys_examined": 10,
+   "docs_examined": 10,
+   "n_returned": 10,
+   "plan_summary": "IXSCAN { category: 1, price: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "852D67671E8810186F96F7A078CE8C51D0D8BFFBFB2F38E98B742416AA785FF9",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:51.881000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s13.products",
+   "command_name": "find",
+   "command": {
+    "find": "products",
+    "filter": {
+     "category": "toys",
+     "price": {
+      "$lt": 70.3199515530643
+     }
+    },
+    "sort": {
+     "price": 1
+    },
+    "limit": 10
+   },
+   "millis": 0.195,
+   "keys_examined": 10,
+   "docs_examined": 10,
+   "n_returned": 10,
+   "plan_summary": "IXSCAN { category: 1, price: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "852D67671E8810186F96F7A078CE8C51D0D8BFFBFB2F38E98B742416AA785FF9",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:51.882000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s13.products",
+   "command_name": "find",
+   "command": {
+    "find": "products",
+    "filter": {
+     "sku": "SKU-005496"
+    }
+   },
+   "millis": 0.057,
+   "keys_examined": 1,
+   "docs_examined": 1,
+   "n_returned": 1,
+   "plan_summary": "EXPRESS_IXSCAN { sku: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "92838AB1F6C4A841984EAB8AED356B1C4BC8FE4269BB219DB79CBFB581378D24",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:51.883000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s13.products",
+   "command_name": "find",
+   "command": {
+    "find": "products",
+    "filter": {
+     "sku": "SKU-001872"
+    }
+   },
+   "millis": 0.082,
+   "keys_examined": 1,
+   "docs_examined": 1,
+   "n_returned": 1,
+   "plan_summary": "EXPRESS_IXSCAN { sku: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "92838AB1F6C4A841984EAB8AED356B1C4BC8FE4269BB219DB79CBFB581378D24",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:51.883000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s13.products",
+   "command_name": "find",
+   "command": {
+    "find": "products",
+    "filter": {
+     "sku": "SKU-003265"
+    }
+   },
+   "millis": 0.085,
+   "keys_examined": 1,
+   "docs_examined": 1,
+   "n_returned": 1,
+   "plan_summary": "EXPRESS_IXSCAN { sku: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "92838AB1F6C4A841984EAB8AED356B1C4BC8FE4269BB219DB79CBFB581378D24",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:51.884000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s13.products",
+   "command_name": "find",
+   "command": {
+    "find": "products",
+    "filter": {
+     "sku": "SKU-006149"
+    }
+   },
+   "millis": 0.064,
+   "keys_examined": 1,
+   "docs_examined": 1,
+   "n_returned": 1,
+   "plan_summary": "EXPRESS_IXSCAN { sku: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "92838AB1F6C4A841984EAB8AED356B1C4BC8FE4269BB219DB79CBFB581378D24",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:51.884000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s13.products",
+   "command_name": "find",
+   "command": {
+    "find": "products",
+    "filter": {
+     "category": "music",
+     "price": {
+      "$lt": 25.984493512504358
+     }
+    },
+    "sort": {
+     "price": 1
+    },
+    "limit": 10
+   },
+   "millis": 0.202,
+   "keys_examined": 10,
+   "docs_examined": 10,
+   "n_returned": 10,
+   "plan_summary": "IXSCAN { category: 1, price: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "852D67671E8810186F96F7A078CE8C51D0D8BFFBFB2F38E98B742416AA785FF9",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:51.885000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s13.products",
+   "command_name": "aggregate",
+   "command": {
+    "aggregate": "products",
+    "pipeline": [
+     {
+      "$match": {
+       "category": "shoes"
+      }
+     },
+     {
+      "$group": {
+       "_id": "$brand",
+       "n": {
+        "$sum": 1
+       }
+      }
+     }
+    ]
+   },
+   "millis": 0.915,
+   "keys_examined": 496,
+   "docs_examined": 496,
+   "n_returned": 8,
+   "plan_summary": "IXSCAN { category: 1, price: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "AE1769AAF1E1D2FC45FD90176A8F891D102369350AC7DAA9FFE359AEC1F51481",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:51.887000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s13.products",
+   "command_name": "find",
+   "command": {
+    "find": "products",
+    "filter": {
+     "category": "auto",
+     "price": {
+      "$lt": 38.80350713304969
+     }
+    },
+    "sort": {
+     "price": 1
+    },
+    "limit": 10
+   },
+   "millis": 0.222,
+   "keys_examined": 10,
+   "docs_examined": 10,
+   "n_returned": 10,
+   "plan_summary": "IXSCAN { category: 1, price: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "852D67671E8810186F96F7A078CE8C51D0D8BFFBFB2F38E98B742416AA785FF9",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:51.888000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s13.products",
+   "command_name": "find",
+   "command": {
+    "find": "products",
+    "filter": {
+     "sku": "SKU-000157"
+    }
+   },
+   "millis": 0.126,
+   "keys_examined": 1,
+   "docs_examined": 1,
+   "n_returned": 1,
+   "plan_summary": "EXPRESS_IXSCAN { sku: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "92838AB1F6C4A841984EAB8AED356B1C4BC8FE4269BB219DB79CBFB581378D24",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:51.888000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s13.products",
+   "command_name": "find",
+   "command": {
+    "find": "products",
+    "filter": {
+     "sku": "SKU-000432"
+    }
+   },
+   "millis": 0.101,
+   "keys_examined": 1,
+   "docs_examined": 1,
+   "n_returned": 1,
+   "plan_summary": "EXPRESS_IXSCAN { sku: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "92838AB1F6C4A841984EAB8AED356B1C4BC8FE4269BB219DB79CBFB581378D24",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:51.889000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s13.products",
+   "command_name": "find",
+   "command": {
+    "find": "products",
+    "filter": {
+     "sku": "SKU-008643"
+    }
+   },
+   "millis": 0.063,
+   "keys_examined": 1,
+   "docs_examined": 1,
+   "n_returned": 1,
+   "plan_summary": "EXPRESS_IXSCAN { sku: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "92838AB1F6C4A841984EAB8AED356B1C4BC8FE4269BB219DB79CBFB581378D24",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:51.890000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s13.products",
+   "command_name": "find",
+   "command": {
+    "find": "products",
+    "filter": {
+     "sku": "SKU-005629"
+    }
+   },
+   "millis": 0.073,
+   "keys_examined": 1,
+   "docs_examined": 1,
+   "n_returned": 1,
+   "plan_summary": "EXPRESS_IXSCAN { sku: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "92838AB1F6C4A841984EAB8AED356B1C4BC8FE4269BB219DB79CBFB581378D24",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:51.890000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s13.products",
+   "command_name": "find",
+   "command": {
+    "find": "products",
+    "filter": {
+     "sku": "SKU-002856"
+    }
+   },
+   "millis": 0.07,
+   "keys_examined": 1,
+   "docs_examined": 1,
+   "n_returned": 1,
+   "plan_summary": "EXPRESS_IXSCAN { sku: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "92838AB1F6C4A841984EAB8AED356B1C4BC8FE4269BB219DB79CBFB581378D24",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:51.891000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s13.products",
+   "command_name": "find",
+   "command": {
+    "find": "products",
+    "filter": {
+     "sku": "SKU-004897"
+    }
+   },
+   "millis": 0.059,
+   "keys_examined": 1,
+   "docs_examined": 1,
+   "n_returned": 1,
+   "plan_summary": "EXPRESS_IXSCAN { sku: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "92838AB1F6C4A841984EAB8AED356B1C4BC8FE4269BB219DB79CBFB581378D24",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:51.891000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s13.products",
+   "command_name": "find",
+   "command": {
+    "find": "products",
+    "filter": {
+     "sku": "SKU-004938"
+    }
+   },
+   "millis": 0.061,
+   "keys_examined": 1,
+   "docs_examined": 1,
+   "n_returned": 1,
+   "plan_summary": "EXPRESS_IXSCAN { sku: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "92838AB1F6C4A841984EAB8AED356B1C4BC8FE4269BB219DB79CBFB581378D24",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:51.892000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s13.products",
+   "command_name": "find",
+   "command": {
+    "find": "products",
+    "filter": {
+     "sku": "SKU-002062"
+    }
+   },
+   "millis": 0.06,
+   "keys_examined": 1,
+   "docs_examined": 1,
+   "n_returned": 1,
+   "plan_summary": "EXPRESS_IXSCAN { sku: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "92838AB1F6C4A841984EAB8AED356B1C4BC8FE4269BB219DB79CBFB581378D24",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:51.893000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s13.products",
+   "command_name": "find",
+   "command": {
+    "find": "products",
+    "filter": {
+     "sku": "SKU-000844"
+    }
+   },
+   "millis": 0.061,
+   "keys_examined": 1,
+   "docs_examined": 1,
+   "n_returned": 1,
+   "plan_summary": "EXPRESS_IXSCAN { sku: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "92838AB1F6C4A841984EAB8AED356B1C4BC8FE4269BB219DB79CBFB581378D24",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:51.893000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s13.products",
+   "command_name": "find",
+   "command": {
+    "find": "products",
+    "filter": {
+     "sku": "SKU-003205"
+    }
+   },
+   "millis": 0.058,
+   "keys_examined": 1,
+   "docs_examined": 1,
+   "n_returned": 1,
+   "plan_summary": "EXPRESS_IXSCAN { sku: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "92838AB1F6C4A841984EAB8AED356B1C4BC8FE4269BB219DB79CBFB581378D24",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:51.894000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s13.products",
+   "command_name": "find",
+   "command": {
+    "find": "products",
+    "filter": {
+     "sku": "SKU-009309"
+    }
+   },
+   "millis": 0.071,
+   "keys_examined": 1,
+   "docs_examined": 1,
+   "n_returned": 1,
+   "plan_summary": "EXPRESS_IXSCAN { sku: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "92838AB1F6C4A841984EAB8AED356B1C4BC8FE4269BB219DB79CBFB581378D24",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:51.894000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s13.products",
+   "command_name": "find",
+   "command": {
+    "find": "products",
+    "filter": {
+     "category": "books",
+     "price": {
+      "$lt": 51.82116461630538
+     }
+    },
+    "sort": {
+     "price": 1
+    },
+    "limit": 10
+   },
+   "millis": 0.178,
+   "keys_examined": 10,
+   "docs_examined": 10,
+   "n_returned": 10,
+   "plan_summary": "IXSCAN { category: 1, price: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "852D67671E8810186F96F7A078CE8C51D0D8BFFBFB2F38E98B742416AA785FF9",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:51.895000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s13.products",
+   "command_name": "find",
+   "command": {
+    "find": "products",
+    "filter": {
+     "sku": "SKU-003948"
+    }
+   },
+   "millis": 0.059,
+   "keys_examined": 1,
+   "docs_examined": 1,
+   "n_returned": 1,
+   "plan_summary": "EXPRESS_IXSCAN { sku: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "92838AB1F6C4A841984EAB8AED356B1C4BC8FE4269BB219DB79CBFB581378D24",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:51.896000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s13.products",
+   "command_name": "find",
+   "command": {
+    "find": "products",
+    "filter": {
+     "category": "kitchen",
+     "price": {
+      "$lt": 70.1454938269735
+     }
+    },
+    "sort": {
+     "price": 1
+    },
+    "limit": 10
+   },
+   "millis": 0.218,
+   "keys_examined": 10,
+   "docs_examined": 10,
+   "n_returned": 10,
+   "plan_summary": "IXSCAN { category: 1, price: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "852D67671E8810186F96F7A078CE8C51D0D8BFFBFB2F38E98B742416AA785FF9",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:51.896000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s13.products",
+   "command_name": "find",
+   "command": {
+    "find": "products",
+    "filter": {
+     "sku": "SKU-000343"
+    }
+   },
+   "millis": 0.07,
+   "keys_examined": 1,
+   "docs_examined": 1,
+   "n_returned": 1,
+   "plan_summary": "EXPRESS_IXSCAN { sku: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "92838AB1F6C4A841984EAB8AED356B1C4BC8FE4269BB219DB79CBFB581378D24",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:51.897000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s13.products",
+   "command_name": "aggregate",
+   "command": {
+    "aggregate": "products",
+    "pipeline": [
+     {
+      "$match": {
+       "category": "garden"
+      }
+     },
+     {
+      "$group": {
+       "_id": "$brand",
+       "n": {
+        "$sum": 1
+       }
+      }
+     }
+    ]
+   },
+   "millis": 0.902,
+   "keys_examined": 492,
+   "docs_examined": 492,
+   "n_returned": 8,
+   "plan_summary": "IXSCAN { category: 1, price: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "AE1769AAF1E1D2FC45FD90176A8F891D102369350AC7DAA9FFE359AEC1F51481",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:51.899000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s13.products",
+   "command_name": "find",
+   "command": {
+    "find": "products",
+    "filter": {
+     "sku": "SKU-007567"
+    }
+   },
+   "millis": 0.087,
+   "keys_examined": 1,
+   "docs_examined": 1,
+   "n_returned": 1,
+   "plan_summary": "EXPRESS_IXSCAN { sku: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "92838AB1F6C4A841984EAB8AED356B1C4BC8FE4269BB219DB79CBFB581378D24",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:51.899000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s13.products",
+   "command_name": "find",
+   "command": {
+    "find": "products",
+    "filter": {
+     "sku": "SKU-009142"
+    }
+   },
+   "millis": 0.063,
+   "keys_examined": 1,
+   "docs_examined": 1,
+   "n_returned": 1,
+   "plan_summary": "EXPRESS_IXSCAN { sku: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "92838AB1F6C4A841984EAB8AED356B1C4BC8FE4269BB219DB79CBFB581378D24",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:51.900000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s13.products",
+   "command_name": "find",
+   "command": {
+    "find": "products",
+    "filter": {
+     "sku": "SKU-006913"
+    }
+   },
+   "millis": 0.062,
+   "keys_examined": 1,
+   "docs_examined": 1,
+   "n_returned": 1,
+   "plan_summary": "EXPRESS_IXSCAN { sku: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "92838AB1F6C4A841984EAB8AED356B1C4BC8FE4269BB219DB79CBFB581378D24",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:51.900000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s13.products",
+   "command_name": "find",
+   "command": {
+    "find": "products",
+    "filter": {
+     "sku": "SKU-003121"
+    }
+   },
+   "millis": 0.062,
+   "keys_examined": 1,
+   "docs_examined": 1,
+   "n_returned": 1,
+   "plan_summary": "EXPRESS_IXSCAN { sku: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "92838AB1F6C4A841984EAB8AED356B1C4BC8FE4269BB219DB79CBFB581378D24",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:51.901000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s13.products",
+   "command_name": "find",
+   "command": {
+    "find": "products",
+    "filter": {
+     "sku": "SKU-003672"
+    }
+   },
+   "millis": 0.065,
+   "keys_examined": 1,
+   "docs_examined": 1,
+   "n_returned": 1,
+   "plan_summary": "EXPRESS_IXSCAN { sku: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "92838AB1F6C4A841984EAB8AED356B1C4BC8FE4269BB219DB79CBFB581378D24",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:51.902000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s13.products",
+   "command_name": "find",
+   "command": {
+    "find": "products",
+    "filter": {
+     "sku": "SKU-004944"
+    }
+   },
+   "millis": 0.064,
+   "keys_examined": 1,
+   "docs_examined": 1,
+   "n_returned": 1,
+   "plan_summary": "EXPRESS_IXSCAN { sku: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "92838AB1F6C4A841984EAB8AED356B1C4BC8FE4269BB219DB79CBFB581378D24",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:51.902000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s13.products",
+   "command_name": "find",
+   "command": {
+    "find": "products",
+    "filter": {
+     "sku": "SKU-009007"
+    }
+   },
+   "millis": 0.073,
+   "keys_examined": 1,
+   "docs_examined": 1,
+   "n_returned": 1,
+   "plan_summary": "EXPRESS_IXSCAN { sku: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "92838AB1F6C4A841984EAB8AED356B1C4BC8FE4269BB219DB79CBFB581378D24",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:51.903000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s13.products",
+   "command_name": "aggregate",
+   "command": {
+    "aggregate": "products",
+    "pipeline": [
+     {
+      "$match": {
+       "category": "cameras"
+      }
+     },
+     {
+      "$group": {
+       "_id": "$brand",
+       "n": {
+        "$sum": 1
+       }
+      }
+     }
+    ]
+   },
+   "millis": 0.838,
+   "keys_examined": 488,
+   "docs_examined": 488,
+   "n_returned": 8,
+   "plan_summary": "IXSCAN { category: 1, price: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "AE1769AAF1E1D2FC45FD90176A8F891D102369350AC7DAA9FFE359AEC1F51481",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:51.905000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s13.products",
+   "command_name": "find",
+   "command": {
+    "find": "products",
+    "filter": {
+     "sku": "SKU-003825"
+    }
+   },
+   "millis": 0.065,
+   "keys_examined": 1,
+   "docs_examined": 1,
+   "n_returned": 1,
+   "plan_summary": "EXPRESS_IXSCAN { sku: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "92838AB1F6C4A841984EAB8AED356B1C4BC8FE4269BB219DB79CBFB581378D24",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:51.905000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s13.products",
+   "command_name": "find",
+   "command": {
+    "find": "products",
+    "filter": {
+     "category": "kitchen",
+     "price": {
+      "$lt": 90.7623309282103
+     }
+    },
+    "sort": {
+     "price": 1
+    },
+    "limit": 10
+   },
+   "millis": 0.181,
+   "keys_examined": 10,
+   "docs_examined": 10,
+   "n_returned": 10,
+   "plan_summary": "IXSCAN { category: 1, price: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "852D67671E8810186F96F7A078CE8C51D0D8BFFBFB2F38E98B742416AA785FF9",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:51.906000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s13.products",
+   "command_name": "find",
+   "command": {
+    "find": "products",
+    "filter": {
+     "sku": "SKU-002868"
+    }
+   },
+   "millis": 0.073,
+   "keys_examined": 1,
+   "docs_examined": 1,
+   "n_returned": 1,
+   "plan_summary": "EXPRESS_IXSCAN { sku: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "92838AB1F6C4A841984EAB8AED356B1C4BC8FE4269BB219DB79CBFB581378D24",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:51.907000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s13.products",
+   "command_name": "find",
+   "command": {
+    "find": "products",
+    "filter": {
+     "sku": "SKU-005997"
+    }
+   },
+   "millis": 0.066,
+   "keys_examined": 1,
+   "docs_examined": 1,
+   "n_returned": 1,
+   "plan_summary": "EXPRESS_IXSCAN { sku: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "92838AB1F6C4A841984EAB8AED356B1C4BC8FE4269BB219DB79CBFB581378D24",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:51.907000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s13.products",
+   "command_name": "find",
+   "command": {
+    "find": "products",
+    "filter": {
+     "sku": "SKU-008915"
+    }
+   },
+   "millis": 0.082,
+   "keys_examined": 1,
+   "docs_examined": 1,
+   "n_returned": 1,
+   "plan_summary": "EXPRESS_IXSCAN { sku: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "92838AB1F6C4A841984EAB8AED356B1C4BC8FE4269BB219DB79CBFB581378D24",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:51.908000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s13.products",
+   "command_name": "find",
+   "command": {
+    "find": "products",
+    "filter": {
+     "category": "shoes",
+     "price": {
+      "$lt": 130.10792911606498
+     }
+    },
+    "sort": {
+     "price": 1
+    },
+    "limit": 10
+   },
+   "millis": 0.135,
+   "keys_examined": 10,
+   "docs_examined": 10,
+   "n_returned": 10,
+   "plan_summary": "IXSCAN { category: 1, price: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "852D67671E8810186F96F7A078CE8C51D0D8BFFBFB2F38E98B742416AA785FF9",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:51.909000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s13.products",
+   "command_name": "find",
+   "command": {
+    "find": "products",
+    "filter": {
+     "sku": "SKU-004800"
+    }
+   },
+   "millis": 0.079,
+   "keys_examined": 1,
+   "docs_examined": 1,
+   "n_returned": 1,
+   "plan_summary": "EXPRESS_IXSCAN { sku: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "92838AB1F6C4A841984EAB8AED356B1C4BC8FE4269BB219DB79CBFB581378D24",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:51.909000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s13.products",
+   "command_name": "find",
+   "command": {
+    "find": "products",
+    "filter": {
+     "category": "home",
+     "price": {
+      "$lt": 65.54027493637025
+     }
+    },
+    "sort": {
+     "price": 1
+    },
+    "limit": 10
+   },
+   "millis": 0.162,
+   "keys_examined": 10,
+   "docs_examined": 10,
+   "n_returned": 10,
+   "plan_summary": "IXSCAN { category: 1, price: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "852D67671E8810186F96F7A078CE8C51D0D8BFFBFB2F38E98B742416AA785FF9",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:51.910000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s13.products",
+   "command_name": "find",
+   "command": {
+    "find": "products",
+    "filter": {
+     "sku": "SKU-007817"
+    }
+   },
+   "millis": 0.06,
+   "keys_examined": 1,
+   "docs_examined": 1,
+   "n_returned": 1,
+   "plan_summary": "EXPRESS_IXSCAN { sku: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "92838AB1F6C4A841984EAB8AED356B1C4BC8FE4269BB219DB79CBFB581378D24",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:51.911000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s13.products",
+   "command_name": "find",
+   "command": {
+    "find": "products",
+    "filter": {
+     "category": "shoes",
+     "price": {
+      "$lt": 34.42451114212555
+     }
+    },
+    "sort": {
+     "price": 1
+    },
+    "limit": 10
+   },
+   "millis": 0.166,
+   "keys_examined": 10,
+   "docs_examined": 10,
+   "n_returned": 10,
+   "plan_summary": "IXSCAN { category: 1, price: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "852D67671E8810186F96F7A078CE8C51D0D8BFFBFB2F38E98B742416AA785FF9",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:51.911000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s13.products",
+   "command_name": "find",
+   "command": {
+    "find": "products",
+    "filter": {
+     "sku": "SKU-005027"
+    }
+   },
+   "millis": 0.066,
+   "keys_examined": 1,
+   "docs_examined": 1,
+   "n_returned": 1,
+   "plan_summary": "EXPRESS_IXSCAN { sku: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "92838AB1F6C4A841984EAB8AED356B1C4BC8FE4269BB219DB79CBFB581378D24",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:51.912000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s13.products",
+   "command_name": "find",
+   "command": {
+    "find": "products",
+    "filter": {
+     "category": "tools",
+     "price": {
+      "$lt": 95.54251227192968
+     }
+    },
+    "sort": {
+     "price": 1
+    },
+    "limit": 10
+   },
+   "millis": 0.162,
+   "keys_examined": 10,
+   "docs_examined": 10,
+   "n_returned": 10,
+   "plan_summary": "IXSCAN { category: 1, price: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "852D67671E8810186F96F7A078CE8C51D0D8BFFBFB2F38E98B742416AA785FF9",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:51.913000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s13.products",
+   "command_name": "find",
+   "command": {
+    "find": "products",
+    "filter": {
+     "category": "audio",
+     "price": {
+      "$lt": 168.267522054084
+     }
+    },
+    "sort": {
+     "price": 1
+    },
+    "limit": 10
+   },
+   "millis": 0.151,
+   "keys_examined": 10,
+   "docs_examined": 10,
+   "n_returned": 10,
+   "plan_summary": "IXSCAN { category: 1, price: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "852D67671E8810186F96F7A078CE8C51D0D8BFFBFB2F38E98B742416AA785FF9",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:51.914000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s13.products",
+   "command_name": "find",
+   "command": {
+    "find": "products",
+    "filter": {
+     "sku": "SKU-006095"
+    }
+   },
+   "millis": 0.075,
+   "keys_examined": 1,
+   "docs_examined": 1,
+   "n_returned": 1,
+   "plan_summary": "EXPRESS_IXSCAN { sku: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "92838AB1F6C4A841984EAB8AED356B1C4BC8FE4269BB219DB79CBFB581378D24",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:51.914000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s13.products",
+   "command_name": "find",
+   "command": {
+    "find": "products",
+    "filter": {
+     "category": "home",
+     "price": {
+      "$lt": 84.00599853438563
+     }
+    },
+    "sort": {
+     "price": 1
+    },
+    "limit": 10
+   },
+   "millis": 0.139,
+   "keys_examined": 10,
+   "docs_examined": 10,
+   "n_returned": 10,
+   "plan_summary": "IXSCAN { category: 1, price: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "852D67671E8810186F96F7A078CE8C51D0D8BFFBFB2F38E98B742416AA785FF9",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:51.915000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s13.products",
+   "command_name": "find",
+   "command": {
+    "find": "products",
+    "filter": {
+     "category": "garden",
+     "price": {
+      "$lt": 121.14725916605497
+     }
+    },
+    "sort": {
+     "price": 1
+    },
+    "limit": 10
+   },
+   "millis": 0.227,
+   "keys_examined": 10,
+   "docs_examined": 10,
+   "n_returned": 10,
+   "plan_summary": "IXSCAN { category: 1, price: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "852D67671E8810186F96F7A078CE8C51D0D8BFFBFB2F38E98B742416AA785FF9",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:51.916000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s13.products",
+   "command_name": "find",
+   "command": {
+    "find": "products",
+    "filter": {
+     "sku": "SKU-008803"
+    }
+   },
+   "millis": 0.064,
+   "keys_examined": 1,
+   "docs_examined": 1,
+   "n_returned": 1,
+   "plan_summary": "EXPRESS_IXSCAN { sku: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "92838AB1F6C4A841984EAB8AED356B1C4BC8FE4269BB219DB79CBFB581378D24",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:51.917000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s13.products",
+   "command_name": "find",
+   "command": {
+    "find": "products",
+    "filter": {
+     "sku": "SKU-004652"
+    }
+   },
+   "millis": 0.063,
+   "keys_examined": 1,
+   "docs_examined": 1,
+   "n_returned": 1,
+   "plan_summary": "EXPRESS_IXSCAN { sku: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "92838AB1F6C4A841984EAB8AED356B1C4BC8FE4269BB219DB79CBFB581378D24",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:51.917000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s13.products",
+   "command_name": "find",
+   "command": {
+    "find": "products",
+    "filter": {
+     "category": "kitchen",
+     "price": {
+      "$lt": 140.46325749233145
+     }
+    },
+    "sort": {
+     "price": 1
+    },
+    "limit": 10
+   },
+   "millis": 0.181,
+   "keys_examined": 10,
+   "docs_examined": 10,
+   "n_returned": 10,
+   "plan_summary": "IXSCAN { category: 1, price: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "852D67671E8810186F96F7A078CE8C51D0D8BFFBFB2F38E98B742416AA785FF9",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:51.918000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s13.products",
+   "command_name": "find",
+   "command": {
+    "find": "products",
+    "filter": {
+     "category": "cameras",
+     "price": {
+      "$lt": 111.49625058299804
+     }
+    },
+    "sort": {
+     "price": 1
+    },
+    "limit": 10
+   },
+   "millis": 0.151,
+   "keys_examined": 10,
+   "docs_examined": 10,
+   "n_returned": 10,
+   "plan_summary": "IXSCAN { category: 1, price: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "852D67671E8810186F96F7A078CE8C51D0D8BFFBFB2F38E98B742416AA785FF9",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:51.919000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s13.products",
+   "command_name": "find",
+   "command": {
+    "find": "products",
+    "filter": {
+     "sku": "SKU-001609"
+    }
+   },
+   "millis": 0.061,
+   "keys_examined": 1,
+   "docs_examined": 1,
+   "n_returned": 1,
+   "plan_summary": "EXPRESS_IXSCAN { sku: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "92838AB1F6C4A841984EAB8AED356B1C4BC8FE4269BB219DB79CBFB581378D24",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:51.919000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s13.products",
+   "command_name": "find",
+   "command": {
+    "find": "products",
+    "filter": {
+     "sku": "SKU-007190"
+    }
+   },
+   "millis": 0.072,
+   "keys_examined": 1,
+   "docs_examined": 1,
+   "n_returned": 1,
+   "plan_summary": "EXPRESS_IXSCAN { sku: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "92838AB1F6C4A841984EAB8AED356B1C4BC8FE4269BB219DB79CBFB581378D24",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:51.920000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s13.products",
+   "command_name": "find",
+   "command": {
+    "find": "products",
+    "filter": {
+     "category": "music",
+     "price": {
+      "$lt": 49.64386950778173
+     }
+    },
+    "sort": {
+     "price": 1
+    },
+    "limit": 10
+   },
+   "millis": 0.142,
+   "keys_examined": 10,
+   "docs_examined": 10,
+   "n_returned": 10,
+   "plan_summary": "IXSCAN { category: 1, price: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "852D67671E8810186F96F7A078CE8C51D0D8BFFBFB2F38E98B742416AA785FF9",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:51.920000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s13.products",
+   "command_name": "find",
+   "command": {
+    "find": "products",
+    "filter": {
+     "category": "shoes",
+     "price": {
+      "$lt": 188.1830622629452
+     }
+    },
+    "sort": {
+     "price": 1
+    },
+    "limit": 10
+   },
+   "millis": 0.143,
+   "keys_examined": 10,
+   "docs_examined": 10,
+   "n_returned": 10,
+   "plan_summary": "IXSCAN { category: 1, price: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "852D67671E8810186F96F7A078CE8C51D0D8BFFBFB2F38E98B742416AA785FF9",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:51.921000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s13.products",
+   "command_name": "find",
+   "command": {
+    "find": "products",
+    "filter": {
+     "sku": "SKU-002259"
+    }
+   },
+   "millis": 0.067,
+   "keys_examined": 1,
+   "docs_examined": 1,
+   "n_returned": 1,
+   "plan_summary": "EXPRESS_IXSCAN { sku: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "92838AB1F6C4A841984EAB8AED356B1C4BC8FE4269BB219DB79CBFB581378D24",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:51.922000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s13.products",
+   "command_name": "find",
+   "command": {
+    "find": "products",
+    "filter": {
+     "sku": "SKU-005542"
+    }
+   },
+   "millis": 0.059,
+   "keys_examined": 1,
+   "docs_examined": 1,
+   "n_returned": 1,
+   "plan_summary": "EXPRESS_IXSCAN { sku: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "92838AB1F6C4A841984EAB8AED356B1C4BC8FE4269BB219DB79CBFB581378D24",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:51.922000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s13.products",
+   "command_name": "find",
+   "command": {
+    "find": "products",
+    "filter": {
+     "category": "auto",
+     "price": {
+      "$lt": 82.36797202749995
+     }
+    },
+    "sort": {
+     "price": 1
+    },
+    "limit": 10
+   },
+   "millis": 0.133,
+   "keys_examined": 10,
+   "docs_examined": 10,
+   "n_returned": 10,
+   "plan_summary": "IXSCAN { category: 1, price: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "852D67671E8810186F96F7A078CE8C51D0D8BFFBFB2F38E98B742416AA785FF9",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:51.923000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s13.products",
+   "command_name": "find",
+   "command": {
+    "find": "products",
+    "filter": {
+     "category": "phones",
+     "price": {
+      "$lt": 154.45070816350412
+     }
+    },
+    "sort": {
+     "price": 1
+    },
+    "limit": 10
+   },
+   "millis": 0.118,
+   "keys_examined": 10,
+   "docs_examined": 10,
+   "n_returned": 10,
+   "plan_summary": "IXSCAN { category: 1, price: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "852D67671E8810186F96F7A078CE8C51D0D8BFFBFB2F38E98B742416AA785FF9",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:51.924000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s13.products",
+   "command_name": "find",
+   "command": {
+    "find": "products",
+    "filter": {
+     "category": "gaming",
+     "price": {
+      "$lt": 106.755493950057
+     }
+    },
+    "sort": {
+     "price": 1
+    },
+    "limit": 10
+   },
+   "millis": 0.129,
+   "keys_examined": 10,
+   "docs_examined": 10,
+   "n_returned": 10,
+   "plan_summary": "IXSCAN { category: 1, price: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "852D67671E8810186F96F7A078CE8C51D0D8BFFBFB2F38E98B742416AA785FF9",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:51.924000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s13.products",
+   "command_name": "find",
+   "command": {
+    "find": "products",
+    "filter": {
+     "sku": "SKU-002068"
+    }
+   },
+   "millis": 0.054,
+   "keys_examined": 1,
+   "docs_examined": 1,
+   "n_returned": 1,
+   "plan_summary": "EXPRESS_IXSCAN { sku: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "92838AB1F6C4A841984EAB8AED356B1C4BC8FE4269BB219DB79CBFB581378D24",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:51.925000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s13.products",
+   "command_name": "find",
+   "command": {
+    "find": "products",
+    "filter": {
+     "sku": "SKU-002932"
+    }
+   },
+   "millis": 0.051,
+   "keys_examined": 1,
+   "docs_examined": 1,
+   "n_returned": 1,
+   "plan_summary": "EXPRESS_IXSCAN { sku: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "92838AB1F6C4A841984EAB8AED356B1C4BC8FE4269BB219DB79CBFB581378D24",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:51.925000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s13.products",
+   "command_name": "find",
+   "command": {
+    "find": "products",
+    "filter": {
+     "sku": "SKU-001943"
+    }
+   },
+   "millis": 0.049,
+   "keys_examined": 1,
+   "docs_examined": 1,
+   "n_returned": 1,
+   "plan_summary": "EXPRESS_IXSCAN { sku: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "92838AB1F6C4A841984EAB8AED356B1C4BC8FE4269BB219DB79CBFB581378D24",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:51.925000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s13.products",
+   "command_name": "find",
+   "command": {
+    "find": "products",
+    "filter": {
+     "category": "home",
+     "price": {
+      "$lt": 46.0386571337131
+     }
+    },
+    "sort": {
+     "price": 1
+    },
+    "limit": 10
+   },
+   "millis": 0.135,
+   "keys_examined": 10,
+   "docs_examined": 10,
+   "n_returned": 10,
+   "plan_summary": "IXSCAN { category: 1, price: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "852D67671E8810186F96F7A078CE8C51D0D8BFFBFB2F38E98B742416AA785FF9",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:51.926000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s13.products",
+   "command_name": "aggregate",
+   "command": {
+    "aggregate": "products",
+    "pipeline": [
+     {
+      "$match": {
+       "category": "gaming"
+      }
+     },
+     {
+      "$group": {
+       "_id": "$brand",
+       "n": {
+        "$sum": 1
+       }
+      }
+     }
+    ]
+   },
+   "millis": 0.719,
+   "keys_examined": 444,
+   "docs_examined": 444,
+   "n_returned": 8,
+   "plan_summary": "IXSCAN { category: 1, price: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "AE1769AAF1E1D2FC45FD90176A8F891D102369350AC7DAA9FFE359AEC1F51481",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:51.927000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s13.products",
+   "command_name": "find",
+   "command": {
+    "find": "products",
+    "filter": {
+     "sku": "SKU-002725"
+    }
+   },
+   "millis": 0.055,
+   "keys_examined": 1,
+   "docs_examined": 1,
+   "n_returned": 1,
+   "plan_summary": "EXPRESS_IXSCAN { sku: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "92838AB1F6C4A841984EAB8AED356B1C4BC8FE4269BB219DB79CBFB581378D24",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:51.928000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s13.products",
+   "command_name": "find",
+   "command": {
+    "find": "products",
+    "filter": {
+     "category": "pets",
+     "price": {
+      "$lt": 81.55982490460407
+     }
+    },
+    "sort": {
+     "price": 1
+    },
+    "limit": 10
+   },
+   "millis": 0.168,
+   "keys_examined": 10,
+   "docs_examined": 10,
+   "n_returned": 10,
+   "plan_summary": "IXSCAN { category: 1, price: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "852D67671E8810186F96F7A078CE8C51D0D8BFFBFB2F38E98B742416AA785FF9",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:51.929000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s13.products",
+   "command_name": "find",
+   "command": {
+    "find": "products",
+    "filter": {
+     "category": "fashion",
+     "price": {
+      "$lt": 185.8098875334445
+     }
+    },
+    "sort": {
+     "price": 1
+    },
+    "limit": 10
+   },
+   "millis": 0.176,
+   "keys_examined": 10,
+   "docs_examined": 10,
+   "n_returned": 10,
+   "plan_summary": "IXSCAN { category: 1, price: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "852D67671E8810186F96F7A078CE8C51D0D8BFFBFB2F38E98B742416AA785FF9",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:51.929000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s13.products",
+   "command_name": "find",
+   "command": {
+    "find": "products",
+    "filter": {
+     "sku": "SKU-000133"
+    }
+   },
+   "millis": 0.103,
+   "keys_examined": 1,
+   "docs_examined": 1,
+   "n_returned": 1,
+   "plan_summary": "EXPRESS_IXSCAN { sku: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "92838AB1F6C4A841984EAB8AED356B1C4BC8FE4269BB219DB79CBFB581378D24",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:51.930000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s13.products",
+   "command_name": "find",
+   "command": {
+    "find": "products",
+    "filter": {
+     "category": "kitchen",
+     "price": {
+      "$lt": 173.04602290280195
+     }
+    },
+    "sort": {
+     "price": 1
+    },
+    "limit": 10
+   },
+   "millis": 0.173,
+   "keys_examined": 10,
+   "docs_examined": 10,
+   "n_returned": 10,
+   "plan_summary": "IXSCAN { category: 1, price: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "852D67671E8810186F96F7A078CE8C51D0D8BFFBFB2F38E98B742416AA785FF9",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:51.931000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s13.products",
+   "command_name": "find",
+   "command": {
+    "find": "products",
+    "filter": {
+     "sku": "SKU-009603"
+    }
+   },
+   "millis": 0.068,
+   "keys_examined": 1,
+   "docs_examined": 1,
+   "n_returned": 1,
+   "plan_summary": "EXPRESS_IXSCAN { sku: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "92838AB1F6C4A841984EAB8AED356B1C4BC8FE4269BB219DB79CBFB581378D24",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:51.932000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s13.products",
+   "command_name": "find",
+   "command": {
+    "find": "products",
+    "filter": {
+     "sku": "SKU-006155"
+    }
+   },
+   "millis": 0.074,
+   "keys_examined": 1,
+   "docs_examined": 1,
+   "n_returned": 1,
+   "plan_summary": "EXPRESS_IXSCAN { sku: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "92838AB1F6C4A841984EAB8AED356B1C4BC8FE4269BB219DB79CBFB581378D24",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:51.933000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s13.products",
+   "command_name": "aggregate",
+   "command": {
+    "aggregate": "products",
+    "pipeline": [
+     {
+      "$match": {
+       "category": "sports"
+      }
+     },
+     {
+      "$group": {
+       "_id": "$brand",
+       "n": {
+        "$sum": 1
+       }
+      }
+     }
+    ]
+   },
+   "millis": 0.792,
+   "keys_examined": 479,
+   "docs_examined": 479,
+   "n_returned": 8,
+   "plan_summary": "IXSCAN { category: 1, price: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "AE1769AAF1E1D2FC45FD90176A8F891D102369350AC7DAA9FFE359AEC1F51481",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:51.933000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s13.products",
+   "command_name": "find",
+   "command": {
+    "find": "products",
+    "filter": {
+     "sku": "SKU-000312"
+    }
+   },
+   "millis": 0.067,
+   "keys_examined": 1,
+   "docs_examined": 1,
+   "n_returned": 1,
+   "plan_summary": "EXPRESS_IXSCAN { sku: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "92838AB1F6C4A841984EAB8AED356B1C4BC8FE4269BB219DB79CBFB581378D24",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:51.934000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s13.products",
+   "command_name": "find",
+   "command": {
+    "find": "products",
+    "filter": {
+     "sku": "SKU-006766"
+    }
+   },
+   "millis": 0.058,
+   "keys_examined": 1,
+   "docs_examined": 1,
+   "n_returned": 1,
+   "plan_summary": "EXPRESS_IXSCAN { sku: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "92838AB1F6C4A841984EAB8AED356B1C4BC8FE4269BB219DB79CBFB581378D24",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:51.935000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s13.products",
+   "command_name": "find",
+   "command": {
+    "find": "products",
+    "filter": {
+     "sku": "SKU-003767"
+    }
+   },
+   "millis": 0.054,
+   "keys_examined": 1,
+   "docs_examined": 1,
+   "n_returned": 1,
+   "plan_summary": "EXPRESS_IXSCAN { sku: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "92838AB1F6C4A841984EAB8AED356B1C4BC8FE4269BB219DB79CBFB581378D24",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:51.935000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s13.products",
+   "command_name": "find",
+   "command": {
+    "find": "products",
+    "filter": {
+     "category": "books",
+     "price": {
+      "$lt": 95.7153082805387
+     }
+    },
+    "sort": {
+     "price": 1
+    },
+    "limit": 10
+   },
+   "millis": 0.129,
+   "keys_examined": 10,
+   "docs_examined": 10,
+   "n_returned": 10,
+   "plan_summary": "IXSCAN { category: 1, price: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "852D67671E8810186F96F7A078CE8C51D0D8BFFBFB2F38E98B742416AA785FF9",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:51.936000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s13.products",
+   "command_name": "find",
+   "command": {
+    "find": "products",
+    "filter": {
+     "sku": "SKU-007558"
+    }
+   },
+   "millis": 0.055,
+   "keys_examined": 1,
+   "docs_examined": 1,
+   "n_returned": 1,
+   "plan_summary": "EXPRESS_IXSCAN { sku: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "92838AB1F6C4A841984EAB8AED356B1C4BC8FE4269BB219DB79CBFB581378D24",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:51.936000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s13.products",
+   "command_name": "find",
+   "command": {
+    "find": "products",
+    "filter": {
+     "category": "phones",
+     "price": {
+      "$lt": 103.49585440906488
+     }
+    },
+    "sort": {
+     "price": 1
+    },
+    "limit": 10
+   },
+   "millis": 0.141,
+   "keys_examined": 10,
+   "docs_examined": 10,
+   "n_returned": 10,
+   "plan_summary": "IXSCAN { category: 1, price: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "852D67671E8810186F96F7A078CE8C51D0D8BFFBFB2F38E98B742416AA785FF9",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:51.937000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s13.products",
+   "command_name": "find",
+   "command": {
+    "find": "products",
+    "filter": {
+     "sku": "SKU-006511"
+    }
+   },
+   "millis": 0.052,
+   "keys_examined": 1,
+   "docs_examined": 1,
+   "n_returned": 1,
+   "plan_summary": "EXPRESS_IXSCAN { sku: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "92838AB1F6C4A841984EAB8AED356B1C4BC8FE4269BB219DB79CBFB581378D24",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:51.937000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s13.products",
+   "command_name": "find",
+   "command": {
+    "find": "products",
+    "filter": {
+     "sku": "SKU-007691"
+    }
+   },
+   "millis": 0.047,
+   "keys_examined": 1,
+   "docs_examined": 1,
+   "n_returned": 1,
+   "plan_summary": "EXPRESS_IXSCAN { sku: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "92838AB1F6C4A841984EAB8AED356B1C4BC8FE4269BB219DB79CBFB581378D24",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:51.938000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s13.products",
+   "command_name": "find",
+   "command": {
+    "find": "products",
+    "filter": {
+     "sku": "SKU-003093"
+    }
+   },
+   "millis": 0.048,
+   "keys_examined": 1,
+   "docs_examined": 1,
+   "n_returned": 1,
+   "plan_summary": "EXPRESS_IXSCAN { sku: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "92838AB1F6C4A841984EAB8AED356B1C4BC8FE4269BB219DB79CBFB581378D24",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:51.938000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s13.products",
+   "command_name": "find",
+   "command": {
+    "find": "products",
+    "filter": {
+     "category": "music",
+     "price": {
+      "$lt": 28.226744731872664
+     }
+    },
+    "sort": {
+     "price": 1
+    },
+    "limit": 10
+   },
+   "millis": 0.118,
+   "keys_examined": 10,
+   "docs_examined": 10,
+   "n_returned": 10,
+   "plan_summary": "IXSCAN { category: 1, price: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "852D67671E8810186F96F7A078CE8C51D0D8BFFBFB2F38E98B742416AA785FF9",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:51.939000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s13.products",
+   "command_name": "find",
+   "command": {
+    "find": "products",
+    "filter": {
+     "category": "books",
+     "price": {
+      "$lt": 100.85725346626106
+     }
+    },
+    "sort": {
+     "price": 1
+    },
+    "limit": 10
+   },
+   "millis": 0.116,
+   "keys_examined": 10,
+   "docs_examined": 10,
+   "n_returned": 10,
+   "plan_summary": "IXSCAN { category: 1, price: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "852D67671E8810186F96F7A078CE8C51D0D8BFFBFB2F38E98B742416AA785FF9",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:51.939000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s13.products",
+   "command_name": "find",
+   "command": {
+    "find": "products",
+    "filter": {
+     "sku": "SKU-008415"
+    }
+   },
+   "millis": 0.063,
+   "keys_examined": 1,
+   "docs_examined": 1,
+   "n_returned": 1,
+   "plan_summary": "EXPRESS_IXSCAN { sku: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "92838AB1F6C4A841984EAB8AED356B1C4BC8FE4269BB219DB79CBFB581378D24",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:51.940000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s13.products",
+   "command_name": "aggregate",
+   "command": {
+    "aggregate": "products",
+    "pipeline": [
+     {
+      "$match": {
+       "category": "shoes"
+      }
+     },
+     {
+      "$group": {
+       "_id": "$brand",
+       "n": {
+        "$sum": 1
+       }
+      }
+     }
+    ]
+   },
+   "millis": 0.688,
+   "keys_examined": 496,
+   "docs_examined": 496,
+   "n_returned": 8,
+   "plan_summary": "IXSCAN { category: 1, price: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "AE1769AAF1E1D2FC45FD90176A8F891D102369350AC7DAA9FFE359AEC1F51481",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:51.941000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s13.products",
+   "command_name": "find",
+   "command": {
+    "find": "products",
+    "filter": {
+     "category": "toys",
+     "price": {
+      "$lt": 197.50731886177473
+     }
+    },
+    "sort": {
+     "price": 1
+    },
+    "limit": 10
+   },
+   "millis": 0.127,
+   "keys_examined": 10,
+   "docs_examined": 10,
+   "n_returned": 10,
+   "plan_summary": "IXSCAN { category: 1, price: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "852D67671E8810186F96F7A078CE8C51D0D8BFFBFB2F38E98B742416AA785FF9",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:51.942000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s13.products",
+   "command_name": "find",
+   "command": {
+    "find": "products",
+    "filter": {
+     "category": "music",
+     "price": {
+      "$lt": 196.3316237018909
+     }
+    },
+    "sort": {
+     "price": 1
+    },
+    "limit": 10
+   },
+   "millis": 0.119,
+   "keys_examined": 10,
+   "docs_examined": 10,
+   "n_returned": 10,
+   "plan_summary": "IXSCAN { category: 1, price: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "852D67671E8810186F96F7A078CE8C51D0D8BFFBFB2F38E98B742416AA785FF9",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:51.943000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s13.products",
+   "command_name": "find",
+   "command": {
+    "find": "products",
+    "filter": {
+     "sku": "SKU-000587"
+    }
+   },
+   "millis": 0.062,
+   "keys_examined": 1,
+   "docs_examined": 1,
+   "n_returned": 1,
+   "plan_summary": "EXPRESS_IXSCAN { sku: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "92838AB1F6C4A841984EAB8AED356B1C4BC8FE4269BB219DB79CBFB581378D24",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:51.943000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s13.products",
+   "command_name": "find",
+   "command": {
+    "find": "products",
+    "filter": {
+     "category": "beauty",
+     "price": {
+      "$lt": 120.98087326351997
+     }
+    },
+    "sort": {
+     "price": 1
+    },
+    "limit": 10
+   },
+   "millis": 0.169,
+   "keys_examined": 10,
+   "docs_examined": 10,
+   "n_returned": 10,
+   "plan_summary": "IXSCAN { category: 1, price: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "852D67671E8810186F96F7A078CE8C51D0D8BFFBFB2F38E98B742416AA785FF9",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:51.944000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s13.products",
+   "command_name": "find",
+   "command": {
+    "find": "products",
+    "filter": {
+     "category": "laptops",
+     "price": {
+      "$lt": 106.76462241933403
+     }
+    },
+    "sort": {
+     "price": 1
+    },
+    "limit": 10
+   },
+   "millis": 0.139,
+   "keys_examined": 10,
+   "docs_examined": 10,
+   "n_returned": 10,
+   "plan_summary": "IXSCAN { category: 1, price: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "852D67671E8810186F96F7A078CE8C51D0D8BFFBFB2F38E98B742416AA785FF9",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:51.945000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s13.products",
+   "command_name": "find",
+   "command": {
+    "find": "products",
+    "filter": {
+     "sku": "SKU-006401"
+    }
+   },
+   "millis": 0.06,
+   "keys_examined": 1,
+   "docs_examined": 1,
+   "n_returned": 1,
+   "plan_summary": "EXPRESS_IXSCAN { sku: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "92838AB1F6C4A841984EAB8AED356B1C4BC8FE4269BB219DB79CBFB581378D24",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:51.945000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s13.products",
+   "command_name": "aggregate",
+   "command": {
+    "aggregate": "products",
+    "pipeline": [
+     {
+      "$match": {
+       "category": "laptops"
+      }
+     },
+     {
+      "$group": {
+       "_id": "$brand",
+       "n": {
+        "$sum": 1
+       }
+      }
+     }
+    ]
+   },
+   "millis": 0.865,
+   "keys_examined": 530,
+   "docs_examined": 530,
+   "n_returned": 8,
+   "plan_summary": "IXSCAN { category: 1, price: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "AE1769AAF1E1D2FC45FD90176A8F891D102369350AC7DAA9FFE359AEC1F51481",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:51.947000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s13.products",
+   "command_name": "find",
+   "command": {
+    "find": "products",
+    "filter": {
+     "sku": "SKU-003231"
+    }
+   },
+   "millis": 0.082,
+   "keys_examined": 1,
+   "docs_examined": 1,
+   "n_returned": 1,
+   "plan_summary": "EXPRESS_IXSCAN { sku: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "92838AB1F6C4A841984EAB8AED356B1C4BC8FE4269BB219DB79CBFB581378D24",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:51.947000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s13.products",
+   "command_name": "find",
+   "command": {
+    "find": "products",
+    "filter": {
+     "sku": "SKU-000146"
+    }
+   },
+   "millis": 0.073,
+   "keys_examined": 1,
+   "docs_examined": 1,
+   "n_returned": 1,
+   "plan_summary": "EXPRESS_IXSCAN { sku: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "92838AB1F6C4A841984EAB8AED356B1C4BC8FE4269BB219DB79CBFB581378D24",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:51.948000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s13.products",
+   "command_name": "find",
+   "command": {
+    "find": "products",
+    "filter": {
+     "sku": "SKU-008444"
+    }
+   },
+   "millis": 0.066,
+   "keys_examined": 1,
+   "docs_examined": 1,
+   "n_returned": 1,
+   "plan_summary": "EXPRESS_IXSCAN { sku: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "92838AB1F6C4A841984EAB8AED356B1C4BC8FE4269BB219DB79CBFB581378D24",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:51.949000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s13.products",
+   "command_name": "find",
+   "command": {
+    "find": "products",
+    "filter": {
+     "category": "fashion",
+     "price": {
+      "$lt": 128.34922815465305
+     }
+    },
+    "sort": {
+     "price": 1
+    },
+    "limit": 10
+   },
+   "millis": 0.126,
+   "keys_examined": 10,
+   "docs_examined": 10,
+   "n_returned": 10,
+   "plan_summary": "IXSCAN { category: 1, price: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "852D67671E8810186F96F7A078CE8C51D0D8BFFBFB2F38E98B742416AA785FF9",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:51.949000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s13.products",
+   "command_name": "find",
+   "command": {
+    "find": "products",
+    "filter": {
+     "sku": "SKU-007520"
+    }
+   },
+   "millis": 0.09,
+   "keys_examined": 1,
+   "docs_examined": 1,
+   "n_returned": 1,
+   "plan_summary": "EXPRESS_IXSCAN { sku: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "92838AB1F6C4A841984EAB8AED356B1C4BC8FE4269BB219DB79CBFB581378D24",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:51.950000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s13.products",
+   "command_name": "find",
+   "command": {
+    "find": "products",
+    "filter": {
+     "category": "health",
+     "price": {
+      "$lt": 43.42981983487546
+     }
+    },
+    "sort": {
+     "price": 1
+    },
+    "limit": 10
+   },
+   "millis": 0.136,
+   "keys_examined": 10,
+   "docs_examined": 10,
+   "n_returned": 10,
+   "plan_summary": "IXSCAN { category: 1, price: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "852D67671E8810186F96F7A078CE8C51D0D8BFFBFB2F38E98B742416AA785FF9",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:51.951000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s13.products",
+   "command_name": "find",
+   "command": {
+    "find": "products",
+    "filter": {
+     "category": "pets",
+     "price": {
+      "$lt": 130.2885307543382
+     }
+    },
+    "sort": {
+     "price": 1
+    },
+    "limit": 10
+   },
+   "millis": 0.133,
+   "keys_examined": 10,
+   "docs_examined": 10,
+   "n_returned": 10,
+   "plan_summary": "IXSCAN { category: 1, price: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "852D67671E8810186F96F7A078CE8C51D0D8BFFBFB2F38E98B742416AA785FF9",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:51.951000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s13.products",
+   "command_name": "find",
+   "command": {
+    "find": "products",
+    "filter": {
+     "sku": "SKU-006956"
+    }
+   },
+   "millis": 0.064,
+   "keys_examined": 1,
+   "docs_examined": 1,
+   "n_returned": 1,
+   "plan_summary": "EXPRESS_IXSCAN { sku: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "92838AB1F6C4A841984EAB8AED356B1C4BC8FE4269BB219DB79CBFB581378D24",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:51.952000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s13.products",
+   "command_name": "aggregate",
+   "command": {
+    "aggregate": "products",
+    "pipeline": [
+     {
+      "$match": {
+       "category": "office"
+      }
+     },
+     {
+      "$group": {
+       "_id": "$brand",
+       "n": {
+        "$sum": 1
+       }
+      }
+     }
+    ]
+   },
+   "millis": 0.839,
+   "keys_examined": 503,
+   "docs_examined": 503,
+   "n_returned": 8,
+   "plan_summary": "IXSCAN { category: 1, price: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "AE1769AAF1E1D2FC45FD90176A8F891D102369350AC7DAA9FFE359AEC1F51481",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:51.953000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s13.products",
+   "command_name": "find",
+   "command": {
+    "find": "products",
+    "filter": {
+     "sku": "SKU-005503"
+    }
+   },
+   "millis": 0.066,
+   "keys_examined": 1,
+   "docs_examined": 1,
+   "n_returned": 1,
+   "plan_summary": "EXPRESS_IXSCAN { sku: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "92838AB1F6C4A841984EAB8AED356B1C4BC8FE4269BB219DB79CBFB581378D24",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:51.954000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s13.products",
+   "command_name": "find",
+   "command": {
+    "find": "products",
+    "filter": {
+     "sku": "SKU-005890"
+    }
+   },
+   "millis": 0.063,
+   "keys_examined": 1,
+   "docs_examined": 1,
+   "n_returned": 1,
+   "plan_summary": "EXPRESS_IXSCAN { sku: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "92838AB1F6C4A841984EAB8AED356B1C4BC8FE4269BB219DB79CBFB581378D24",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:51.955000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s13.products",
+   "command_name": "find",
+   "command": {
+    "find": "products",
+    "filter": {
+     "sku": "SKU-002941"
+    }
+   },
+   "millis": 0.063,
+   "keys_examined": 1,
+   "docs_examined": 1,
+   "n_returned": 1,
+   "plan_summary": "EXPRESS_IXSCAN { sku: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "92838AB1F6C4A841984EAB8AED356B1C4BC8FE4269BB219DB79CBFB581378D24",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:51.955000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s13.products",
+   "command_name": "find",
+   "command": {
+    "find": "products",
+    "filter": {
+     "category": "garden",
+     "price": {
+      "$lt": 95.4672925586592
+     }
+    },
+    "sort": {
+     "price": 1
+    },
+    "limit": 10
+   },
+   "millis": 0.16,
+   "keys_examined": 10,
+   "docs_examined": 10,
+   "n_returned": 10,
+   "plan_summary": "IXSCAN { category: 1, price: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "852D67671E8810186F96F7A078CE8C51D0D8BFFBFB2F38E98B742416AA785FF9",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:51.956000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s13.products",
+   "command_name": "find",
+   "command": {
+    "find": "products",
+    "filter": {
+     "sku": "SKU-007216"
+    }
+   },
+   "millis": 0.087,
+   "keys_examined": 1,
+   "docs_examined": 1,
+   "n_returned": 1,
+   "plan_summary": "EXPRESS_IXSCAN { sku: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "92838AB1F6C4A841984EAB8AED356B1C4BC8FE4269BB219DB79CBFB581378D24",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:51.957000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s13.products",
+   "command_name": "find",
+   "command": {
+    "find": "products",
+    "filter": {
+     "category": "toys",
+     "price": {
+      "$lt": 173.1368826011449
+     }
+    },
+    "sort": {
+     "price": 1
+    },
+    "limit": 10
+   },
+   "millis": 0.15,
+   "keys_examined": 10,
+   "docs_examined": 10,
+   "n_returned": 10,
+   "plan_summary": "IXSCAN { category: 1, price: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "852D67671E8810186F96F7A078CE8C51D0D8BFFBFB2F38E98B742416AA785FF9",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:51.957000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s13.products",
+   "command_name": "find",
+   "command": {
+    "find": "products",
+    "filter": {
+     "sku": "SKU-001095"
+    }
+   },
+   "millis": 0.071,
+   "keys_examined": 1,
+   "docs_examined": 1,
+   "n_returned": 1,
+   "plan_summary": "EXPRESS_IXSCAN { sku: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "92838AB1F6C4A841984EAB8AED356B1C4BC8FE4269BB219DB79CBFB581378D24",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:51.958000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s13.products",
+   "command_name": "aggregate",
+   "command": {
+    "aggregate": "products",
+    "pipeline": [
+     {
+      "$match": {
+       "category": "auto"
+      }
+     },
+     {
+      "$group": {
+       "_id": "$brand",
+       "n": {
+        "$sum": 1
+       }
+      }
+     }
+    ]
+   },
+   "millis": 0.759,
+   "keys_examined": 476,
+   "docs_examined": 476,
+   "n_returned": 8,
+   "plan_summary": "IXSCAN { category: 1, price: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "AE1769AAF1E1D2FC45FD90176A8F891D102369350AC7DAA9FFE359AEC1F51481",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:51.959000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s13.products",
+   "command_name": "find",
+   "command": {
+    "find": "products",
+    "filter": {
+     "category": "laptops",
+     "price": {
+      "$lt": 179.2067223483223
+     }
+    },
+    "sort": {
+     "price": 1
+    },
+    "limit": 10
+   },
+   "millis": 0.143,
+   "keys_examined": 10,
+   "docs_examined": 10,
+   "n_returned": 10,
+   "plan_summary": "IXSCAN { category: 1, price: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "852D67671E8810186F96F7A078CE8C51D0D8BFFBFB2F38E98B742416AA785FF9",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:51.960000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s13.products",
+   "command_name": "aggregate",
+   "command": {
+    "aggregate": "products",
+    "pipeline": [
+     {
+      "$match": {
+       "category": "home"
+      }
+     },
+     {
+      "$group": {
+       "_id": "$brand",
+       "n": {
+        "$sum": 1
+       }
+      }
+     }
+    ]
+   },
+   "millis": 0.827,
+   "keys_examined": 551,
+   "docs_examined": 551,
+   "n_returned": 8,
+   "plan_summary": "IXSCAN { category: 1, price: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "AE1769AAF1E1D2FC45FD90176A8F891D102369350AC7DAA9FFE359AEC1F51481",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:51.961000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s13.products",
+   "command_name": "find",
+   "command": {
+    "find": "products",
+    "filter": {
+     "sku": "SKU-001920"
+    }
+   },
+   "millis": 0.074,
+   "keys_examined": 1,
+   "docs_examined": 1,
+   "n_returned": 1,
+   "plan_summary": "EXPRESS_IXSCAN { sku: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "92838AB1F6C4A841984EAB8AED356B1C4BC8FE4269BB219DB79CBFB581378D24",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:51.962000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s13.products",
+   "command_name": "find",
+   "command": {
+    "find": "products",
+    "filter": {
+     "category": "auto",
+     "price": {
+      "$lt": 162.8472851478822
+     }
+    },
+    "sort": {
+     "price": 1
+    },
+    "limit": 10
+   },
+   "millis": 0.179,
+   "keys_examined": 10,
+   "docs_examined": 10,
+   "n_returned": 10,
+   "plan_summary": "IXSCAN { category: 1, price: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "852D67671E8810186F96F7A078CE8C51D0D8BFFBFB2F38E98B742416AA785FF9",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:51.963000",
+   "getmores": 0
+  },
+  {
+   "source": "profiler",
+   "ns": "dl_s13.products",
+   "command_name": "find",
+   "command": {
+    "find": "products",
+    "filter": {
+     "sku": "SKU-000881"
+    }
+   },
+   "millis": 0.075,
+   "keys_examined": 1,
+   "docs_examined": 1,
+   "n_returned": 1,
+   "plan_summary": "EXPRESS_IXSCAN { sku: 1 }",
+   "has_sort_stage": false,
+   "used_disk": false,
+   "query_shape_hash": "92838AB1F6C4A841984EAB8AED356B1C4BC8FE4269BB219DB79CBFB581378D24",
+   "cursor_id": null,
+   "ts": "2026-12-08T23:22:51.963000",
+   "getmores": 0
+  }
+ ],
+ "collections": [
+  {
+   "ns": "dl_s13.products",
+   "count": 10000,
+   "size_bytes": 1302296,
+   "avg_obj_size": 130.0,
+   "storage_size_bytes": 471040,
+   "total_index_size_bytes": 606208,
+   "indexes": [
+    {
+     "name": "_id_",
+     "key": [
+      [
+       "_id",
+       1
+      ]
+     ],
+     "unique": false,
+     "sparse": false,
+     "hidden": false,
+     "partial": false,
+     "ttl": false,
+     "collation": false,
+     "accesses": 0,
+     "accesses_since": "2026-12-08T23:22:51.529000"
+    },
+    {
+     "name": "sku_1",
+     "key": [
+      [
+       "sku",
+       1
+      ]
+     ],
+     "unique": true,
+     "sparse": false,
+     "hidden": false,
+     "partial": false,
+     "ttl": false,
+     "collation": false,
+     "accesses": 70,
+     "accesses_since": "2026-12-08T23:22:51.649000"
+    },
+    {
+     "name": "category_1_price_1",
+     "key": [
+      [
+       "category",
+       1
+      ],
+      [
+       "price",
+       1
+      ]
+     ],
+     "unique": false,
+     "sparse": false,
+     "hidden": false,
+     "partial": false,
+     "ttl": false,
+     "collation": false,
+     "accesses": 50,
+     "accesses_since": "2026-12-08T23:22:51.762000"
+    }
+   ],
+   "sampled_docs": 200,
+   "doc_size_p50": 131.0,
+   "doc_size_p95": 136.0,
+   "doc_size_max": 139,
+   "fields": [
+    {
+     "path": "_id",
+     "present_ratio": 1.0,
+     "types": {
+      "number": 200
+     },
+     "array_len_p50": null,
+     "array_len_p95": null,
+     "array_len_max": null
+    },
+    {
+     "path": "brand",
+     "present_ratio": 1.0,
+     "types": {
+      "string": 200
+     },
+     "array_len_p50": null,
+     "array_len_p95": null,
+     "array_len_max": null
+    },
+    {
+     "path": "category",
+     "present_ratio": 1.0,
+     "types": {
+      "string": 200
+     },
+     "array_len_p50": null,
+     "array_len_p95": null,
+     "array_len_max": null
+    },
+    {
+     "path": "name",
+     "present_ratio": 1.0,
+     "types": {
+      "string": 200
+     },
+     "array_len_p50": null,
+     "array_len_p95": null,
+     "array_len_max": null
+    },
+    {
+     "path": "price",
+     "present_ratio": 1.0,
+     "types": {
+      "number": 200
+     },
+     "array_len_p50": null,
+     "array_len_p95": null,
+     "array_len_max": null
+    },
+    {
+     "path": "sku",
+     "present_ratio": 1.0,
+     "types": {
+      "string": 200
+     },
+     "array_len_p50": null,
+     "array_len_p95": null,
+     "array_len_max": null
+    },
+    {
+     "path": "stock",
+     "present_ratio": 1.0,
+     "types": {
+      "number": 200
+     },
+     "array_len_p50": null,
+     "array_len_p95": null,
+     "array_len_max": null
+    }
+   ],
+   "natural_order_monotonic": [
+    "_id"
+   ]
+  }
+ ],
+ "explains": [
+  {
+   "shape_id": "c7093ae48b6e65e9",
+   "winning_plan": "GROUP <- FETCH <- IXSCAN {'category': 1, 'price': 1}",
+   "stages": [
+    "GROUP",
+    "FETCH",
+    "IXSCAN {'category': 1, 'price': 1}"
+   ],
+   "keys_examined": 496,
+   "docs_examined": 496,
+   "n_returned": 8,
+   "execution_millis": 0,
+   "rejected_plans": 0
+  },
+  {
+   "shape_id": "60a7c02eac14e947",
+   "winning_plan": "LIMIT <- FETCH <- IXSCAN {'category': 1, 'price': 1}",
+   "stages": [
+    "LIMIT",
+    "FETCH",
+    "IXSCAN {'category': 1, 'price': 1}"
+   ],
+   "keys_examined": 10,
+   "docs_examined": 10,
+   "n_returned": 10,
+   "execution_millis": 0,
+   "rejected_plans": 0
+  },
+  {
+   "shape_id": "3fa231d83dc0690c",
+   "winning_plan": "EXPRESS_IXSCAN",
+   "stages": [
+    "EXPRESS_IXSCAN"
+   ],
+   "keys_examined": 1,
+   "docs_examined": 1,
+   "n_returned": 1,
+   "execution_millis": 0,
+   "rejected_plans": 0
+  }
+ ],
+ "sources": [
+  "profiler",
+  "$collStats, listIndexes, $indexStats, $sample",
+  "explain executionStats (top 3 shapes)"
+ ],
+ "warnings": [],
+ "redacted": false
+}

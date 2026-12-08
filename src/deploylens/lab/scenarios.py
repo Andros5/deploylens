@@ -24,6 +24,11 @@ class Expected:
     collection: str
     index_name: str | None = None
     keys: tuple[tuple[str, int], ...] | None = None
+    index_on: str | None = None  # collection the index belongs to, if not `collection`
+
+    @property
+    def index_collection(self) -> str:
+        return self.index_on or self.collection
 
 
 @dataclass(frozen=True)
@@ -350,7 +355,7 @@ SCENARIOS: dict[str, Scenario] = {
             "Customers are joined to orders on an unindexed customerId.",
             _s05_seed,
             _s05_work,
-            expected=[Expected("DL007", "customers", keys=(("customerId", 1),))],
+            expected=[Expected("DL007", "customers", keys=(("customerId", 1),), index_on="orders")],
             acceptable=[("DL001", "customers"), ("DL002", "customers")],
         ),
         Scenario(
