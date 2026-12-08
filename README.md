@@ -15,11 +15,15 @@ interval. Your deployment is only ever read.
 
 ```
 $ deploylens lab demo
-  #  severity  rule   namespace        fix                                verdict    P95 before → after
-  1  high      DL001  dl_s01.orders    index { customerId: 1 }            verified   11.09 → 0.72 ms
-  2  high      DL003  dl_s09.orders    index { status: 1, createdAt: -1 } verified   18.76 → 0.86 ms
-  ...
- 11  low       DL004  dl_s02.orders    hide status_1                      verified   same plan
+┃  # ┃ severity ┃ rule  ┃ namespace        ┃ fix                                          ┃ verdict        ┃ P95 before → after ┃
+│  1 │ medium   │ DL002 │ dl_s09.orders    │ index { status: 1, createdAt: -1 }           │ verified       │  17.495 → 0.903 ms │
+│  2 │ medium   │ DL003 │ dl_s09.orders    │ index { status: 1, createdAt: -1 }           │ verified       │  17.495 → 0.903 ms │
+│  3 │ medium   │ DL001 │ dl_s01.orders    │ index { customerId: 1 }                      │ verified       │  14.909 → 0.807 ms │
+│  4 │ medium   │ DL002 │ dl_s10.orders    │ index { status: 1, createdAt: -1, total: 1 } │ verified       │  10.087 → 0.884 ms │
+│  5 │ medium   │ DL003 │ dl_s10.orders    │ index { status: 1, createdAt: -1, total: 1 } │ verified       │  10.087 → 0.884 ms │
+│ .. │ ...
+│ 11 │ medium   │ DL007 │ dl_s05.customers │ index { customerId: 1 } on orders            │ verified       │  27.326 → 1.196 ms │
+│ 15 │ low      │ DL004 │ dl_s02.orders    │ hide status_1                                │ verified       │          same plan │
 ```
 
 ## What it does
@@ -149,7 +153,7 @@ See [docs/architecture.md](docs/architecture.md) and the decision records in
 ## Development
 
 ```bash
-make sync lint test cov          # ruff, mypy --strict, 90 tests, >= 90% branch coverage on analysis
+make sync lint test cov          # ruff, mypy --strict, ~100 tests, >= 90% branch coverage on analysis
 make up test-integration         # live tests against the lab
 make eval                        # held-out evaluation (+ LLM baseline if Ollama is running)
 ```

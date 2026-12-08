@@ -32,10 +32,12 @@ def findings_table(scan: ScanResult, verification: VerificationReport | None = N
         table.add_column("P95 before → after", justify="right")
     for i, f in enumerate(scan.findings, 1):
         rec = recs.get(f.recommendation_ids[0]) if f.recommendation_ids else None
-        rec_text = ""
+        rec_text = "—"
         if rec:
             if rec.keys:
                 rec_text = f"index {format_keys(rec.keys)}"
+                if rec.ns != f.ns:
+                    rec_text += f" on {rec.ns.split('.', 1)[1]}"
             elif rec.kind == "hide_index":
                 rec_text = f"hide {rec.index_name}"
             else:
@@ -53,7 +55,10 @@ def findings_table(scan: ScanResult, verification: VerificationReport | None = N
                 row.append(f"[{VERDICT_STYLE[v.verdict]}]{v.verdict.replace('_', ' ')}[/]")
                 if v.comparisons:
                     c = v.comparisons[0]
-                    row.append(f"{c.before.p95_ms:g} → {c.after.p95_ms:g} ms")
+                    if rec and rec.kind == "hide_index" and c.before.plan == c.after.plan:
+                        row.append("same plan")
+                    else:
+                        row.append(f"{c.before.p95_ms:g} → {c.after.p95_ms:g} ms")
                 else:
                     row.append("")
             else:
