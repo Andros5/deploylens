@@ -33,6 +33,10 @@ LAB_URI = "mongodb://localhost:27017/?directConnection=true"
 SHADOW_URI = "mongodb://localhost:27030/?directConnection=true"
 DEFAULT_OUT = Path("deploylens-out")
 
+UriArg = Annotated[
+    str | None,
+    typer.Argument(help="Target connection string; same as --uri.", show_default=False),
+]
 UriOpt = Annotated[
     str,
     typer.Option("--uri", envvar="DEPLOYLENS_URI", help="Target connection string (read only)."),
@@ -74,6 +78,7 @@ def version() -> None:
 
 @app.command()
 def scan(
+    target: UriArg = None,
     uri: UriOpt = LAB_URI,
     db: Annotated[
         list[str] | None, typer.Option("--db", help="Database to scan (repeatable).")
@@ -97,7 +102,7 @@ def scan(
     from deploylens.collector.collect import CollectOptions, collect, connect
     from deploylens.report.terminal import print_scan
 
-    client = connect(uri)
+    client = connect(target or uri)
     since = datetime.now(UTC) - timedelta(minutes=since_minutes) if since_minutes else None
     options = CollectOptions(
         databases=list(db or []),
@@ -182,6 +187,9 @@ def report(
         str, typer.Option(envvar="DEPLOYLENS_LLM_URL", help="Chat API base URL.")
     ] = "http://localhost:11434/v1",
     llm_model: Annotated[str, typer.Option(envvar="DEPLOYLENS_LLM_MODEL")] = "qwen3.5:2b",
+    llm_timeout: Annotated[
+        float, typer.Option(help="Seconds per LLM answer (CPU-only machines are slow).")
+    ] = 120.0,
     out: Annotated[Path, typer.Option("--out", "-o")] = DEFAULT_OUT / "report.html",
 ) -> None:
     """Write a self-contained HTML report."""
@@ -193,7 +201,10 @@ def report(
     client = None
     if llm:
         candidate = OpenAICompatibleClient(
-            llm_url, llm_model, api_key=os.environ.get("DEPLOYLENS_LLM_API_KEY")
+            llm_url,
+            llm_model,
+            api_key=os.environ.get("DEPLOYLENS_LLM_API_KEY"),
+            timeout=llm_timeout,
         )
         if candidate.available():
             client = candidate
@@ -268,6 +279,7 @@ def mcp(
 
 @app.command()
 def doctor(
+    target: UriArg = None,
     uri: UriOpt = LAB_URI,
     llm_url: Annotated[
         str, typer.Option(envvar="DEPLOYLENS_LLM_URL")
@@ -281,7 +293,7 @@ def doctor(
 
     ok = True
     try:
-        client = connect(uri)
+        client = connect(target or uri)
         info = server_info(client)
         console.print(f"[green]✓[/] connected: MongoDB {info.version} ({info.topology})")
         major = int(info.version.split(".")[0])
@@ -459,6 +471,7 @@ def lab_demo(
     from deploylens.lab.scenarios import SCENARIOS
 
     scan(
+        target=None,
         uri=LAB_URI,
         db=[s.database for s in SCENARIOS.values()],
         since_minutes=None,
@@ -482,6 +495,7 @@ def lab_demo(
         llm=llm,
         llm_url=os.environ.get("DEPLOYLENS_LLM_URL", "http://localhost:11434/v1"),
         llm_model=os.environ.get("DEPLOYLENS_LLM_MODEL", "qwen3.5:2b"),
+        llm_timeout=120.0,
         out=out / "report.html",
     )
 

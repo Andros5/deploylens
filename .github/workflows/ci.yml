@@ -64,10 +64,20 @@ jobs:
             docker exec target mongosh --quiet --eval "db.hello().isWritablePrimary" | grep -q true && break
             sleep 1
           done
+      - name: Start an auth-enabled mongod for the least-privilege test
+        run: |
+          docker run -d --name authmongo -p 27050:27017 \
+            -e MONGO_INITDB_ROOT_USERNAME=root -e MONGO_INITDB_ROOT_PASSWORD=ci-only \
+            mongo:${{ matrix.mongo }} --wiredTigerCacheSizeGB 0.25
+          for i in $(seq 1 30); do
+            docker exec authmongo mongosh -u root -p ci-only --quiet --eval "db.hello().ok" && break
+            sleep 2
+          done
       - name: Integration tests
         env:
           DEPLOYLENS_TEST_URI: mongodb://localhost:27017/?directConnection=true
           DEPLOYLENS_TEST_SHADOW_URI: mongodb://localhost:27030/?directConnection=true
+          DEPLOYLENS_TEST_AUTH_ADMIN_URI: mongodb://root:ci-only@localhost:27050/?directConnection=true
         run: uv run pytest -m integration -v
 
   e2e:

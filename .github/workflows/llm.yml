@@ -1,0 +1,52 @@
+name: llm
+
+# Runs the LLM parts (baseline and report explanations) on a GitHub runner, from the
+# packs saved by `deploylens eval --baseline`. No MongoDB runs here, so the model never
+# competes with a measured workload (ADR 0005).
+
+on:
+  workflow_dispatch:
+    inputs:
+      model:
+        description: Ollama model
+        default: qwen3.5:2b
+
+permissions:
+  contents: read
+
+jobs:
+  llm:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: uv sync --all-groups
+      - name: Install Ollama and pull the model
+        run: |
+          curl -fsSL https://ollama.com/install.sh | sh
+          (ollama serve > ollama.log 2>&1 &)
+          for i in $(seq 1 30); do curl -s localhost:11434/api/version && break; sleep 1; done
+          ollama pull "${{ inputs.model }}"
+          nproc; free -h
+      - name: LLM baseline from saved packs
+        run: |
+          tar xzf eval/baseline_packs.tgz -C eval/results
+          uv run deploylens eval --baseline-only eval/results/baseline_packs \
+            --llm-model "${{ inputs.model }}" --out eval/results
+      - name: Report with LLM explanations
+        run: |
+          mkdir -p deploylens-out
+          uv run deploylens report --llm --llm-model "${{ inputs.model }}" --llm-timeout 600 \
+            --scan tests/fixtures/results/scan.json \
+            --verification tests/fixtures/results/verification.json \
+            --out deploylens-out/report-llm.html 2>&1 | tee deploylens-out/report-llm.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: llm-results
+          path: |
+            eval/results/results.json
+            eval/results/results.md
+            deploylens-out/
+            ollama.log
