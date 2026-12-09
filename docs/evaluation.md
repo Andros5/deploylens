@@ -59,7 +59,39 @@ not, recommend the right index, and are its fixes real when measured?
 
 ### LLM baseline
 <!-- BASELINE -->
-Pending: run `make baseline` on a machine with Ollama and `qwen3.5:2b`.
+`qwen3.5:2b` (Ollama, 16k context, thinking off) read the packs of seed 101 on a free
+GitHub runner (`llm` workflow). That is one held-out seed, 13 scenarios and 11 seeded
+problems. DeployLens found 11 of 11 on the same seed.
+
+| | precision | recall | TP | FP | FN | false positives on healthy controls |
+|---|---:|---:|---:|---:|---:|---:|
+| DeployLens | 100% | 100% | 11 | 0 | 0 | 0 |
+| LLM reads raw logs | 25% | 27% | 3 | 9 | 8 | 2 |
+
+The model found the three problems that are visible in a single query: the `$lookup`, and
+the two regexes. It missed everything that needs aggregation or a second source: index
+usage counts (unused index), prefix comparison between indexes (redundant index),
+document sizes and array lengths, insert patterns, and in-memory sorts. It reported an
+unindexed `$lookup` or a slow regex in 9 scenarios that have neither, including both
+healthy controls. It took about 72 s per scenario on two CPUs, against a few hundred
+milliseconds for the DeployLens analysis.
+
+### LLM explanations
+The same model wrote the plain-language explanations for a 16-finding report. In the first
+run, all 16 passed the number check. Reading them, though, showed what the number check
+cannot see:
+
+- It dropped underscores from names (`dl_s09` became `dls09`). That was DeployLens's own
+  markdown stripping, now fixed.
+- It suggested "create a new index on the email field" for a finding that has no index
+  recommendation.
+- It described hiding a redundant index as something that "increases P95 latency". The raw
+  sub-millisecond P95 values it was given were noise.
+
+DeployLens now also rejects explanations that suggest an index when none is recommended
+or that use a collection or index name not in the facts. Hidden-index verdicts are given
+to the model as "same plan" instead of latencies. The lesson matches ADR 0004: numbers can
+be checked mechanically, but claims need their own checks, or a template.
 
 ## Threats to validity
 - **The author wrote the scenarios.** The rules were tuned on them, and held-out seeds vary
