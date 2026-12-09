@@ -11,8 +11,9 @@ queries are especially noisy.
 - Warm up each state once, then alternate states for N rounds (A B, B A, ...).
 - Compare P95 with a percentile bootstrap (2,000 resamples, fixed seed) of the relative
   change.
-- Require the whole 95% interval below −10% for "verified". Report "inconclusive" when the
-  interval straddles the threshold.
+- "Verified" requires, for every affected shape, a P95 improvement of at least 10% (point
+  estimate) with the whole 95% interval below zero. "Not improved" when a shape clearly gets
+  slower or no shape can reach the 10% improvement. Otherwise "inconclusive".
 - For index removal, first check plan equivalence (same winning plan, same keys and
   documents examined). This is exact and immune to timing noise.
 

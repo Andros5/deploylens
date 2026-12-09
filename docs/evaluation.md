@@ -51,7 +51,7 @@ not, recommend the right index, and are its fixes real when measured?
 ### MongoDB 8.0, small scale (same seeds)
 - Precision and recall: 100% / 100% (33/33, 0 FP).
 - Verified fixes: 17/18. One fix was `inconclusive`: S09 with seed 303. Its point estimate
-  was −65%, but with small data the interval crossed the −10% threshold. This is the
+  was −65%, but with small data the 95% interval did not stay below zero. This is the
   intended behaviour: when the noise is too large, the tool says so instead of claiming a
   win.
 - Median P95 change of verified index fixes: −77.7%. Smaller collections leave less to
