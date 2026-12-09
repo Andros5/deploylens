@@ -34,8 +34,9 @@ SYSTEM_PROMPT = (
     "You explain MongoDB performance findings to a developer. Write 2 to 4 plain sentences: "
     "what is slow, why, and what the recommended change does. Use only the facts given. "
     "Do not invent numbers: every number you write must appear in the facts. "
-    "If the facts contain no recommendation, say that no automatic fix is proposed and do not "
-    "suggest one. Copy names (collections, indexes, fields) exactly as written. "
+    "When the recommendations field is a list, describe what those changes do. When it is a "
+    "sentence starting with none, repeat that sentence and propose nothing else. "
+    "Copy names (collections, indexes, fields) exactly as written. "
     "No markdown, no lists, no headings."
 )
 
@@ -226,6 +227,15 @@ def _clean(text: str) -> str:
 _INDEX_ADVICE = re.compile(r"\b(create|add|build)\b[^.]*\bindex\b", re.IGNORECASE)
 
 
+_LEAKED_INSTRUCTIONS = (
+    "do not suggest",
+    "propose nothing else",
+    "use only the facts",
+    "facts given",
+    "recommendations field",
+)
+
+
 def unsupported_claims(text: str, facts: dict[str, Any]) -> list[str]:
     """Cheap checks for advice the facts do not support (numbers are checked separately)."""
     problems: list[str] = []
@@ -234,6 +244,9 @@ def unsupported_claims(text: str, facts: dict[str, Any]) -> list[str]:
         recs = []
     if not any("keys" in r for r in recs) and _INDEX_ADVICE.search(text):
         problems.append("suggests creating an index, but no index is recommended")
+    for phrase in _LEAKED_INSTRUCTIONS:
+        if phrase in text.lower():
+            problems.append(f"repeats an instruction ({phrase!r})")
     known = json.dumps(facts, default=str)
     for name in re.findall(r"\b[a-z][a-z0-9]*_[A-Za-z0-9_.]+\b", text):
         if name.rstrip(".") not in known:

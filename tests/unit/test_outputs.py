@@ -253,6 +253,8 @@ def test_clean_keeps_names_and_claims_are_checked(
     dl001 = next(f for f in scan.findings if f.rule_id == "DL001" and f.recommendation_ids)
     f2 = facts_for(dl001, scan.recommendations, None)
     assert unsupported_claims("Hide dl_s99.nothing now.", f2) == ["unknown name dl_s99.nothing"]
+    leak = "The index is unused. No automatic fix is proposed and do not suggest one."
+    assert any("repeats an instruction" in p for p in unsupported_claims(leak, f2))
 
 
 def test_hide_index_template_mentions_plan_not_latency(
