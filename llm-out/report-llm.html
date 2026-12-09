@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DeployLens report · mongo1:27017</title>
+<style>
+:root{--bg:#fbfbfa;--fg:#1d1d1b;--muted:#6b6b66;--line:#e4e3df;--card:#fff;--accent:#0b6e4f;
+--crit:#b42318;--high:#c4320a;--med:#b54708;--low:#475467;--ok:#067647;--warn:#b54708;--bar:#d0d5dd}
+@media (prefers-color-scheme:dark){:root{--bg:#141413;--fg:#ecebe6;--muted:#a3a29c;--line:#2e2e2b;--card:#1c1c1a;
+--accent:#3ccf91;--crit:#f97066;--high:#fd853a;--med:#fdb022;--low:#98a2b3;--ok:#47cd89;--warn:#fdb022;--bar:#475467}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:1080px;margin:0 auto;padding:32px 20px 64px}
+h1{font-size:26px;margin:0 0 4px}h2{font-size:19px;margin:40px 0 12px}h3{font-size:16px;margin:0}
+.muted{color:var(--muted)}code,.mono{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:13px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:20px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.tile b{display:block;font-size:24px;font-variant-numeric:tabular-nums}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin-bottom:14px}
+.head{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.sev{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;padding:2px 8px;border-radius:99px;border:1px solid currentColor}
+.critical{color:var(--crit)}.high{color:var(--high)}.medium{color:var(--med)}.low{color:var(--low)}
+.verdict{font-weight:600}.verified{color:var(--ok)}.not_improved,.error{color:var(--crit)}.inconclusive,.not_verifiable{color:var(--warn)}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}th{font-weight:600;color:var(--muted);font-size:13px}
+td.n,th.n{text-align:right}
+.ev{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:4px 24px;margin:10px 0}
+.ev div{display:flex;justify-content:space-between;gap:12px;min-width:0;border-bottom:1px dashed var(--line);font-size:13px}
+.ev .mono{text-align:right;overflow-wrap:anywhere}
+.rec{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+.bars{display:grid;grid-template-columns:70px 1fr 90px;gap:4px 10px;align-items:center;margin:8px 0;font-size:13px}
+.bar{height:10px;border-radius:5px;background:var(--bar)}.bar.after{background:var(--accent)}
+.explain{margin:8px 0 0}.src{font-size:12px}
+footer{margin-top:48px;font-size:13px}
+</style>
+</head>
+<body><main>
+<h1>DeployLens report</h1>
+<div class="muted">mongo1:27017 · MongoDB 9.0.8 · replica_set · analyzed 2026-12-08 23:20 UTC</div>
+
+<div class="tiles">
+  <div class="tile"><b>16</b>findings</div>
+<div class="tile"><b class="critical">0</b>critical</div><div class="tile"><b class="high">0</b>high</div><div class="tile"><b class="medium">13</b>medium</div><div class="tile"><b class="low">3</b>low</div><div class="tile"><b class="verified">6/11</b>fixes verified</div>  <div class="tile"><b>17</b>query shapes</div>
+</div>
+
+
+<h2>Findings</h2>
+<section class="card" id="DL002-b32f50c7">
+  <div class="head"><span class="sev medium">medium</span><h3>Index examines far more than it returns</h3>
+    <span class="muted mono">DL002 · dl_s09.orders · shape c64eda6c6c447b1b</span></div>
+  <p class="explain">The slow query examines 255 entries per document returned because the index does not sort by createdAt in descending order. The recommended change is to create an index on dl_s09.orders with status: 1 and createdAt: -1, which ensures equality fields are sorted first before the range scan. This change reduces the number of documents examined from 7536 to just 50, resulting in a P95 performance improvement of -94.8%. <span class="muted src">(LLM, numbers checked)</span></p>
+  <div class="ev"><div><span class="muted">executions</span><span class="mono">300</span></div><div><span class="muted">p50_ms</span><span class="mono">12.81</span></div><div><span class="muted">p95_ms</span><span class="mono">17.76</span></div><div><span class="muted">total_ms</span><span class="mono">3338.4</span></div><div><span class="muted">share_of_query_time_pct</span><span class="mono">19.1</span></div><div><span class="muted">avg_docs_examined</span><span class="mono">12761.5</span></div><div><span class="muted">avg_keys_examined</span><span class="mono">12761.5</span></div><div><span class="muted">avg_returned</span><span class="mono">50.0</span></div><div><span class="muted">docs_examined_per_returned</span><span class="mono">255.2</span></div><div><span class="muted">plan</span><span class="mono">IXSCAN { status: 1 }</span></div></div>
+  <div class="rec">
+    <b>Create index { status: 1, createdAt: -1 } on dl_s09.orders</b> <span class="muted mono">R-bdd74dde · create_index</span>
+    <div class="muted">ESR order for equality on status; sort on createdAt desc: equality fields first, then the sort, then the range gives { status: 1, createdAt: -1 }.</div>
+      <div>Verification: <span class="verdict verified">verified</span>. <span class="muted">after { status: 1, createdAt: -1 }: P95 changed by -94.8% with the whole 95% interval below zero.</span></div>
+      <div class="bars">
+        <span class="muted">before</span><div class="bar" style="width:100.0%"></div><span class="mono">17.495 ms</span>
+        <span class="muted">after</span><div class="bar after" style="width:5.2%"></div><span class="mono">0.903 ms</span>
+      </div>
+      <table><tr><th>shape</th><th class="n">P95 change</th><th class="n">95% CI</th><th class="n">docs examined</th><th>plan after</th></tr>
+      <tr><td class="mono">c64eda6c6c447b1b</td><td class="n">-94.8%</td><td class="n">-96.7% … -93.7%</td>
+      <td class="n">7536 → 50</td><td class="mono">LIMIT &lt;- FETCH &lt;- IXSCAN {&#39;status&#39;: 1, &#39;createdAt&#39;: -1}</td></tr></table>
+  </div>
+</section>
+<section class="card" id="DL003-e66539f6">
+  <div class="head"><span class="sev medium">medium</span><h3>Blocking in-memory sort</h3>
+    <span class="muted mono">DL003 · dl_s09.orders · shape c64eda6c6c447b1b</span></div>
+  <p class="explain">The slow operation is blocking in-memory sort because the index does not return documents in the requested order. This happens because the current index lacks equality on status and has no descending sort on createdAt. The recommended change is to create an index { status: 1, createdAt: -1 } on dl_s09.orders so that equality fields are sorted first. <span class="muted src">(LLM, numbers checked)</span></p>
+  <div class="ev"><div><span class="muted">executions</span><span class="mono">300</span></div><div><span class="muted">p50_ms</span><span class="mono">12.81</span></div><div><span class="muted">p95_ms</span><span class="mono">17.76</span></div><div><span class="muted">total_ms</span><span class="mono">3338.4</span></div><div><span class="muted">share_of_query_time_pct</span><span class="mono">19.1</span></div><div><span class="muted">avg_docs_examined</span><span class="mono">12761.5</span></div><div><span class="muted">avg_keys_examined</span><span class="mono">12761.5</span></div><div><span class="muted">avg_returned</span><span class="mono">50.0</span></div><div><span class="muted">docs_examined_per_returned</span><span class="mono">255.2</span></div><div><span class="muted">plan</span><span class="mono">IXSCAN { status: 1 }</span></div><div><span class="muted">sort_stage_share_pct</span><span class="mono">100.0</span></div><div><span class="muted">spilled_to_disk</span><span class="mono">0</span></div></div>
+  <div class="rec">
+    <b>Create index { status: 1, createdAt: -1 } on dl_s09.orders</b> <span class="muted mono">R-bdd74dde · create_index</span>
+    <div class="muted">ESR order for equality on status; sort on createdAt desc: equality fields first, then the sort, then the range gives { status: 1, createdAt: -1 }.</div>
+      <div>Verification: <span class="verdict verified">verified</span>. <span class="muted">after { status: 1, createdAt: -1 }: P95 changed by -94.8% with the whole 95% interval below zero.</span></div>
+      <div class="bars">
+        <span class="muted">before</span><div class="bar" style="width:100.0%"></div><span class="mono">17.495 ms</span>
+        <span class="muted">after</span><div class="bar after" style="width:5.2%"></div><span class="mono">0.903 ms</span>
+      </div>
+      <table><tr><th>shape</th><th class="n">P95 change</th><th class="n">95% CI</th><th class="n">docs examined</th><th>plan after</th></tr>
+      <tr><td class="mono">c64eda6c6c447b1b</td><td class="n">-94.8%</td><td class="n">-96.7% … -93.7%</td>
+      <td class="n">7536 → 50</td><td class="mono">LIMIT &lt;- FETCH &lt;- IXSCAN {&#39;status&#39;: 1, &#39;createdAt&#39;: -1}</td></tr></table>
+  </div>
+</section>
+<section class="card" id="DL001-72afe5df">
+  <div class="head"><span class="sev medium">medium</span><h3>Collection scan on a frequent query</h3>
+    <span class="muted mono">DL001 · dl_s01.orders · shape 77491eec4bd11986</span></div>
+  <p class="explain">The query is slow because it scans every document of the collection on average, examining 50,000 documents to return only 25.1 results. This performance issue occurs because the index does not exist and the query lacks an equality filter on the customerId field. The recommended change is to create an index { customerId: 1 } on the dl_s01.orders collection so that MongoDB can use the equality field first, then the sort, then the range gives { customerId: 1 }. <span class="muted src">(LLM, numbers checked)</span></p>
+  <div class="ev"><div><span class="muted">executions</span><span class="mono">300</span></div><div><span class="muted">p50_ms</span><span class="mono">10.23</span></div><div><span class="muted">p95_ms</span><span class="mono">17.24</span></div><div><span class="muted">total_ms</span><span class="mono">3283.4</span></div><div><span class="muted">share_of_query_time_pct</span><span class="mono">18.8</span></div><div><span class="muted">avg_docs_examined</span><span class="mono">50000.0</span></div><div><span class="muted">avg_keys_examined</span><span class="mono">0.0</span></div><div><span class="muted">avg_returned</span><span class="mono">25.1</span></div><div><span class="muted">docs_examined_per_returned</span><span class="mono">1991.5</span></div><div><span class="muted">plan</span><span class="mono">COLLSCAN</span></div></div>
+  <div class="rec">
+    <b>Create index { customerId: 1 } on dl_s01.orders</b> <span class="muted mono">R-06caad50 · create_index</span>
+    <div class="muted">ESR order for equality on customerId: equality fields first, then the sort, then the range gives { customerId: 1 }.</div>
+      <div>Verification: <span class="verdict verified">verified</span>. <span class="muted">after { customerId: 1 }: P95 changed by -94.6% with the whole 95% interval below zero.</span></div>
+      <div class="bars">
+        <span class="muted">before</span><div class="bar" style="width:100.0%"></div><span class="mono">14.909 ms</span>
+        <span class="muted">after</span><div class="bar after" style="width:5.4%"></div><span class="mono">0.807 ms</span>
+      </div>
+      <table><tr><th>shape</th><th class="n">P95 change</th><th class="n">95% CI</th><th class="n">docs examined</th><th>plan after</th></tr>
+      <tr><td class="mono">77491eec4bd11986</td><td class="n">-94.6%</td><td class="n">-96.3% … -91.1%</td>
+      <td class="n">50000 → 27</td><td class="mono">FETCH &lt;- IXSCAN {&#39;customerId&#39;: 1}</td></tr></table>
+  </div>
+</section>
+<section class="card" id="DL002-4917a445">
+  <div class="head"><span class="sev medium">medium</span><h3>Index examines far more than it returns</h3>
+    <span class="muted mono">DL002 · dl_s10.orders · shape 92b9272224b30213</span></div>
+  <p class="explain">The slow query examines 1061 entries per document returned because the index does not match the sort order of createdAt desc. The recommended change is to create an index { status: 1, createdAt: -1, total: 1 } on dl_s10.orders so that equality fields are sorted first before the range and sort clauses. This change reduces the P95 time from 10.087 ms to 0.884 ms by ensuring the index matches the query plan exactly. <span class="muted src">(LLM, numbers checked)</span></p>
+  <div class="ev"><div><span class="muted">executions</span><span class="mono">300</span></div><div><span class="muted">p50_ms</span><span class="mono">9.63</span></div><div><span class="muted">p95_ms</span><span class="mono">15.38</span></div><div><span class="muted">total_ms</span><span class="mono">3065.6</span></div><div><span class="muted">share_of_query_time_pct</span><span class="mono">17.5</span></div><div><span class="muted">avg_docs_examined</span><span class="mono">20.0</span></div><div><span class="muted">avg_keys_examined</span><span class="mono">21229.4</span></div><div><span class="muted">avg_returned</span><span class="mono">20.0</span></div><div><span class="muted">docs_examined_per_returned</span><span class="mono">1.0</span></div><div><span class="muted">plan</span><span class="mono">IXSCAN { status: 1, total: 1, createdAt: -1 }</span></div></div>
+  <div class="rec">
+    <b>Create index { status: 1, createdAt: -1, total: 1 } on dl_s10.orders</b> <span class="muted mono">R-16dae7a4 · create_index</span>
+    <div class="muted">ESR order for equality on status; sort on createdAt desc; range on total: equality fields first, then the sort, then the range gives { status: 1, createdAt: -1, total: 1 }.</div>
+<div class="muted">Alternative: <code>{ status: 1, total: 1, createdAt: -1 }</code></div>      <div>Verification: <span class="verdict verified">verified</span>. <span class="muted">after { status: 1, createdAt: -1, total: 1 }: P95 changed by -91.2% with the whole 95% interval below zero.</span></div>
+      <div class="bars">
+        <span class="muted">before</span><div class="bar" style="width:100.0%"></div><span class="mono">10.087 ms</span>
+        <span class="muted">after</span><div class="bar after" style="width:8.8%"></div><span class="mono">0.884 ms</span>
+      </div>
+      <table><tr><th>shape</th><th class="n">P95 change</th><th class="n">95% CI</th><th class="n">docs examined</th><th>plan after</th></tr>
+      <tr><td class="mono">92b9272224b30213</td><td class="n">-91.2%</td><td class="n">-92.6% … -90.8%</td>
+      <td class="n">20 → 20</td><td class="mono">LIMIT &lt;- FETCH &lt;- IXSCAN {&#39;status&#39;: 1, &#39;createdAt&#39;: -1, &#39;total&#39;: 1}</td></tr></table>
+  </div>
+</section>
+<section class="card" id="DL003-05c96d24">
+  <div class="head"><span class="sev medium">medium</span><h3>Blocking in-memory sort</h3>
+    <span class="muted mono">DL003 · dl_s10.orders · shape 92b9272224b30213</span></div>
+  <p class="explain">The slow operation is blocking in-memory sort because the index does not return documents in the requested order, causing every execution to examine 21229 keys or documents on average. This occurs because the current index lacks an equality field for status and a descending sort on createdAt, which prevents MongoDB from using the index efficiently for ordering. The recommended change is to create an index { status: 1, createdAt: -1, total: 1 } on dl_s10.orders so that equality fields are placed first, followed by the sort, then the range, ensuring results are returned in the correct order without unnecessary memory scanning. <span class="muted src">(LLM, numbers checked)</span></p>
+  <div class="ev"><div><span class="muted">executions</span><span class="mono">300</span></div><div><span class="muted">p50_ms</span><span class="mono">9.63</span></div><div><span class="muted">p95_ms</span><span class="mono">15.38</span></div><div><span class="muted">total_ms</span><span class="mono">3065.6</span></div><div><span class="muted">share_of_query_time_pct</span><span class="mono">17.5</span></div><div><span class="muted">avg_docs_examined</span><span class="mono">20.0</span></div><div><span class="muted">avg_keys_examined</span><span class="mono">21229.4</span></div><div><span class="muted">avg_returned</span><span class="mono">20.0</span></div><div><span class="muted">docs_examined_per_returned</span><span class="mono">1.0</span></div><div><span class="muted">plan</span><span class="mono">IXSCAN { status: 1, total: 1, createdAt: -1 }</span></div><div><span class="muted">sort_stage_share_pct</span><span class="mono">100.0</span></div><div><span class="muted">spilled_to_disk</span><span class="mono">0</span></div></div>
+  <div class="rec">
+    <b>Create index { status: 1, createdAt: -1, total: 1 } on dl_s10.orders</b> <span class="muted mono">R-16dae7a4 · create_index</span>
+    <div class="muted">ESR order for equality on status; sort on createdAt desc; range on total: equality fields first, then the sort, then the range gives { status: 1, createdAt: -1, total: 1 }.</div>
+<div class="muted">Alternative: <code>{ status: 1, total: 1, createdAt: -1 }</code></div>      <div>Verification: <span class="verdict verified">verified</span>. <span class="muted">after { status: 1, createdAt: -1, total: 1 }: P95 changed by -91.2% with the whole 95% interval below zero.</span></div>
+      <div class="bars">
+        <span class="muted">before</span><div class="bar" style="width:100.0%"></div><span class="mono">10.087 ms</span>
+        <span class="muted">after</span><div class="bar after" style="width:8.8%"></div><span class="mono">0.884 ms</span>
+      </div>
+      <table><tr><th>shape</th><th class="n">P95 change</th><th class="n">95% CI</th><th class="n">docs examined</th><th>plan after</th></tr>
+      <tr><td class="mono">92b9272224b30213</td><td class="n">-91.2%</td><td class="n">-92.6% … -90.8%</td>
+      <td class="n">20 → 20</td><td class="mono">LIMIT &lt;- FETCH &lt;- IXSCAN {&#39;status&#39;: 1, &#39;createdAt&#39;: -1, &#39;total&#39;: 1}</td></tr></table>
+  </div>
+</section>
+<section class="card" id="DL002-1fbcae7c">
+  <div class="head"><span class="sev medium">medium</span><h3>Index examines far more than it returns</h3>
+    <span class="muted mono">DL002 · dl_s06.products · shape ca3c2688262d0593</span></div>
+  <p class="explain">The index used (IXSCAN { name: 1 }) examines 12 entries per document returned. <span class="muted src">(template)</span></p>
+  <div class="ev"><div><span class="muted">executions</span><span class="mono">300</span></div><div><span class="muted">p50_ms</span><span class="mono">8.92</span></div><div><span class="muted">p95_ms</span><span class="mono">16.11</span></div><div><span class="muted">total_ms</span><span class="mono">2909.6</span></div><div><span class="muted">share_of_query_time_pct</span><span class="mono">16.6</span></div><div><span class="muted">avg_docs_examined</span><span class="mono">1604.4</span></div><div><span class="muted">avg_keys_examined</span><span class="mono">20000.0</span></div><div><span class="muted">avg_returned</span><span class="mono">1604.4</span></div><div><span class="muted">docs_examined_per_returned</span><span class="mono">1.0</span></div><div><span class="muted">plan</span><span class="mono">IXSCAN { name: 1 }</span></div></div>
+</section>
+<section class="card" id="DL006-f36112d8">
+  <div class="head"><span class="sev medium">medium</span><h3>Unanchored regular expression</h3>
+    <span class="muted mono">DL006 · dl_s06.products · shape ca3c2688262d0593</span></div>
+  <p class="explain">The slow operation is a filter on the name field using an unanchored regular expression that examines 20,000 entries per execution. This pattern must examine every key or document because it does not anchor the search to start or end of the string. The recommended change is to rewrite the unanchored regex on name by anchoring the pattern with ^ for prefix searches or using a full-text search index instead of $regex for substring or word search. <span class="muted src">(LLM, numbers checked)</span></p>
+  <div class="ev"><div><span class="muted">field</span><span class="mono">name</span></div><div><span class="muted">regex_kind</span><span class="mono">unanchored</span></div><div><span class="muted">executions</span><span class="mono">300</span></div><div><span class="muted">p95_ms</span><span class="mono">16.11</span></div><div><span class="muted">share_of_query_time_pct</span><span class="mono">16.6</span></div><div><span class="muted">avg_examined</span><span class="mono">20000.0</span></div><div><span class="muted">plan</span><span class="mono">IXSCAN { name: 1 }</span></div></div>
+  <div class="rec">
+    <b>Rewrite the unanchored regex on name</b> <span class="muted mono">R-a82c391e · rewrite_query</span>
+    <div class="muted">An unanchored regex on name must examine every key or document. If users search by prefix, anchor the pattern with ^; for substring or word search, use a full-text search index instead of $regex.</div>
+      <div>Verification: <span class="verdict not_verifiable">not verifiable</span>. <span class="muted">Advisory recommendation (schema, query rewrite or shard key): not replayable.</span></div>
+  </div>
+</section>
+<section class="card" id="DL002-94da6333">
+  <div class="head"><span class="sev medium">medium</span><h3>Index examines far more than it returns</h3>
+    <span class="muted mono">DL002 · dl_s07.customers · shape 8cdc5c9c28cf7062</span></div>
+  <p class="explain">The slow query is IXSCAN { email: 1 } because it examines 20000 entries per document returned. This occurs because the index does not filter out documents that do not match the email field, causing unnecessary data scanning. The recommended change is none: no automatic fix is proposed for this finding. <span class="muted src">(LLM, numbers checked)</span></p>
+  <div class="ev"><div><span class="muted">executions</span><span class="mono">300</span></div><div><span class="muted">p50_ms</span><span class="mono">7.55</span></div><div><span class="muted">p95_ms</span><span class="mono">9.67</span></div><div><span class="muted">total_ms</span><span class="mono">2332.6</span></div><div><span class="muted">share_of_query_time_pct</span><span class="mono">13.3</span></div><div><span class="muted">avg_docs_examined</span><span class="mono">1.0</span></div><div><span class="muted">avg_keys_examined</span><span class="mono">20000.0</span></div><div><span class="muted">avg_returned</span><span class="mono">1.0</span></div><div><span class="muted">docs_examined_per_returned</span><span class="mono">1.0</span></div><div><span class="muted">plan</span><span class="mono">IXSCAN { email: 1 }</span></div></div>
+</section>
+<section class="card" id="DL006-291806c6">
+  <div class="head"><span class="sev medium">medium</span><h3>Case-insensitive regular expression</h3>
+    <span class="muted mono">DL006 · dl_s07.customers · shape 8cdc5c9c28cf7062</span></div>
+  <p class="explain">The slow operation is a case-insensitive regular expression filter on the email field that examines 20,000 entries per execution. This occurs because case-insensitive regex patterns cannot use index bounds for efficient scanning. The recommended change is to rewrite the case-insensitive regex on email by storing a lowercase copy of the email and querying it with an anchored, case-sensitive prefix. <span class="muted src">(LLM, numbers checked)</span></p>
+  <div class="ev"><div><span class="muted">field</span><span class="mono">email</span></div><div><span class="muted">regex_kind</span><span class="mono">case-insensitive</span></div><div><span class="muted">executions</span><span class="mono">300</span></div><div><span class="muted">p95_ms</span><span class="mono">9.67</span></div><div><span class="muted">share_of_query_time_pct</span><span class="mono">13.3</span></div><div><span class="muted">avg_examined</span><span class="mono">20000.0</span></div><div><span class="muted">plan</span><span class="mono">IXSCAN { email: 1 }</span></div></div>
+  <div class="rec">
+    <b>Rewrite the case-insensitive regex on email</b> <span class="muted mono">R-2a4ec527 · rewrite_query</span>
+    <div class="muted">Case-insensitive regex on email cannot use index bounds. Store a lowercase copy of email and query it with an anchored, case-sensitive prefix, or create an index with a case-insensitive collation and query with that collation.</div>
+      <div>Verification: <span class="verdict not_verifiable">not verifiable</span>. <span class="muted">Advisory recommendation (schema, query rewrite or shard key): not replayable.</span></div>
+  </div>
+</section>
+<section class="card" id="DL001-1ca45c83">
+  <div class="head"><span class="sev medium">medium</span><h3>Collection scan on a frequent query</h3>
+    <span class="muted mono">DL001 · dl_s05.customers · shape 6b5726fe8fc83189</span></div>
+  <p class="explain">The query shape reads every document of dl_s05.customers on average 150003 documents examined to return 3.0, which causes the plan to be COLLSCAN, IXSCAN { id: 1 }. This slow performance is caused by a collection scan that examines 50001 documents per returned result without using an index. The recommended change is none because no automatic fix is proposed for this finding. <span class="muted src">(LLM, numbers checked)</span></p>
+  <div class="ev"><div><span class="muted">executions</span><span class="mono">75</span></div><div><span class="muted">p50_ms</span><span class="mono">29.43</span></div><div><span class="muted">p95_ms</span><span class="mono">37.89</span></div><div><span class="muted">total_ms</span><span class="mono">2283.2</span></div><div><span class="muted">share_of_query_time_pct</span><span class="mono">13.0</span></div><div><span class="muted">avg_docs_examined</span><span class="mono">150003.0</span></div><div><span class="muted">avg_keys_examined</span><span class="mono">3.0</span></div><div><span class="muted">avg_returned</span><span class="mono">3.0</span></div><div><span class="muted">docs_examined_per_returned</span><span class="mono">50001.0</span></div><div><span class="muted">plan</span><span class="mono">COLLSCAN, IXSCAN { _id: 1 }</span></div></div>
+</section>
+<section class="card" id="DL007-0bfce176">
+  <div class="head"><span class="sev medium">medium</span><h3>$lookup without an index on the foreign field</h3>
+    <span class="muted mono">DL007 · dl_s05.customers · shape 6b5726fe8fc83189</span></div>
+  <p class="explain">The slow query scans dl_s05.orders because the customerId field lacks an index, causing every input document to be examined. This results in a total of 2283.2 milliseconds spent on scanning 150,003 documents instead of just 77. Creating an index { customerId: 1 } on dl_s05.orders turns each match from a collection scan into an index seek. <span class="muted src">(LLM, numbers checked)</span></p>
+  <div class="ev"><div><span class="muted">executions</span><span class="mono">75</span></div><div><span class="muted">p50_ms</span><span class="mono">29.43</span></div><div><span class="muted">p95_ms</span><span class="mono">37.89</span></div><div><span class="muted">total_ms</span><span class="mono">2283.2</span></div><div><span class="muted">share_of_query_time_pct</span><span class="mono">13.0</span></div><div><span class="muted">avg_docs_examined</span><span class="mono">150003.0</span></div><div><span class="muted">avg_keys_examined</span><span class="mono">3.0</span></div><div><span class="muted">avg_returned</span><span class="mono">3.0</span></div><div><span class="muted">docs_examined_per_returned</span><span class="mono">50001.0</span></div><div><span class="muted">plan</span><span class="mono">COLLSCAN, IXSCAN { _id: 1 }</span></div><div><span class="muted">foreign_collection</span><span class="mono">dl_s05.orders</span></div><div><span class="muted">foreign_collection_docs</span><span class="mono">50000</span></div></div>
+  <div class="rec">
+    <b>Create index { customerId: 1 } on dl_s05.orders</b> <span class="muted mono">R-d2cd5ba2 · create_index</span>
+    <div class="muted">$lookup matches customerId once per input document; an index turns each match from a collection scan into an index seek.</div>
+      <div>Verification: <span class="verdict verified">verified</span>. <span class="muted">after { customerId: 1 }: P95 changed by -95.6% with the whole 95% interval below zero.</span></div>
+      <div class="bars">
+        <span class="muted">before</span><div class="bar" style="width:100.0%"></div><span class="mono">27.326 ms</span>
+        <span class="muted">after</span><div class="bar after" style="width:4.4%"></div><span class="mono">1.196 ms</span>
+      </div>
+      <table><tr><th>shape</th><th class="n">P95 change</th><th class="n">95% CI</th><th class="n">docs examined</th><th>plan after</th></tr>
+      <tr><td class="mono">6b5726fe8fc83189</td><td class="n">-95.6%</td><td class="n">-96.9% … -95.3%</td>
+      <td class="n">150003 → 77</td><td class="mono">PROJECTION_DEFAULT &lt;- EQ_LOOKUP &lt;- FETCH &lt;- IXSCAN {&#39;customerId&#39;: 1} &lt;- PROJECTION_SIMPLE &lt;- FETCH &lt;- IXSCAN {&#39;_id&#39;: 1}</td></tr></table>
+  </div>
+</section>
+<section class="card" id="DL008-771f29b1">
+  <div class="head"><span class="sev medium">medium</span><h3>Unbounded array growth</h3>
+    <span class="muted mono">DL008 · dl_s04.posts</span></div>
+  <p class="explain">The comments array grows unbounded up to 3611 elements in sampled documents, which causes every update to rewrite a larger document and push data toward the 16 MB limit. This performance issue occurs because large arrays make write operations inefficient by increasing document size and memory pressure. The recommended change is to bound the comments array by moving elements to their own collection or keeping only the latest N elements in the parent while storing the rest in buckets of fixed size. <span class="muted src">(LLM, numbers checked)</span></p>
+  <div class="ev"><div><span class="muted">field</span><span class="mono">comments</span></div><div><span class="muted">array_len_p50</span><span class="mono">11.0</span></div><div><span class="muted">array_len_p95</span><span class="mono">20.0</span></div><div><span class="muted">array_len_max</span><span class="mono">3611</span></div><div><span class="muted">sampled_docs</span><span class="mono">200</span></div><div><span class="muted">avg_doc_bytes</span><span class="mono">7325</span></div></div>
+  <div class="rec">
+    <b>Bound the comments array</b> <span class="muted mono">R-5e055218 · schema_change</span>
+    <div class="muted">Move comments elements to their own collection referencing the parent, or keep only the latest N elements in the parent (subset pattern) and store the rest in buckets of fixed size (bucket pattern).</div>
+      <div>Verification: <span class="verdict not_verifiable">not verifiable</span>. <span class="muted">Advisory recommendation (schema, query rewrite or shard key): not replayable.</span></div>
+  </div>
+</section>
+<section class="card" id="DL009-cfb21ac1">
+  <div class="head"><span class="sev medium">medium</span><h3>Oversized documents</h3>
+    <span class="muted mono">DL009 · dl_s08.reports</span></div>
+  <p class="explain">The documents in the dl_s08.reports collection average 332.7 KB and every read loads all of them into the cache because fewer documents fit in memory. This causes performance issues since large documents are stored as a single unit rather than being split into smaller pieces. The recommended change is to split large documents by keeping frequently read fields in the main document and moving rarely read fields like blobs, history, or raw payloads to a separate collection using the subset pattern or GridFS for files. <span class="muted src">(LLM, numbers checked)</span></p>
+  <div class="ev"><div><span class="muted">avg_doc_kb</span><span class="mono">332.7</span></div><div><span class="muted">p95_doc_kb</span><span class="mono">360.8</span></div><div><span class="muted">max_doc_kb</span><span class="mono">364.0</span></div><div><span class="muted">collection_docs</span><span class="mono">150</span></div><div><span class="muted">collection_size_mb</span><span class="mono">48.7</span></div></div>
+  <div class="rec">
+    <b>Split large documents in dl_s08.reports</b> <span class="muted mono">R-bb777405 · schema_change</span>
+    <div class="muted">Keep the fields that queries read often in the main document and move large, rarely read fields (blobs, history, raw payloads) to a separate collection (subset pattern), or to GridFS for files.</div>
+      <div>Verification: <span class="verdict not_verifiable">not verifiable</span>. <span class="muted">Advisory recommendation (schema, query rewrite or shard key): not replayable.</span></div>
+  </div>
+</section>
+<section class="card" id="DL010-a1a51578">
+  <div class="head"><span class="sev low">low</span><h3>Monotonically increasing key (shard-key hot spot)</h3>
+    <span class="muted mono">DL010 · dl_s11.events</span></div>
+  <p class="explain">The slow operation is the range shard key on ts alone because all new documents land in the last chunk. This happens because inserts and ts values only increase, causing every write to go to one shard. The recommended change is to do not shard dl_s11.events on ts alone. <span class="muted src">(LLM, numbers checked)</span></p>
+  <div class="ev"><div><span class="muted">insert_share_pct</span><span class="mono">83.3</span></div><div><span class="muted">inserts_observed</span><span class="mono">600</span></div><div><span class="muted">monotonic_fields</span><span class="mono">ts, seq</span></div><div><span class="muted">collection_docs</span><span class="mono">600</span></div></div>
+  <div class="rec">
+    <b>Do not shard dl_s11.events on ts alone</b> <span class="muted mono">R-beaff2d2 · shard_key_advice</span>
+    <div class="muted">If dl_s11.events is sharded, use a hashed key on ts to spread inserts, or a compound key that starts with a high-cardinality field queries filter on (for example a tenant or device id) followed by ts.</div>
+      <div>Verification: <span class="verdict not_verifiable">not verifiable</span>. <span class="muted">Advisory recommendation (schema, query rewrite or shard key): not replayable.</span></div>
+  </div>
+</section>
+<section class="card" id="DL004-9db28cf0">
+  <div class="head"><span class="sev low">low</span><h3>Redundant prefix index</h3>
+    <span class="muted mono">DL004 · dl_s02.orders</span></div>
+  <p class="explain">The redundant index named status_1 is slow because it serves no purpose since its prefix matches a covering index that already handles the same queries. The recommended change is to hide this index on the collection dl_s02.orders so that the query planner ignores it while maintaining the underlying data structure. If you need to drop the index later, you can simply unhide it with one command without having to re-run any maintenance operations. <span class="muted src">(LLM, numbers checked)</span></p>
+  <div class="ev"><div><span class="muted">redundant_index</span><span class="mono">status_1</span></div><div><span class="muted">covering_index</span><span class="mono">status_1_createdAt_-1</span></div><div><span class="muted">redundant_index_accesses</span><span class="mono">0</span></div><div><span class="muted">collection_docs</span><span class="mono">50000</span></div><div><span class="muted">indexes_on_collection</span><span class="mono">3</span></div></div>
+  <div class="rec">
+    <b>Hide index status_1 on dl_s02.orders, then drop it if nothing regresses</b> <span class="muted mono">R-789463b9 · hide_index</span>
+    <div class="muted">status_1_createdAt_-1 starts with the same keys. Hiding keeps the index maintained but invisible to the query planner, so the change is reversible in one command (unhide) while you watch for regressions.</div>
+      <div>Verification: <span class="verdict verified">verified</span>. <span class="muted">No observed query uses status_1: with it hidden every affected query keeps the same winning plan and examines the same keys and documents.</span></div>
+      <div class="bars">
+        <span class="muted">before</span><div class="bar" style="width:59.4%"></div><span class="mono">0.717 ms</span>
+        <span class="muted">after</span><div class="bar after" style="width:100.0%"></div><span class="mono">1.208 ms</span>
+      </div>
+      <table><tr><th>shape</th><th class="n">P95 change</th><th class="n">95% CI</th><th class="n">docs examined</th><th>plan after</th></tr>
+      <tr><td class="mono">294dd3cc93a03014</td><td class="n">+68.5%</td><td class="n">-43.6% … +133.7%</td>
+      <td class="n">20 → 20</td><td class="mono">LIMIT &lt;- FETCH &lt;- IXSCAN {&#39;status&#39;: 1, &#39;createdAt&#39;: -1}</td></tr></table>
+  </div>
+</section>
+<section class="card" id="DL005-8f234139">
+  <div class="head"><span class="sev low">low</span><h3>Unused index</h3>
+    <span class="muted mono">DL005 · dl_s03.orders</span></div>
+  <p class="explain">The unused index couponCode_1 on collection dl_s03.orders is slow because it has not been used by any query since December 8, 2026, while 300 operations ran on this collection. The recommended change is to hide the index couponCode_1 on dl_s03.orders so that no observed query uses it. When you hide the index, every affected query keeps the same plan with the index hidden and examines the same keys and documents. <span class="muted src">(LLM, numbers checked)</span></p>
+  <div class="ev"><div><span class="muted">index</span><span class="mono">couponCode_1</span></div><div><span class="muted">accesses</span><span class="mono">0</span></div><div><span class="muted">accesses_since</span><span class="mono">2026-12-08T23:19:54.095000</span></div><div><span class="muted">observed_operations</span><span class="mono">300</span></div><div><span class="muted">collection_docs</span><span class="mono">50000</span></div></div>
+  <div class="rec">
+    <b>Hide index couponCode_1 on dl_s03.orders, then drop it if nothing regresses</b> <span class="muted mono">R-02fed71c · hide_index</span>
+    <div class="muted">No observed query uses it. Hiding keeps the index maintained but invisible to the query planner, so the change is reversible in one command (unhide) while you watch for regressions.</div>
+      <div>Verification: <span class="verdict verified">verified</span>. <span class="muted">No observed query uses couponCode_1: with it hidden every affected query keeps the same winning plan and examines the same keys and documents.</span></div>
+      <div class="bars">
+        <span class="muted">before</span><div class="bar" style="width:95.0%"></div><span class="mono">0.571 ms</span>
+        <span class="muted">after</span><div class="bar after" style="width:100.0%"></div><span class="mono">0.601 ms</span>
+      </div>
+      <table><tr><th>shape</th><th class="n">P95 change</th><th class="n">95% CI</th><th class="n">docs examined</th><th>plan after</th></tr>
+      <tr><td class="mono">224651c39ca4bb8a</td><td class="n">+5.2%</td><td class="n">-19.6% … +13.1%</td>
+      <td class="n">25 → 25</td><td class="mono">FETCH &lt;- IXSCAN {&#39;customerId&#39;: 1}</td></tr></table>
+  </div>
+</section>
+
+<h2>Top query shapes</h2>
+<table>
+<tr><th>shape</th><th>namespace</th><th>op</th><th class="n">count</th><th class="n">P50 ms</th><th class="n">P95 ms</th><th class="n">share of time</th><th class="n">docs / returned</th><th>plan</th></tr>
+<tr><td class="mono">c64eda6c6c447b1b</td><td>dl_s09.orders</td><td>find</td><td class="n">300</td>
+<td class="n">12.811</td><td class="n">17.757</td><td class="n">19.1%</td>
+<td class="n">255.2</td><td class="mono">IXSCAN { status: 1 }</td></tr>
+<tr><td class="mono">77491eec4bd11986</td><td>dl_s01.orders</td><td>find</td><td class="n">300</td>
+<td class="n">10.231</td><td class="n">17.244</td><td class="n">18.8%</td>
+<td class="n">1991.5</td><td class="mono">COLLSCAN</td></tr>
+<tr><td class="mono">92b9272224b30213</td><td>dl_s10.orders</td><td>find</td><td class="n">300</td>
+<td class="n">9.626</td><td class="n">15.382</td><td class="n">17.5%</td>
+<td class="n">1.0</td><td class="mono">IXSCAN { status: 1, total: 1, createdAt: -1 }</td></tr>
+<tr><td class="mono">ca3c2688262d0593</td><td>dl_s06.products</td><td>find</td><td class="n">300</td>
+<td class="n">8.923</td><td class="n">16.11</td><td class="n">16.6%</td>
+<td class="n">1.0</td><td class="mono">IXSCAN { name: 1 }</td></tr>
+<tr><td class="mono">8cdc5c9c28cf7062</td><td>dl_s07.customers</td><td>find</td><td class="n">300</td>
+<td class="n">7.551</td><td class="n">9.669</td><td class="n">13.3%</td>
+<td class="n">1.0</td><td class="mono">IXSCAN { email: 1 }</td></tr>
+<tr><td class="mono">6b5726fe8fc83189</td><td>dl_s05.customers</td><td>aggregate</td><td class="n">75</td>
+<td class="n">29.432</td><td class="n">37.887</td><td class="n">13.0%</td>
+<td class="n">50001.0</td><td class="mono">COLLSCAN, IXSCAN { _id: 1 }</td></tr>
+<tr><td class="mono">c7093ae48b6e65e9</td><td>dl_s13.products</td><td>aggregate</td><td class="n">39</td>
+<td class="n">1.445</td><td class="n">1.914</td><td class="n">0.3%</td>
+<td class="n">125.5</td><td class="mono">IXSCAN { category: 1, price: 1 }</td></tr>
+<tr><td class="mono">224651c39ca4bb8a</td><td>dl_s03.orders</td><td>find</td><td class="n">300</td>
+<td class="n">0.16</td><td class="n">0.26</td><td class="n">0.3%</td>
+<td class="n">1.0</td><td class="mono">IXSCAN { customerId: 1 }</td></tr>
+<tr><td class="mono">294dd3cc93a03014</td><td>dl_s02.orders</td><td>find</td><td class="n">300</td>
+<td class="n">0.115</td><td class="n">0.161</td><td class="n">0.2%</td>
+<td class="n">1.0</td><td class="mono">IXSCAN { status: 1, createdAt: -1 }</td></tr>
+<tr><td class="mono">bc31d481f9fcd699</td><td>dl_s04.posts</td><td>update</td><td class="n">164</td>
+<td class="n">0.117</td><td class="n">0.667</td><td class="n">0.2%</td>
+<td class="n">1.0</td><td class="mono">EXPRESS_IXSCAN { _id: 1 },EXPRESS_UPDATE</td></tr>
+<tr><td class="mono">2bc54508bacb966a</td><td>dl_s12.orders</td><td>find</td><td class="n">211</td>
+<td class="n">0.14</td><td class="n">0.202</td><td class="n">0.2%</td>
+<td class="n">1.0</td><td class="mono">IXSCAN { customerId: 1, createdAt: -1 }</td></tr>
+<tr><td class="mono">60a7c02eac14e947</td><td>dl_s13.products</td><td>find</td><td class="n">97</td>
+<td class="n">0.155</td><td class="n">0.238</td><td class="n">0.1%</td>
+<td class="n">1.0</td><td class="mono">IXSCAN { category: 1, price: 1 }</td></tr>
+<tr><td class="mono">b56c1b86ffce42f0</td><td>dl_s08.reports</td><td>find</td><td class="n">150</td>
+<td class="n">0.086</td><td class="n">0.143</td><td class="n">0.1%</td>
+<td class="n">1.0</td><td class="mono">IXSCAN { customerId: 1 }</td></tr>
+<tr><td class="mono">2f0b1ba474c70fd8</td><td>dl_s11.events</td><td>find</td><td class="n">120</td>
+<td class="n">0.101</td><td class="n">0.151</td><td class="n">0.1%</td>
+<td class="n">1.0</td><td class="mono">IXSCAN { deviceId: 1, ts: -1 }</td></tr>
+<tr><td class="mono">3fa231d83dc0690c</td><td>dl_s13.products</td><td>find</td><td class="n">164</td>
+<td class="n">0.066</td><td class="n">0.104</td><td class="n">0.1%</td>
+<td class="n">1.0</td><td class="mono">EXPRESS_IXSCAN { sku: 1 }</td></tr>
+</table>
+
+<footer class="muted">Generated by DeployLens 1.0.0. The target was only read; every index change was measured on a shadow copy.
+Verification: 5 interleaved rounds, bootstrap 95% CI on P95.</footer>
+</main></body></html>
