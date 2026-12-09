@@ -34,10 +34,14 @@ jobs:
         with:
           name: dist
           path: dist/
-      - name: Create the release from docs/releases/<tag>.md
+      - name: Create the release from docs/releases/<tag>.md, or attach to it if it exists
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "${GITHUB_REF_NAME}" dist/* \
-            --title "DeployLens ${GITHUB_REF_NAME#v}" \
-            --notes-file "docs/releases/${GITHUB_REF_NAME}.md"
+          if gh release view "${GITHUB_REF_NAME}" >/dev/null 2>&1; then
+            gh release upload "${GITHUB_REF_NAME}" dist/* --clobber
+          else
+            gh release create "${GITHUB_REF_NAME}" dist/* \
+              --title "DeployLens ${GITHUB_REF_NAME#v}" \
+              --notes-file "docs/releases/${GITHUB_REF_NAME}.md"
+          fi
