@@ -12,7 +12,7 @@ on:
         default: qwen3.5:2b
 
 permissions:
-  contents: read
+  contents: write  # pushes the results to the llm-results branch
 
 jobs:
   llm:
@@ -29,6 +29,10 @@ jobs:
           for i in $(seq 1 30); do curl -s localhost:11434/api/version && break; sleep 1; done
           ollama pull "${{ inputs.model }}"
           nproc; free -h
+          ollama show "${{ inputs.model }}" | head -30
+          curl -s localhost:11434/v1/chat/completions -d '{"model": "${{ inputs.model }}",
+            "reasoning_effort": "none", "messages": [{"role": "user", "content": "Say OK."}]}'
+          echo
       - name: LLM baseline from saved packs
         run: |
           tar xzf eval/baseline_packs.tgz -C eval/results
@@ -41,6 +45,20 @@ jobs:
             --scan tests/fixtures/results/scan.json \
             --verification tests/fixtures/results/verification.json \
             --out deploylens-out/report-llm.html 2>&1 | tee deploylens-out/report-llm.log
+      - name: Push results to the llm-results branch
+        if: always()
+        run: |
+          mkdir -p llm-out
+          cp eval/results/results.json eval/results/results.md llm-out/ 2>/dev/null || true
+          cp deploylens-out/report-llm.html deploylens-out/report-llm.log llm-out/ 2>/dev/null || true
+          tail -200 ollama.log > llm-out/ollama-tail.log || true
+          git config user.name "Andrés Rubio Ramos"
+          git config user.email "126770515+Andros5@users.noreply.github.com"
+          git checkout --orphan llm-results
+          git rm -rq --cached .
+          git add -f llm-out
+          git commit -qm "LLM results from run ${{ github.run_id }}"
+          git push -f origin llm-results
       - uses: actions/upload-artifact@v4
         if: always()
         with:

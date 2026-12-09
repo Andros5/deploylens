@@ -87,7 +87,12 @@ class OpenAICompatibleClient:
             body.pop("reasoning_effort")
             self.reasoning_effort = None
             response = self._http.post(url, json=body)
-        response.raise_for_status()
+        if response.is_error:
+            raise httpx.HTTPStatusError(
+                f"{response.status_code} from {url}: {response.text[:300]}",
+                request=response.request,
+                response=response,
+            )
         content = response.json()["choices"][0]["message"]["content"]
         return str(content or "")
 
