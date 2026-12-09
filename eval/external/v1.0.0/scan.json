@@ -1,0 +1,2553 @@
+{
+ "schema_version": 1,
+ "tool_version": "1.0.0",
+ "analyzed_at": "2026-12-09T21:49:56.730775Z",
+ "server": {
+  "version": "9.0.9",
+  "topology": "replica_set",
+  "host": "mongo1:27017",
+  "wt_cache_max_bytes": 268435456,
+  "wt_cache_used_bytes": 203292494,
+  "wt_cache_dirty_bytes": 4497454,
+  "profiler_levels": {
+   "sample_mflix": 0,
+   "sample_airbnb": 0,
+   "sample_restaurants": 0
+  }
+ },
+ "shapes": [
+  {
+   "shape": {
+    "shape_id": "531a4673884dc34d",
+    "ns": "sample_mflix.movies",
+    "command_name": "aggregate",
+    "filter": {},
+    "sort": [],
+    "projection": [],
+    "pipeline": [
+     {
+      "$lookup": {
+       "as": "related_comments",
+       "foreignField": "movie_id",
+       "from": "comments",
+       "localField": "_id"
+      }
+     },
+     {
+      "$addFields": {
+       "comment_count": {
+        "$size": "$related_comments"
+       }
+      }
+     },
+     {
+      "$match": {
+       "comment_count": {
+        "$gt": "?num"
+       }
+      }
+     },
+     {
+      "$limit": "?num"
+     }
+    ],
+    "server_hashes": [
+     "803057685D851271ED2EF507934225A0AD56E35D1CAA1CB397A1F158A864A525"
+    ]
+   },
+   "count": 16,
+   "p50_ms": 7597.993,
+   "p95_ms": 9890.499,
+   "max_ms": 9890.499,
+   "total_ms": 126354.901,
+   "keys_examined": 0,
+   "docs_examined": 652516768,
+   "n_returned": 80,
+   "plans": {
+    "COLLSCAN, COLLSCAN": 16
+   },
+   "sort_stage_count": 0,
+   "used_disk_count": 0,
+   "samples": []
+  },
+  {
+   "shape": {
+    "shape_id": "25272e3f15c138f5",
+    "ns": "sample_mflix.movies",
+    "command_name": "find",
+    "filter": {},
+    "sort": [
+     [
+      "tomatoes.viewer.numReviews",
+      -1
+     ]
+    ],
+    "projection": [],
+    "pipeline": null,
+    "server_hashes": [
+     "6E77F9DDA28A9D5F6F66B5330189AEA46ED3B505185120EE535E42194B4EA1DB"
+    ]
+   },
+   "count": 475,
+   "p50_ms": 11.164,
+   "p95_ms": 14.655,
+   "max_ms": 34.478,
+   "total_ms": 5464.611,
+   "keys_examined": 0,
+   "docs_examined": 10140775,
+   "n_returned": 9500,
+   "plans": {
+    "COLLSCAN": 475
+   },
+   "sort_stage_count": 475,
+   "used_disk_count": 0,
+   "samples": []
+  },
+  {
+   "shape": {
+    "shape_id": "4e79b6008c08e879",
+    "ns": "sample_mflix.movies",
+    "command_name": "aggregate",
+    "filter": {},
+    "sort": [],
+    "projection": [],
+    "pipeline": [
+     {
+      "$match": {
+       "_id": "?oid"
+      }
+     },
+     {
+      "$lookup": {
+       "as": "comments",
+       "from": "comments",
+       "pipeline": [
+        {
+         "$match": {
+          "$expr": {
+           "$eq": [
+            "$movie_id",
+            "$$id"
+           ]
+          }
+         }
+        },
+        {
+         "$sort": {
+          "date": -1
+         }
+        }
+       ]
+      }
+     }
+    ],
+    "server_hashes": [
+     "20C6F2C31A04B7E0AAD2FC1A9C73F1F0D1EB41A35D318A1D152D70FB83B83FBB"
+    ]
+   },
+   "count": 317,
+   "p50_ms": 12.577,
+   "p95_ms": 20.102,
+   "max_ms": 26.149,
+   "total_ms": 4590.68,
+   "keys_examined": 317,
+   "docs_examined": 13031091,
+   "n_returned": 317,
+   "plans": {
+    "EXPRESS_IXSCAN { _id: 1 }": 317
+   },
+   "sort_stage_count": 317,
+   "used_disk_count": 0,
+   "samples": []
+  },
+  {
+   "shape": {
+    "shape_id": "d92e930f9a42d5ae",
+    "ns": "sample_mflix.movies",
+    "command_name": "find",
+    "filter": {
+     "cast": {
+      "$in": [
+       "?str"
+      ]
+     }
+    },
+    "sort": [
+     [
+      "tomatoes.viewer.numReviews",
+      -1
+     ]
+    ],
+    "projection": [],
+    "pipeline": null,
+    "server_hashes": [
+     "132BDB59A630D2D312358DAB30844C682A3554C738DB6B8482BAF430A21534C8"
+    ]
+   },
+   "count": 237,
+   "p50_ms": 11.135,
+   "p95_ms": 15.637,
+   "max_ms": 21.136,
+   "total_ms": 2694.222,
+   "keys_examined": 0,
+   "docs_examined": 5059713,
+   "n_returned": 515,
+   "plans": {
+    "COLLSCAN": 237
+   },
+   "sort_stage_count": 237,
+   "used_disk_count": 0,
+   "samples": []
+  },
+  {
+   "shape": {
+    "shape_id": "a2af2104a28220b1",
+    "ns": "sample_mflix.movies",
+    "command_name": "find",
+    "filter": {
+     "genres": {
+      "$in": [
+       "?str"
+      ]
+     }
+    },
+    "sort": [
+     [
+      "tomatoes.viewer.numReviews",
+      -1
+     ]
+    ],
+    "projection": [],
+    "pipeline": null,
+    "server_hashes": [
+     "DB5FB22BA01B76BA750B557C18BACDCCA394AF222CF767E22B3F9F66C522C745"
+    ]
+   },
+   "count": 237,
+   "p50_ms": 10.416,
+   "p95_ms": 14.803,
+   "max_ms": 17.52,
+   "total_ms": 2530.569,
+   "keys_examined": 0,
+   "docs_examined": 5059713,
+   "n_returned": 4550,
+   "plans": {
+    "COLLSCAN": 237
+   },
+   "sort_stage_count": 237,
+   "used_disk_count": 0,
+   "samples": []
+  },
+  {
+   "shape": {
+    "shape_id": "d71c7b1489d162ac",
+    "ns": "sample_airbnb.listingsAndReviews",
+    "command_name": "find",
+    "filter": {
+     "bathrooms": {
+      "$gte": "?num"
+     },
+     "bedrooms": {
+      "$gte": "?num"
+     }
+    },
+    "sort": [
+     [
+      "last_review",
+      -1
+     ]
+    ],
+    "projection": [],
+    "pipeline": null,
+    "server_hashes": [
+     "516E112B827072F9D55C6794D068D696286298068CE2851649338B2CFABC0C88"
+    ]
+   },
+   "count": 119,
+   "p50_ms": 9.425,
+   "p95_ms": 13.271,
+   "max_ms": 26.695,
+   "total_ms": 1185.919,
+   "keys_examined": 0,
+   "docs_examined": 661045,
+   "n_returned": 595,
+   "plans": {
+    "COLLSCAN": 119
+   },
+   "sort_stage_count": 119,
+   "used_disk_count": 0,
+   "samples": []
+  },
+  {
+   "shape": {
+    "shape_id": "619e23f6c82861c1",
+    "ns": "sample_mflix.movies",
+    "command_name": "find",
+    "filter": {
+     "title": "?str"
+    },
+    "sort": [
+     [
+      "imdb.rating",
+      -1
+     ]
+    ],
+    "projection": [
+     "_id",
+     "imdb",
+     "title"
+    ],
+    "pipeline": null,
+    "server_hashes": [
+     "6501005F64BF32DED183783B220300CA5FEF40DDD61DBFCD5C3556F67C2F0FA8"
+    ]
+   },
+   "count": 119,
+   "p50_ms": 10.097,
+   "p95_ms": 12.926,
+   "max_ms": 14.125,
+   "total_ms": 1175.96,
+   "keys_examined": 0,
+   "docs_examined": 2540531,
+   "n_returned": 119,
+   "plans": {
+    "COLLSCAN": 119
+   },
+   "sort_stage_count": 119,
+   "used_disk_count": 0,
+   "samples": []
+  },
+  {
+   "shape": {
+    "shape_id": "4caa64082937cafe",
+    "ns": "sample_mflix.movies",
+    "command_name": "aggregate",
+    "filter": {},
+    "sort": [],
+    "projection": [],
+    "pipeline": [
+     {
+      "$lookup": {
+       "as": "related_comments",
+       "foreignField": "movie_id",
+       "from": "comments",
+       "localField": "_id"
+      }
+     },
+     {
+      "$limit": "?num"
+     }
+    ],
+    "server_hashes": [
+     "DD89D622F7CB43028BAA0DD59B8C17BD8AF45FFA72A8C875A6E8B1A345D95C6C"
+    ]
+   },
+   "count": 24,
+   "p50_ms": 36.802,
+   "p95_ms": 63.441,
+   "max_ms": 63.489,
+   "total_ms": 1028.031,
+   "keys_examined": 0,
+   "docs_examined": 4933165,
+   "n_returned": 120,
+   "plans": {
+    "COLLSCAN, COLLSCAN": 24
+   },
+   "sort_stage_count": 0,
+   "used_disk_count": 0,
+   "samples": []
+  },
+  {
+   "shape": {
+    "shape_id": "f1e2c7804a9722af",
+    "ns": "sample_mflix.movies",
+    "command_name": "aggregate",
+    "filter": {},
+    "sort": [],
+    "projection": [],
+    "pipeline": [
+     {
+      "$match": {
+       "cast": {
+        "$in": [
+         "?str"
+        ]
+       }
+      }
+     },
+     {
+      "$sort": {
+       "tomatoes.viewer.numReviews": -1
+      }
+     },
+     {
+      "$skip": "?num"
+     },
+     {
+      "$limit": "?num"
+     },
+     {
+      "$facet": {
+       "movies": [
+        {
+         "$addFields": {
+          "title": "$title"
+         }
+        }
+       ],
+       "rating": [
+        {
+         "$bucket": {
+          "boundaries": [
+           "?num",
+           "?num",
+           "?num",
+           "?num",
+           "?num"
+          ],
+          "default": "?str",
+          "groupBy": "$metacritic",
+          "output": {
+           "count": {
+            "$sum": "?num"
+           }
+          }
+         }
+        }
+       ],
+       "runtime": [
+        {
+         "$bucket": {
+          "boundaries": [
+           "?num",
+           "?num",
+           "?num",
+           "?num",
+           "?num"
+          ],
+          "default": "?str",
+          "groupBy": "$runtime",
+          "output": {
+           "count": {
+            "$sum": "?num"
+           }
+          }
+         }
+        }
+       ]
+      }
+     }
+    ],
+    "server_hashes": [
+     "B5A284B9761558272AC8D3A34E183B265B33BC935E3425671932F0FA774BBC75"
+    ]
+   },
+   "count": 79,
+   "p50_ms": 11.495,
+   "p95_ms": 15.29,
+   "max_ms": 20.702,
+   "total_ms": 917.984,
+   "keys_examined": 0,
+   "docs_examined": 1686571,
+   "n_returned": 79,
+   "plans": {
+    "COLLSCAN": 79
+   },
+   "sort_stage_count": 79,
+   "used_disk_count": 0,
+   "samples": []
+  },
+  {
+   "shape": {
+    "shape_id": "442ad32a7637ba6e",
+    "ns": "sample_airbnb.listingsAndReviews",
+    "command_name": "aggregate",
+    "filter": {},
+    "sort": [],
+    "projection": [],
+    "pipeline": [
+     {
+      "$match": {
+       "address.country": "?str",
+       "address.market": "?str",
+       "address.suburb": {
+        "$exists": "?num",
+        "$ne": "?str"
+       },
+       "bedrooms": "?num",
+       "room_type": "?str"
+      }
+     },
+     {
+      "$group": {
+       "_id": "$address.suburb",
+       "averagePrice": {
+        "$avg": "$price"
+       }
+      }
+     },
+     {
+      "$sort": {
+       "averagePrice": 1
+      }
+     },
+     {
+      "$limit": "?num"
+     }
+    ],
+    "server_hashes": [
+     "5E21EEECBB1F3276364476FF8855DBA965B30B766A1A9F4097D080E8C1241E91"
+    ]
+   },
+   "count": 63,
+   "p50_ms": 13.121,
+   "p95_ms": 17.304,
+   "max_ms": 18.66,
+   "total_ms": 856.744,
+   "keys_examined": 0,
+   "docs_examined": 349965,
+   "n_returned": 362,
+   "plans": {
+    "COLLSCAN": 63
+   },
+   "sort_stage_count": 63,
+   "used_disk_count": 0,
+   "samples": []
+  },
+  {
+   "shape": {
+    "shape_id": "a10fb398569997dd",
+    "ns": "sample_mflix.movies",
+    "command_name": "aggregate",
+    "filter": {},
+    "sort": [],
+    "projection": [],
+    "pipeline": [
+     {
+      "$unwind": "$genres"
+     },
+     {
+      "$group": {
+       "_id": "?null",
+       "genres": {
+        "$addToSet": "$genres"
+       }
+      }
+     }
+    ],
+    "server_hashes": [
+     "09FC800F6FEA04C3309E0DFD4004BCE096DF1852564C1DFFE3B40BD59EA24005"
+    ]
+   },
+   "count": 40,
+   "p50_ms": 19.25,
+   "p95_ms": 28.313,
+   "max_ms": 36.854,
+   "total_ms": 821.4399999999999,
+   "keys_examined": 0,
+   "docs_examined": 853960,
+   "n_returned": 40,
+   "plans": {
+    "COLLSCAN": 40
+   },
+   "sort_stage_count": 0,
+   "used_disk_count": 0,
+   "samples": []
+  },
+  {
+   "shape": {
+    "shape_id": "df65613353dba18b",
+    "ns": "sample_mflix.movies",
+    "command_name": "aggregate",
+    "filter": {},
+    "sort": [],
+    "projection": [],
+    "pipeline": [
+     {
+      "$match": {}
+     },
+     {
+      "$group": {
+       "_id": "?num",
+       "n": {
+        "$sum": "?num"
+       }
+      }
+     }
+    ],
+    "server_hashes": [
+     "31F2852C60C0866C9C91CE2A38147E1BB64492DE5522C956374521E3DB40A106"
+    ]
+   },
+   "count": 119,
+   "p50_ms": 6.603,
+   "p95_ms": 9.758,
+   "max_ms": 11.766,
+   "total_ms": 784.128,
+   "keys_examined": 0,
+   "docs_examined": 2540531,
+   "n_returned": 119,
+   "plans": {
+    "COLLSCAN": 119
+   },
+   "sort_stage_count": 0,
+   "used_disk_count": 0,
+   "samples": []
+  },
+  {
+   "shape": {
+    "shape_id": "ffe565d399f16958",
+    "ns": "sample_mflix.movies",
+    "command_name": "aggregate",
+    "filter": {},
+    "sort": [],
+    "projection": [],
+    "pipeline": [
+     {
+      "$match": {
+       "cast": {
+        "$in": [
+         "?str"
+        ]
+       }
+      }
+     },
+     {
+      "$group": {
+       "_id": "?num",
+       "n": {
+        "$sum": "?num"
+       }
+      }
+     }
+    ],
+    "server_hashes": [
+     "913509ED469926255C07B0B810228FFE093EC2031F611C487FB73B8FC9F30E80"
+    ]
+   },
+   "count": 63,
+   "p50_ms": 11.023,
+   "p95_ms": 15.134,
+   "max_ms": 15.428,
+   "total_ms": 697.543,
+   "keys_examined": 0,
+   "docs_examined": 1344987,
+   "n_returned": 63,
+   "plans": {
+    "COLLSCAN": 63
+   },
+   "sort_stage_count": 0,
+   "used_disk_count": 0,
+   "samples": []
+  },
+  {
+   "shape": {
+    "shape_id": "0ec7593ad8216a42",
+    "ns": "sample_mflix.movies",
+    "command_name": "aggregate",
+    "filter": {},
+    "sort": [],
+    "projection": [],
+    "pipeline": [
+     {
+      "$match": {
+       "genres": {
+        "$in": [
+         "?str"
+        ]
+       }
+      }
+     },
+     {
+      "$group": {
+       "_id": "?num",
+       "n": {
+        "$sum": "?num"
+       }
+      }
+     }
+    ],
+    "server_hashes": [
+     "25367D8E4F42C7FAAEE0A4040E2B4A6E6363F8478C60E954C0A29B7563D2EAFD"
+    ]
+   },
+   "count": 63,
+   "p50_ms": 10.35,
+   "p95_ms": 14.449,
+   "max_ms": 15.879,
+   "total_ms": 667.743,
+   "keys_examined": 0,
+   "docs_examined": 1344987,
+   "n_returned": 63,
+   "plans": {
+    "COLLSCAN": 63
+   },
+   "sort_stage_count": 0,
+   "used_disk_count": 0,
+   "samples": []
+  },
+  {
+   "shape": {
+    "shape_id": "6abe0d7a3d978c04",
+    "ns": "sample_restaurants.restaurants",
+    "command_name": "find",
+    "filter": {
+     "cuisine": "?str"
+    },
+    "sort": [],
+    "projection": [],
+    "pipeline": null,
+    "server_hashes": [
+     "5179A598CEB45F8487D21A6AE093D46C7534009CF73BE424582E68FA2BEEC7AD",
+     "D4045B0828E0560E5AE12526462ECC956CEA2EA83FB1871045185188FAD9DA3E"
+    ]
+   },
+   "count": 158,
+   "p50_ms": 4.633,
+   "p95_ms": 8.465,
+   "max_ms": 14.132000000000001,
+   "total_ms": 557.454,
+   "keys_examined": 0,
+   "docs_examined": 2179324,
+   "n_returned": 13344,
+   "plans": {
+    "COLLSCAN": 158
+   },
+   "sort_stage_count": 0,
+   "used_disk_count": 0,
+   "samples": []
+  },
+  {
+   "shape": {
+    "shape_id": "74926add2e9610eb",
+    "ns": "sample_mflix.movies",
+    "command_name": "aggregate",
+    "filter": {},
+    "sort": [],
+    "projection": [],
+    "pipeline": [
+     {
+      "$project": {
+       "_id": 0,
+       "genres": 1,
+       "imdb": 1,
+       "title": 1
+      }
+     },
+     {
+      "$unwind": "$genres"
+     },
+     {
+      "$group": {
+       "_id": "$genres",
+       "averageGenreRating": {
+        "$avg": "$imdb.rating"
+       }
+      }
+     },
+     {
+      "$sort": {
+       "averageGenreRating": -1
+      }
+     }
+    ],
+    "server_hashes": [
+     "DB97AB2A064C0F1BF9AC1642BD2734E207161945C60EBC8CBD6AD8ECCE9E9A39"
+    ]
+   },
+   "count": 16,
+   "p50_ms": 23.976,
+   "p95_ms": 37.026,
+   "max_ms": 37.026,
+   "total_ms": 423.177,
+   "keys_examined": 0,
+   "docs_examined": 341584,
+   "n_returned": 400,
+   "plans": {
+    "COLLSCAN": 16
+   },
+   "sort_stage_count": 16,
+   "used_disk_count": 0,
+   "samples": []
+  },
+  {
+   "shape": {
+    "shape_id": "27bf62fad7238970",
+    "ns": "sample_mflix.movies",
+    "command_name": "find",
+    "filter": {
+     "runtime": {
+      "$lt": "?num"
+     }
+    },
+    "sort": [
+     [
+      "title",
+      1
+     ]
+    ],
+    "projection": [
+     "_id",
+     "imdb",
+     "title"
+    ],
+    "pipeline": null,
+    "server_hashes": [
+     "582894DA6D8CFF8D7F95B683FD60F02E9DAE370C4E0F590D13AFD54499F3A936"
+    ]
+   },
+   "count": 40,
+   "p50_ms": 9.751000000000001,
+   "p95_ms": 14.661999999999999,
+   "max_ms": 17.181,
+   "total_ms": 412.177,
+   "keys_examined": 0,
+   "docs_examined": 853960,
+   "n_returned": 9290,
+   "plans": {
+    "COLLSCAN": 40
+   },
+   "sort_stage_count": 40,
+   "used_disk_count": 0,
+   "samples": []
+  },
+  {
+   "shape": {
+    "shape_id": "7d3d6fb9e5d66962",
+    "ns": "sample_mflix.movies",
+    "command_name": "aggregate",
+    "filter": {},
+    "sort": [],
+    "projection": [],
+    "pipeline": [
+     {
+      "$match": {
+       "title": "?str"
+      }
+     },
+     {
+      "$sort": {
+       "year": -1
+      }
+     },
+     {
+      "$limit": "?num"
+     }
+    ],
+    "server_hashes": [
+     "08B4F46E9D326E150269F9720162A52F58EB3884442CB8AFE48E87C5F84912BC"
+    ]
+   },
+   "count": 40,
+   "p50_ms": 9.634,
+   "p95_ms": 12.464,
+   "max_ms": 15.507,
+   "total_ms": 383.514,
+   "keys_examined": 0,
+   "docs_examined": 853960,
+   "n_returned": 40,
+   "plans": {
+    "COLLSCAN": 40
+   },
+   "sort_stage_count": 40,
+   "used_disk_count": 0,
+   "samples": []
+  },
+  {
+   "shape": {
+    "shape_id": "740b9cc34b48881b",
+    "ns": "sample_mflix.movies",
+    "command_name": "aggregate",
+    "filter": {},
+    "sort": [],
+    "projection": [],
+    "pipeline": [
+     {
+      "$match": {
+       "year": {
+        "$type": "?str"
+       }
+      }
+     },
+     {
+      "$group": {
+       "_id": "$year",
+       "movie_count": {
+        "$sum": "?num"
+       }
+      }
+     },
+     {
+      "$sort": {
+       "_id": 1
+      }
+     }
+    ],
+    "server_hashes": [
+     "0E3DE57A0A9296F2731F3B91B5ACE9DA7CB7395141460922AE8EC8230927D528"
+    ]
+   },
+   "count": 16,
+   "p50_ms": 13.327,
+   "p95_ms": 24.522000000000002,
+   "max_ms": 24.522000000000002,
+   "total_ms": 216.844,
+   "keys_examined": 0,
+   "docs_examined": 384282,
+   "n_returned": 1944,
+   "plans": {
+    "COLLSCAN": 16
+   },
+   "sort_stage_count": 16,
+   "used_disk_count": 0,
+   "samples": []
+  },
+  {
+   "shape": {
+    "shape_id": "1f7909526629d498",
+    "ns": "sample_mflix.comments",
+    "command_name": "aggregate",
+    "filter": {},
+    "sort": [],
+    "projection": [],
+    "pipeline": [
+     {
+      "$group": {
+       "_id": "$email",
+       "count": {
+        "$sum": "?num"
+       }
+      }
+     },
+     {
+      "$sort": {
+       "count": -1
+      }
+     },
+     {
+      "$limit": "?num"
+     }
+    ],
+    "server_hashes": [
+     "6F21BCDAEFCFE3EE4EDF0A47F783A8049AC6017185C0167554E468230419C119"
+    ]
+   },
+   "count": 16,
+   "p50_ms": 8.796,
+   "p95_ms": 18.67,
+   "max_ms": 18.67,
+   "total_ms": 177.686,
+   "keys_examined": 0,
+   "docs_examined": 657708,
+   "n_returned": 320,
+   "plans": {
+    "COLLSCAN": 16
+   },
+   "sort_stage_count": 16,
+   "used_disk_count": 0,
+   "samples": []
+  },
+  {
+   "shape": {
+    "shape_id": "d445949b22092393",
+    "ns": "sample_mflix.movies",
+    "command_name": "find",
+    "filter": {
+     "$text": {
+      "$search": "?str"
+     }
+    },
+    "sort": [
+     [
+      "score",
+      1
+     ]
+    ],
+    "projection": [
+     "score"
+    ],
+    "pipeline": null,
+    "server_hashes": [
+     "EA61D23833DBE3753F690F766EF3A49A80F7FD0C53DD134C4C411BF31070C266"
+    ]
+   },
+   "count": 158,
+   "p50_ms": 0.603,
+   "p95_ms": 3.023,
+   "max_ms": 23.829,
+   "total_ms": 174.413,
+   "keys_examined": 16374,
+   "docs_examined": 16374,
+   "n_returned": 1626,
+   "plans": {
+    "IXSCAN { _fts: \"text\", _ftsx: 1 }": 158
+   },
+   "sort_stage_count": 158,
+   "used_disk_count": 0,
+   "samples": []
+  },
+  {
+   "shape": {
+    "shape_id": "580d27f2652450f6",
+    "ns": "sample_airbnb.listingsAndReviews",
+    "command_name": "find",
+    "filter": {
+     "name": "?str"
+    },
+    "sort": [],
+    "projection": [],
+    "pipeline": null,
+    "server_hashes": [
+     "8CFED77621E049D9E297786A4FE8AD527E160D9289C4D05611F3D41AC9487137"
+    ]
+   },
+   "count": 158,
+   "p50_ms": 0.136,
+   "p95_ms": 0.272,
+   "max_ms": 0.427,
+   "total_ms": 23.817,
+   "keys_examined": 158,
+   "docs_examined": 158,
+   "n_returned": 158,
+   "plans": {
+    "EXPRESS_IXSCAN { name: 1 }": 158
+   },
+   "sort_stage_count": 0,
+   "used_disk_count": 0,
+   "samples": []
+  },
+  {
+   "shape": {
+    "shape_id": "2633f00a37d3c288",
+    "ns": "sample_airbnb.listingsAndReviews",
+    "command_name": "update",
+    "filter": {
+     "name": "?str"
+    },
+    "sort": [],
+    "projection": [],
+    "pipeline": null,
+    "server_hashes": [
+     "D22350510ADD0884F40D64859213E5CB0FDACC5A42D854D28A323F16C214301C"
+    ]
+   },
+   "count": 40,
+   "p50_ms": 0.385,
+   "p95_ms": 0.723,
+   "max_ms": 0.81,
+   "total_ms": 16.973,
+   "keys_examined": 40,
+   "docs_examined": 40,
+   "n_returned": 40,
+   "plans": {
+    "IXSCAN { name: 1 }": 40
+   },
+   "sort_stage_count": 0,
+   "used_disk_count": 0,
+   "samples": []
+  },
+  {
+   "shape": {
+    "shape_id": "ad4fbf22572cee52",
+    "ns": "sample_mflix.sessions",
+    "command_name": "update",
+    "filter": {
+     "user_id": "?str"
+    },
+    "sort": [],
+    "projection": [],
+    "pipeline": null,
+    "server_hashes": [
+     "554930D08D8619200206EB61A9C5A1123734AEA00D0047B660CB642296D4BF9C"
+    ]
+   },
+   "count": 40,
+   "p50_ms": 0.327,
+   "p95_ms": 0.55,
+   "max_ms": 2.327,
+   "total_ms": 15.3,
+   "keys_examined": 3,
+   "docs_examined": 3,
+   "n_returned": 3,
+   "plans": {
+    "IXSCAN { user_id: 1 }": 40
+   },
+   "sort_stage_count": 0,
+   "used_disk_count": 0,
+   "samples": []
+  },
+  {
+   "shape": {
+    "shape_id": "be75d2c3ffd47cb5",
+    "ns": "sample_mflix.users",
+    "command_name": "find",
+    "filter": {
+     "email": "?str"
+    },
+    "sort": [],
+    "projection": [],
+    "pipeline": null,
+    "server_hashes": [
+     "DEA175DEBDEACEC1E64B4BBEC20C845545EA66D4360E55F099C8B18C15458268"
+    ]
+   },
+   "count": 119,
+   "p50_ms": 0.124,
+   "p95_ms": 0.212,
+   "max_ms": 0.378,
+   "total_ms": 15.084,
+   "keys_examined": 119,
+   "docs_examined": 119,
+   "n_returned": 119,
+   "plans": {
+    "EXPRESS_IXSCAN { email: 1 }": 119
+   },
+   "sort_stage_count": 0,
+   "used_disk_count": 0,
+   "samples": []
+  },
+  {
+   "shape": {
+    "shape_id": "d740c407a6ffdb68",
+    "ns": "sample_mflix.sessions",
+    "command_name": "find",
+    "filter": {
+     "user_id": "?str"
+    },
+    "sort": [],
+    "projection": [],
+    "pipeline": null,
+    "server_hashes": [
+     "EEA3D064CB5F5E94B06CACAE2F1BA86FEDD214C2FAF5943799C459F5E7731634"
+    ]
+   },
+   "count": 119,
+   "p50_ms": 0.115,
+   "p95_ms": 0.179,
+   "max_ms": 0.899,
+   "total_ms": 14.31,
+   "keys_examined": 18,
+   "docs_examined": 18,
+   "n_returned": 18,
+   "plans": {
+    "EXPRESS_IXSCAN { user_id: 1 }": 119
+   },
+   "sort_stage_count": 0,
+   "used_disk_count": 0,
+   "samples": []
+  },
+  {
+   "shape": {
+    "shape_id": "ea61942be7394008",
+    "ns": "sample_mflix.comments",
+    "command_name": "update",
+    "filter": {
+     "_id": "?oid",
+     "email": "?str"
+    },
+    "sort": [],
+    "projection": [],
+    "pipeline": null,
+    "server_hashes": [
+     "E5A40429E0943922EDF84F2F6AC4065E1B006890015415C432308E2C4FF42C02"
+    ]
+   },
+   "count": 24,
+   "p50_ms": 0.32,
+   "p95_ms": 0.532,
+   "max_ms": 0.632,
+   "total_ms": 8.639,
+   "keys_examined": 24,
+   "docs_examined": 24,
+   "n_returned": 24,
+   "plans": {
+    "IXSCAN { _id: 1 }": 24
+   },
+   "sort_stage_count": 0,
+   "used_disk_count": 0,
+   "samples": []
+  },
+  {
+   "shape": {
+    "shape_id": "5ff440cd829d64ca",
+    "ns": "sample_mflix.comments",
+    "command_name": "delete",
+    "filter": {
+     "_id": "?oid",
+     "email": "?str"
+    },
+    "sort": [],
+    "projection": [],
+    "pipeline": null,
+    "server_hashes": [
+     "172743DEA06C74C3A3194FE1DD3931DB210FDFA17C6F4223A8D1C2496E1B26A5"
+    ]
+   },
+   "count": 16,
+   "p50_ms": 0.361,
+   "p95_ms": 0.53,
+   "max_ms": 0.53,
+   "total_ms": 5.9,
+   "keys_examined": 16,
+   "docs_examined": 16,
+   "n_returned": 0,
+   "plans": {
+    "IXSCAN { _id: 1 }": 16
+   },
+   "sort_stage_count": 0,
+   "used_disk_count": 0,
+   "samples": []
+  },
+  {
+   "shape": {
+    "shape_id": "069e66f1c43ed64d",
+    "ns": "sample_airbnb.listingsAndReviews",
+    "command_name": "update",
+    "filter": {
+     "property_type": {
+      "$exists": "?bool"
+     }
+    },
+    "sort": [],
+    "projection": [],
+    "pipeline": null,
+    "server_hashes": [
+     "3789348682E372EB141D5FDF9B22BF4BCCD347C3E1B113E0D97F00F34D438AF8"
+    ]
+   },
+   "count": 8,
+   "p50_ms": 0.208,
+   "p95_ms": 0.284,
+   "max_ms": 0.284,
+   "total_ms": 1.6949999999999998,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 0,
+   "plans": {
+    "IXSCAN { property_type: 1, room_type: 1, beds: 1 }": 8
+   },
+   "sort_stage_count": 0,
+   "used_disk_count": 0,
+   "samples": []
+  },
+  {
+   "shape": {
+    "shape_id": "08e6a9045ec55d5d",
+    "ns": "sample_restaurants.neighborhoods",
+    "command_name": "aggregate",
+    "filter": {},
+    "sort": [],
+    "projection": [],
+    "pipeline": [
+     {
+      "$indexStats": {}
+     }
+    ],
+    "server_hashes": [
+     "0DFDCFD33DEC24671337305CD577725107CB2EB88E7EF8390C91586703344DB6"
+    ]
+   },
+   "count": 1,
+   "p50_ms": 0.0,
+   "p95_ms": 0.0,
+   "max_ms": 0.0,
+   "total_ms": 0.0,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 1,
+   "plans": {
+    "UNKNOWN": 1
+   },
+   "sort_stage_count": 0,
+   "used_disk_count": 0,
+   "samples": []
+  },
+  {
+   "shape": {
+    "shape_id": "e42e8eaa3adf7d9a",
+    "ns": "sample_mflix.theaters",
+    "command_name": "aggregate",
+    "filter": {},
+    "sort": [],
+    "projection": [],
+    "pipeline": [
+     {
+      "$indexStats": {}
+     }
+    ],
+    "server_hashes": [
+     "0D395FFA1CE246D079271453F7B87E787468FBB6752BD412E59949CBD2792C96"
+    ]
+   },
+   "count": 1,
+   "p50_ms": 0.0,
+   "p95_ms": 0.0,
+   "max_ms": 0.0,
+   "total_ms": 0.0,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 2,
+   "plans": {
+    "UNKNOWN": 1
+   },
+   "sort_stage_count": 0,
+   "used_disk_count": 0,
+   "samples": []
+  },
+  {
+   "shape": {
+    "shape_id": "f25a279fccd4b9b3",
+    "ns": "sample_mflix.embedded_movies",
+    "command_name": "aggregate",
+    "filter": {},
+    "sort": [],
+    "projection": [],
+    "pipeline": [
+     {
+      "$indexStats": {}
+     }
+    ],
+    "server_hashes": [
+     "DAF6A948B9E6EA72B4FB67C01EE6F31F8FBF644A9DC8CFB10C2F84872EDD8E93"
+    ]
+   },
+   "count": 1,
+   "p50_ms": 0.0,
+   "p95_ms": 0.0,
+   "max_ms": 0.0,
+   "total_ms": 0.0,
+   "keys_examined": 0,
+   "docs_examined": 0,
+   "n_returned": 1,
+   "plans": {
+    "UNKNOWN": 1
+   },
+   "sort_stage_count": 0,
+   "used_disk_count": 0,
+   "samples": []
+  }
+ ],
+ "findings": [
+  {
+   "finding_id": "DL007-442348f6",
+   "rule_id": "DL007",
+   "title": "$lookup without an index on the foreign field",
+   "severity": "critical",
+   "impact": 0.8301,
+   "ns": "sample_mflix.movies",
+   "shape_id": "531a4673884dc34d",
+   "index_name": null,
+   "summary": "Each input document of this pipeline scans sample_mflix.comments (41126 documents) because movie_id is not indexed.",
+   "evidence": {
+    "executions": 16,
+    "p50_ms": 7597.99,
+    "p95_ms": 9890.5,
+    "total_ms": 126354.9,
+    "share_of_query_time_pct": 83.0,
+    "avg_docs_examined": 40782298.0,
+    "avg_keys_examined": 0.0,
+    "avg_returned": 5.0,
+    "docs_examined_per_returned": 8156459.6,
+    "plan": "COLLSCAN, COLLSCAN",
+    "foreign_collection": "sample_mflix.comments",
+    "foreign_collection_docs": 41126
+   },
+   "recommendation_ids": [
+    "R-99f35867"
+   ]
+  },
+  {
+   "finding_id": "DL001-9a2293cc",
+   "rule_id": "DL001",
+   "title": "Collection scan on a frequent query",
+   "severity": "low",
+   "impact": 0.0359,
+   "ns": "sample_mflix.movies",
+   "shape_id": "25272e3f15c138f5",
+   "index_name": null,
+   "summary": "This query shape reads every document of sample_mflix.movies: on average 21349 documents examined to return 20.0.",
+   "evidence": {
+    "executions": 475,
+    "p50_ms": 11.16,
+    "p95_ms": 14.65,
+    "total_ms": 5464.6,
+    "share_of_query_time_pct": 3.6,
+    "avg_docs_examined": 21349.0,
+    "avg_keys_examined": 0.0,
+    "avg_returned": 20.0,
+    "docs_examined_per_returned": 1067.5,
+    "plan": "COLLSCAN"
+   },
+   "recommendation_ids": [
+    "R-15f030a3"
+   ]
+  },
+  {
+   "finding_id": "DL003-38db08e0",
+   "rule_id": "DL003",
+   "title": "Blocking in-memory sort",
+   "severity": "low",
+   "impact": 0.0359,
+   "ns": "sample_mflix.movies",
+   "shape_id": "25272e3f15c138f5",
+   "index_name": null,
+   "summary": "100% of executions sort results in memory after examining 21349 index keys or documents on average; no index returns them in the requested order.",
+   "evidence": {
+    "executions": 475,
+    "p50_ms": 11.16,
+    "p95_ms": 14.65,
+    "total_ms": 5464.6,
+    "share_of_query_time_pct": 3.6,
+    "avg_docs_examined": 21349.0,
+    "avg_keys_examined": 0.0,
+    "avg_returned": 20.0,
+    "docs_examined_per_returned": 1067.5,
+    "plan": "COLLSCAN",
+    "sort_stage_share_pct": 100.0,
+    "spilled_to_disk": 0
+   },
+   "recommendation_ids": [
+    "R-15f030a3"
+   ]
+  },
+  {
+   "finding_id": "DL002-99726de9",
+   "rule_id": "DL002",
+   "title": "Index examines far more than it returns",
+   "severity": "low",
+   "impact": 0.0302,
+   "ns": "sample_mflix.movies",
+   "shape_id": "4e79b6008c08e879",
+   "index_name": null,
+   "summary": "The index used (EXPRESS_IXSCAN { _id: 1 }) examines 41108 entries per document returned.",
+   "evidence": {
+    "executions": 317,
+    "p50_ms": 12.58,
+    "p95_ms": 20.1,
+    "total_ms": 4590.7,
+    "share_of_query_time_pct": 3.0,
+    "avg_docs_examined": 41107.5,
+    "avg_keys_examined": 1.0,
+    "avg_returned": 1.0,
+    "docs_examined_per_returned": 41107.5,
+    "plan": "EXPRESS_IXSCAN { _id: 1 }"
+   },
+   "recommendation_ids": []
+  },
+  {
+   "finding_id": "DL003-73942349",
+   "rule_id": "DL003",
+   "title": "Blocking in-memory sort",
+   "severity": "low",
+   "impact": 0.0302,
+   "ns": "sample_mflix.movies",
+   "shape_id": "4e79b6008c08e879",
+   "index_name": null,
+   "summary": "100% of executions sort results in memory after examining 41108 index keys or documents on average; no index returns them in the requested order.",
+   "evidence": {
+    "executions": 317,
+    "p50_ms": 12.58,
+    "p95_ms": 20.1,
+    "total_ms": 4590.7,
+    "share_of_query_time_pct": 3.0,
+    "avg_docs_examined": 41107.5,
+    "avg_keys_examined": 1.0,
+    "avg_returned": 1.0,
+    "docs_examined_per_returned": 41107.5,
+    "plan": "EXPRESS_IXSCAN { _id: 1 }",
+    "sort_stage_share_pct": 100.0,
+    "spilled_to_disk": 0
+   },
+   "recommendation_ids": []
+  },
+  {
+   "finding_id": "DL001-04bc7ba9",
+   "rule_id": "DL001",
+   "title": "Collection scan on a frequent query",
+   "severity": "low",
+   "impact": 0.0177,
+   "ns": "sample_mflix.movies",
+   "shape_id": "d92e930f9a42d5ae",
+   "index_name": null,
+   "summary": "This query shape reads every document of sample_mflix.movies: on average 21349 documents examined to return 2.2.",
+   "evidence": {
+    "executions": 237,
+    "p50_ms": 11.13,
+    "p95_ms": 15.64,
+    "total_ms": 2694.2,
+    "share_of_query_time_pct": 1.8,
+    "avg_docs_examined": 21349.0,
+    "avg_keys_examined": 0.0,
+    "avg_returned": 2.2,
+    "docs_examined_per_returned": 9824.7,
+    "plan": "COLLSCAN"
+   },
+   "recommendation_ids": [
+    "R-33a1501d"
+   ]
+  },
+  {
+   "finding_id": "DL003-33974385",
+   "rule_id": "DL003",
+   "title": "Blocking in-memory sort",
+   "severity": "low",
+   "impact": 0.0177,
+   "ns": "sample_mflix.movies",
+   "shape_id": "d92e930f9a42d5ae",
+   "index_name": null,
+   "summary": "100% of executions sort results in memory after examining 21349 index keys or documents on average; no index returns them in the requested order.",
+   "evidence": {
+    "executions": 237,
+    "p50_ms": 11.13,
+    "p95_ms": 15.64,
+    "total_ms": 2694.2,
+    "share_of_query_time_pct": 1.8,
+    "avg_docs_examined": 21349.0,
+    "avg_keys_examined": 0.0,
+    "avg_returned": 2.2,
+    "docs_examined_per_returned": 9824.7,
+    "plan": "COLLSCAN",
+    "sort_stage_share_pct": 100.0,
+    "spilled_to_disk": 0
+   },
+   "recommendation_ids": [
+    "R-33a1501d"
+   ]
+  },
+  {
+   "finding_id": "DL001-283d6907",
+   "rule_id": "DL001",
+   "title": "Collection scan on a frequent query",
+   "severity": "low",
+   "impact": 0.0166,
+   "ns": "sample_mflix.movies",
+   "shape_id": "a2af2104a28220b1",
+   "index_name": null,
+   "summary": "This query shape reads every document of sample_mflix.movies: on average 21349 documents examined to return 19.2.",
+   "evidence": {
+    "executions": 237,
+    "p50_ms": 10.42,
+    "p95_ms": 14.8,
+    "total_ms": 2530.6,
+    "share_of_query_time_pct": 1.7,
+    "avg_docs_examined": 21349.0,
+    "avg_keys_examined": 0.0,
+    "avg_returned": 19.2,
+    "docs_examined_per_returned": 1112.0,
+    "plan": "COLLSCAN"
+   },
+   "recommendation_ids": [
+    "R-eedbe772"
+   ]
+  },
+  {
+   "finding_id": "DL003-1d7d8f46",
+   "rule_id": "DL003",
+   "title": "Blocking in-memory sort",
+   "severity": "low",
+   "impact": 0.0166,
+   "ns": "sample_mflix.movies",
+   "shape_id": "a2af2104a28220b1",
+   "index_name": null,
+   "summary": "100% of executions sort results in memory after examining 21349 index keys or documents on average; no index returns them in the requested order.",
+   "evidence": {
+    "executions": 237,
+    "p50_ms": 10.42,
+    "p95_ms": 14.8,
+    "total_ms": 2530.6,
+    "share_of_query_time_pct": 1.7,
+    "avg_docs_examined": 21349.0,
+    "avg_keys_examined": 0.0,
+    "avg_returned": 19.2,
+    "docs_examined_per_returned": 1112.0,
+    "plan": "COLLSCAN",
+    "sort_stage_share_pct": 100.0,
+    "spilled_to_disk": 0
+   },
+   "recommendation_ids": [
+    "R-eedbe772"
+   ]
+  },
+  {
+   "finding_id": "DL001-b7143606",
+   "rule_id": "DL001",
+   "title": "Collection scan on a frequent query",
+   "severity": "low",
+   "impact": 0.0078,
+   "ns": "sample_airbnb.listingsAndReviews",
+   "shape_id": "d71c7b1489d162ac",
+   "index_name": null,
+   "summary": "This query shape reads every document of sample_airbnb.listingsAndReviews: on average 5555 documents examined to return 5.0.",
+   "evidence": {
+    "executions": 119,
+    "p50_ms": 9.43,
+    "p95_ms": 13.27,
+    "total_ms": 1185.9,
+    "share_of_query_time_pct": 0.8,
+    "avg_docs_examined": 5555.0,
+    "avg_keys_examined": 0.0,
+    "avg_returned": 5.0,
+    "docs_examined_per_returned": 1111.0,
+    "plan": "COLLSCAN"
+   },
+   "recommendation_ids": [
+    "R-286b377f"
+   ]
+  },
+  {
+   "finding_id": "DL003-454a49a2",
+   "rule_id": "DL003",
+   "title": "Blocking in-memory sort",
+   "severity": "low",
+   "impact": 0.0078,
+   "ns": "sample_airbnb.listingsAndReviews",
+   "shape_id": "d71c7b1489d162ac",
+   "index_name": null,
+   "summary": "100% of executions sort results in memory after examining 5555 index keys or documents on average; no index returns them in the requested order.",
+   "evidence": {
+    "executions": 119,
+    "p50_ms": 9.43,
+    "p95_ms": 13.27,
+    "total_ms": 1185.9,
+    "share_of_query_time_pct": 0.8,
+    "avg_docs_examined": 5555.0,
+    "avg_keys_examined": 0.0,
+    "avg_returned": 5.0,
+    "docs_examined_per_returned": 1111.0,
+    "plan": "COLLSCAN",
+    "sort_stage_share_pct": 100.0,
+    "spilled_to_disk": 0
+   },
+   "recommendation_ids": [
+    "R-286b377f"
+   ]
+  },
+  {
+   "finding_id": "DL001-76d7e601",
+   "rule_id": "DL001",
+   "title": "Collection scan on a frequent query",
+   "severity": "low",
+   "impact": 0.0077,
+   "ns": "sample_mflix.movies",
+   "shape_id": "619e23f6c82861c1",
+   "index_name": null,
+   "summary": "This query shape reads every document of sample_mflix.movies: on average 21349 documents examined to return 1.0.",
+   "evidence": {
+    "executions": 119,
+    "p50_ms": 10.1,
+    "p95_ms": 12.93,
+    "total_ms": 1176.0,
+    "share_of_query_time_pct": 0.8,
+    "avg_docs_examined": 21349.0,
+    "avg_keys_examined": 0.0,
+    "avg_returned": 1.0,
+    "docs_examined_per_returned": 21349.0,
+    "plan": "COLLSCAN"
+   },
+   "recommendation_ids": [
+    "R-a2f61b92"
+   ]
+  },
+  {
+   "finding_id": "DL003-82197640",
+   "rule_id": "DL003",
+   "title": "Blocking in-memory sort",
+   "severity": "low",
+   "impact": 0.0077,
+   "ns": "sample_mflix.movies",
+   "shape_id": "619e23f6c82861c1",
+   "index_name": null,
+   "summary": "100% of executions sort results in memory after examining 21349 index keys or documents on average; no index returns them in the requested order.",
+   "evidence": {
+    "executions": 119,
+    "p50_ms": 10.1,
+    "p95_ms": 12.93,
+    "total_ms": 1176.0,
+    "share_of_query_time_pct": 0.8,
+    "avg_docs_examined": 21349.0,
+    "avg_keys_examined": 0.0,
+    "avg_returned": 1.0,
+    "docs_examined_per_returned": 21349.0,
+    "plan": "COLLSCAN",
+    "sort_stage_share_pct": 100.0,
+    "spilled_to_disk": 0
+   },
+   "recommendation_ids": [
+    "R-a2f61b92"
+   ]
+  },
+  {
+   "finding_id": "DL007-d9c1296c",
+   "rule_id": "DL007",
+   "title": "$lookup without an index on the foreign field",
+   "severity": "low",
+   "impact": 0.0068,
+   "ns": "sample_mflix.movies",
+   "shape_id": "4caa64082937cafe",
+   "index_name": null,
+   "summary": "Each input document of this pipeline scans sample_mflix.comments (41126 documents) because movie_id is not indexed.",
+   "evidence": {
+    "executions": 24,
+    "p50_ms": 36.8,
+    "p95_ms": 63.44,
+    "total_ms": 1028.0,
+    "share_of_query_time_pct": 0.7,
+    "avg_docs_examined": 205548.5,
+    "avg_keys_examined": 0.0,
+    "avg_returned": 5.0,
+    "docs_examined_per_returned": 41109.7,
+    "plan": "COLLSCAN, COLLSCAN",
+    "foreign_collection": "sample_mflix.comments",
+    "foreign_collection_docs": 41126
+   },
+   "recommendation_ids": [
+    "R-99f35867"
+   ]
+  },
+  {
+   "finding_id": "DL001-ce1ea79a",
+   "rule_id": "DL001",
+   "title": "Collection scan on a frequent query",
+   "severity": "low",
+   "impact": 0.006,
+   "ns": "sample_mflix.movies",
+   "shape_id": "f1e2c7804a9722af",
+   "index_name": null,
+   "summary": "This query shape reads every document of sample_mflix.movies: on average 21349 documents examined to return 1.0.",
+   "evidence": {
+    "executions": 79,
+    "p50_ms": 11.49,
+    "p95_ms": 15.29,
+    "total_ms": 918.0,
+    "share_of_query_time_pct": 0.6,
+    "avg_docs_examined": 21349.0,
+    "avg_keys_examined": 0.0,
+    "avg_returned": 1.0,
+    "docs_examined_per_returned": 21349.0,
+    "plan": "COLLSCAN"
+   },
+   "recommendation_ids": [
+    "R-33a1501d"
+   ]
+  },
+  {
+   "finding_id": "DL003-0a43a55d",
+   "rule_id": "DL003",
+   "title": "Blocking in-memory sort",
+   "severity": "low",
+   "impact": 0.006,
+   "ns": "sample_mflix.movies",
+   "shape_id": "f1e2c7804a9722af",
+   "index_name": null,
+   "summary": "100% of executions sort results in memory after examining 21349 index keys or documents on average; no index returns them in the requested order.",
+   "evidence": {
+    "executions": 79,
+    "p50_ms": 11.49,
+    "p95_ms": 15.29,
+    "total_ms": 918.0,
+    "share_of_query_time_pct": 0.6,
+    "avg_docs_examined": 21349.0,
+    "avg_keys_examined": 0.0,
+    "avg_returned": 1.0,
+    "docs_examined_per_returned": 21349.0,
+    "plan": "COLLSCAN",
+    "sort_stage_share_pct": 100.0,
+    "spilled_to_disk": 0
+   },
+   "recommendation_ids": [
+    "R-33a1501d"
+   ]
+  },
+  {
+   "finding_id": "DL001-e8eca003",
+   "rule_id": "DL001",
+   "title": "Collection scan on a frequent query",
+   "severity": "low",
+   "impact": 0.0056,
+   "ns": "sample_airbnb.listingsAndReviews",
+   "shape_id": "442ad32a7637ba6e",
+   "index_name": null,
+   "summary": "This query shape reads every document of sample_airbnb.listingsAndReviews: on average 5555 documents examined to return 5.7.",
+   "evidence": {
+    "executions": 63,
+    "p50_ms": 13.12,
+    "p95_ms": 17.3,
+    "total_ms": 856.7,
+    "share_of_query_time_pct": 0.6,
+    "avg_docs_examined": 5555.0,
+    "avg_keys_examined": 0.0,
+    "avg_returned": 5.7,
+    "docs_examined_per_returned": 966.8,
+    "plan": "COLLSCAN"
+   },
+   "recommendation_ids": [
+    "R-fd6311df"
+   ]
+  },
+  {
+   "finding_id": "DL003-527c6754",
+   "rule_id": "DL003",
+   "title": "Blocking in-memory sort",
+   "severity": "low",
+   "impact": 0.0056,
+   "ns": "sample_airbnb.listingsAndReviews",
+   "shape_id": "442ad32a7637ba6e",
+   "index_name": null,
+   "summary": "100% of executions sort results in memory after examining 5555 index keys or documents on average; no index returns them in the requested order.",
+   "evidence": {
+    "executions": 63,
+    "p50_ms": 13.12,
+    "p95_ms": 17.3,
+    "total_ms": 856.7,
+    "share_of_query_time_pct": 0.6,
+    "avg_docs_examined": 5555.0,
+    "avg_keys_examined": 0.0,
+    "avg_returned": 5.7,
+    "docs_examined_per_returned": 966.8,
+    "plan": "COLLSCAN",
+    "sort_stage_share_pct": 100.0,
+    "spilled_to_disk": 0
+   },
+   "recommendation_ids": [
+    "R-fd6311df"
+   ]
+  },
+  {
+   "finding_id": "DL001-06bed11f",
+   "rule_id": "DL001",
+   "title": "Collection scan on a frequent query",
+   "severity": "low",
+   "impact": 0.0054,
+   "ns": "sample_mflix.movies",
+   "shape_id": "a10fb398569997dd",
+   "index_name": null,
+   "summary": "This query shape reads every document of sample_mflix.movies: on average 21349 documents examined to return 1.0.",
+   "evidence": {
+    "executions": 40,
+    "p50_ms": 19.25,
+    "p95_ms": 28.31,
+    "total_ms": 821.4,
+    "share_of_query_time_pct": 0.5,
+    "avg_docs_examined": 21349.0,
+    "avg_keys_examined": 0.0,
+    "avg_returned": 1.0,
+    "docs_examined_per_returned": 21349.0,
+    "plan": "COLLSCAN"
+   },
+   "recommendation_ids": []
+  },
+  {
+   "finding_id": "DL001-90dba41d",
+   "rule_id": "DL001",
+   "title": "Collection scan on a frequent query",
+   "severity": "low",
+   "impact": 0.0052,
+   "ns": "sample_mflix.movies",
+   "shape_id": "df65613353dba18b",
+   "index_name": null,
+   "summary": "This query shape reads every document of sample_mflix.movies: on average 21349 documents examined to return 1.0.",
+   "evidence": {
+    "executions": 119,
+    "p50_ms": 6.6,
+    "p95_ms": 9.76,
+    "total_ms": 784.1,
+    "share_of_query_time_pct": 0.5,
+    "avg_docs_examined": 21349.0,
+    "avg_keys_examined": 0.0,
+    "avg_returned": 1.0,
+    "docs_examined_per_returned": 21349.0,
+    "plan": "COLLSCAN"
+   },
+   "recommendation_ids": []
+  },
+  {
+   "finding_id": "DL001-43e33323",
+   "rule_id": "DL001",
+   "title": "Collection scan on a frequent query",
+   "severity": "low",
+   "impact": 0.0046,
+   "ns": "sample_mflix.movies",
+   "shape_id": "ffe565d399f16958",
+   "index_name": null,
+   "summary": "This query shape reads every document of sample_mflix.movies: on average 21349 documents examined to return 1.0.",
+   "evidence": {
+    "executions": 63,
+    "p50_ms": 11.02,
+    "p95_ms": 15.13,
+    "total_ms": 697.5,
+    "share_of_query_time_pct": 0.5,
+    "avg_docs_examined": 21349.0,
+    "avg_keys_examined": 0.0,
+    "avg_returned": 1.0,
+    "docs_examined_per_returned": 21349.0,
+    "plan": "COLLSCAN"
+   },
+   "recommendation_ids": [
+    "R-eeb5db93"
+   ]
+  },
+  {
+   "finding_id": "DL001-815c2d1e",
+   "rule_id": "DL001",
+   "title": "Collection scan on a frequent query",
+   "severity": "low",
+   "impact": 0.0044,
+   "ns": "sample_mflix.movies",
+   "shape_id": "0ec7593ad8216a42",
+   "index_name": null,
+   "summary": "This query shape reads every document of sample_mflix.movies: on average 21349 documents examined to return 1.0.",
+   "evidence": {
+    "executions": 63,
+    "p50_ms": 10.35,
+    "p95_ms": 14.45,
+    "total_ms": 667.7,
+    "share_of_query_time_pct": 0.4,
+    "avg_docs_examined": 21349.0,
+    "avg_keys_examined": 0.0,
+    "avg_returned": 1.0,
+    "docs_examined_per_returned": 21349.0,
+    "plan": "COLLSCAN"
+   },
+   "recommendation_ids": [
+    "R-9037b7c2"
+   ]
+  },
+  {
+   "finding_id": "DL001-5e50201f",
+   "rule_id": "DL001",
+   "title": "Collection scan on a frequent query",
+   "severity": "low",
+   "impact": 0.0037,
+   "ns": "sample_restaurants.restaurants",
+   "shape_id": "6abe0d7a3d978c04",
+   "index_name": null,
+   "summary": "This query shape reads every document of sample_restaurants.restaurants: on average 13793 documents examined to return 84.5.",
+   "evidence": {
+    "executions": 158,
+    "p50_ms": 4.63,
+    "p95_ms": 8.46,
+    "total_ms": 557.5,
+    "share_of_query_time_pct": 0.4,
+    "avg_docs_examined": 13793.2,
+    "avg_keys_examined": 0.0,
+    "avg_returned": 84.5,
+    "docs_examined_per_returned": 163.3,
+    "plan": "COLLSCAN"
+   },
+   "recommendation_ids": [
+    "R-f2d72f15"
+   ]
+  },
+  {
+   "finding_id": "DL001-be524ec3",
+   "rule_id": "DL001",
+   "title": "Collection scan on a frequent query",
+   "severity": "low",
+   "impact": 0.0028,
+   "ns": "sample_mflix.movies",
+   "shape_id": "74926add2e9610eb",
+   "index_name": null,
+   "summary": "This query shape reads every document of sample_mflix.movies: on average 21349 documents examined to return 25.0.",
+   "evidence": {
+    "executions": 16,
+    "p50_ms": 23.98,
+    "p95_ms": 37.03,
+    "total_ms": 423.2,
+    "share_of_query_time_pct": 0.3,
+    "avg_docs_examined": 21349.0,
+    "avg_keys_examined": 0.0,
+    "avg_returned": 25.0,
+    "docs_examined_per_returned": 854.0,
+    "plan": "COLLSCAN"
+   },
+   "recommendation_ids": []
+  },
+  {
+   "finding_id": "DL003-2a8e3213",
+   "rule_id": "DL003",
+   "title": "Blocking in-memory sort",
+   "severity": "low",
+   "impact": 0.0028,
+   "ns": "sample_mflix.movies",
+   "shape_id": "74926add2e9610eb",
+   "index_name": null,
+   "summary": "100% of executions sort results in memory after examining 21349 index keys or documents on average; no index returns them in the requested order.",
+   "evidence": {
+    "executions": 16,
+    "p50_ms": 23.98,
+    "p95_ms": 37.03,
+    "total_ms": 423.2,
+    "share_of_query_time_pct": 0.3,
+    "avg_docs_examined": 21349.0,
+    "avg_keys_examined": 0.0,
+    "avg_returned": 25.0,
+    "docs_examined_per_returned": 854.0,
+    "plan": "COLLSCAN",
+    "sort_stage_share_pct": 100.0,
+    "spilled_to_disk": 0
+   },
+   "recommendation_ids": []
+  },
+  {
+   "finding_id": "DL001-1e551ca1",
+   "rule_id": "DL001",
+   "title": "Collection scan on a frequent query",
+   "severity": "low",
+   "impact": 0.0027,
+   "ns": "sample_mflix.movies",
+   "shape_id": "27bf62fad7238970",
+   "index_name": null,
+   "summary": "This query shape reads every document of sample_mflix.movies: on average 21349 documents examined to return 232.2.",
+   "evidence": {
+    "executions": 40,
+    "p50_ms": 9.75,
+    "p95_ms": 14.66,
+    "total_ms": 412.2,
+    "share_of_query_time_pct": 0.3,
+    "avg_docs_examined": 21349.0,
+    "avg_keys_examined": 0.0,
+    "avg_returned": 232.2,
+    "docs_examined_per_returned": 91.9,
+    "plan": "COLLSCAN"
+   },
+   "recommendation_ids": [
+    "R-7d140d0d"
+   ]
+  },
+  {
+   "finding_id": "DL003-f7e60e0e",
+   "rule_id": "DL003",
+   "title": "Blocking in-memory sort",
+   "severity": "low",
+   "impact": 0.0027,
+   "ns": "sample_mflix.movies",
+   "shape_id": "27bf62fad7238970",
+   "index_name": null,
+   "summary": "100% of executions sort results in memory after examining 21349 index keys or documents on average; no index returns them in the requested order.",
+   "evidence": {
+    "executions": 40,
+    "p50_ms": 9.75,
+    "p95_ms": 14.66,
+    "total_ms": 412.2,
+    "share_of_query_time_pct": 0.3,
+    "avg_docs_examined": 21349.0,
+    "avg_keys_examined": 0.0,
+    "avg_returned": 232.2,
+    "docs_examined_per_returned": 91.9,
+    "plan": "COLLSCAN",
+    "sort_stage_share_pct": 100.0,
+    "spilled_to_disk": 0
+   },
+   "recommendation_ids": [
+    "R-7d140d0d"
+   ]
+  },
+  {
+   "finding_id": "DL001-906b1e70",
+   "rule_id": "DL001",
+   "title": "Collection scan on a frequent query",
+   "severity": "low",
+   "impact": 0.0025,
+   "ns": "sample_mflix.movies",
+   "shape_id": "7d3d6fb9e5d66962",
+   "index_name": null,
+   "summary": "This query shape reads every document of sample_mflix.movies: on average 21349 documents examined to return 1.0.",
+   "evidence": {
+    "executions": 40,
+    "p50_ms": 9.63,
+    "p95_ms": 12.46,
+    "total_ms": 383.5,
+    "share_of_query_time_pct": 0.3,
+    "avg_docs_examined": 21349.0,
+    "avg_keys_examined": 0.0,
+    "avg_returned": 1.0,
+    "docs_examined_per_returned": 21349.0,
+    "plan": "COLLSCAN"
+   },
+   "recommendation_ids": [
+    "R-44ddbb33"
+   ]
+  },
+  {
+   "finding_id": "DL003-c4495b7f",
+   "rule_id": "DL003",
+   "title": "Blocking in-memory sort",
+   "severity": "low",
+   "impact": 0.0025,
+   "ns": "sample_mflix.movies",
+   "shape_id": "7d3d6fb9e5d66962",
+   "index_name": null,
+   "summary": "100% of executions sort results in memory after examining 21349 index keys or documents on average; no index returns them in the requested order.",
+   "evidence": {
+    "executions": 40,
+    "p50_ms": 9.63,
+    "p95_ms": 12.46,
+    "total_ms": 383.5,
+    "share_of_query_time_pct": 0.3,
+    "avg_docs_examined": 21349.0,
+    "avg_keys_examined": 0.0,
+    "avg_returned": 1.0,
+    "docs_examined_per_returned": 21349.0,
+    "plan": "COLLSCAN",
+    "sort_stage_share_pct": 100.0,
+    "spilled_to_disk": 0
+   },
+   "recommendation_ids": [
+    "R-44ddbb33"
+   ]
+  },
+  {
+   "finding_id": "DL001-93ccf24d",
+   "rule_id": "DL001",
+   "title": "Collection scan on a frequent query",
+   "severity": "low",
+   "impact": 0.0014,
+   "ns": "sample_mflix.movies",
+   "shape_id": "740b9cc34b48881b",
+   "index_name": null,
+   "summary": "This query shape reads every document of sample_mflix.movies: on average 24018 documents examined to return 121.5.",
+   "evidence": {
+    "executions": 16,
+    "p50_ms": 13.33,
+    "p95_ms": 24.52,
+    "total_ms": 216.8,
+    "share_of_query_time_pct": 0.1,
+    "avg_docs_examined": 24017.6,
+    "avg_keys_examined": 0.0,
+    "avg_returned": 121.5,
+    "docs_examined_per_returned": 197.7,
+    "plan": "COLLSCAN"
+   },
+   "recommendation_ids": [
+    "R-75113161"
+   ]
+  },
+  {
+   "finding_id": "DL003-f8642980",
+   "rule_id": "DL003",
+   "title": "Blocking in-memory sort",
+   "severity": "low",
+   "impact": 0.0014,
+   "ns": "sample_mflix.movies",
+   "shape_id": "740b9cc34b48881b",
+   "index_name": null,
+   "summary": "100% of executions sort results in memory after examining 24018 index keys or documents on average; no index returns them in the requested order.",
+   "evidence": {
+    "executions": 16,
+    "p50_ms": 13.33,
+    "p95_ms": 24.52,
+    "total_ms": 216.8,
+    "share_of_query_time_pct": 0.1,
+    "avg_docs_examined": 24017.6,
+    "avg_keys_examined": 0.0,
+    "avg_returned": 121.5,
+    "docs_examined_per_returned": 197.7,
+    "plan": "COLLSCAN",
+    "sort_stage_share_pct": 100.0,
+    "spilled_to_disk": 0
+   },
+   "recommendation_ids": [
+    "R-75113161"
+   ]
+  },
+  {
+   "finding_id": "DL001-0326a9d0",
+   "rule_id": "DL001",
+   "title": "Collection scan on a frequent query",
+   "severity": "low",
+   "impact": 0.0012,
+   "ns": "sample_mflix.comments",
+   "shape_id": "1f7909526629d498",
+   "index_name": null,
+   "summary": "This query shape reads every document of sample_mflix.comments: on average 41107 documents examined to return 20.0.",
+   "evidence": {
+    "executions": 16,
+    "p50_ms": 8.8,
+    "p95_ms": 18.67,
+    "total_ms": 177.7,
+    "share_of_query_time_pct": 0.1,
+    "avg_docs_examined": 41106.8,
+    "avg_keys_examined": 0.0,
+    "avg_returned": 20.0,
+    "docs_examined_per_returned": 2055.3,
+    "plan": "COLLSCAN"
+   },
+   "recommendation_ids": []
+  },
+  {
+   "finding_id": "DL003-fbc5d655",
+   "rule_id": "DL003",
+   "title": "Blocking in-memory sort",
+   "severity": "low",
+   "impact": 0.0012,
+   "ns": "sample_mflix.comments",
+   "shape_id": "1f7909526629d498",
+   "index_name": null,
+   "summary": "100% of executions sort results in memory after examining 41107 index keys or documents on average; no index returns them in the requested order.",
+   "evidence": {
+    "executions": 16,
+    "p50_ms": 8.8,
+    "p95_ms": 18.67,
+    "total_ms": 177.7,
+    "share_of_query_time_pct": 0.1,
+    "avg_docs_examined": 41106.8,
+    "avg_keys_examined": 0.0,
+    "avg_returned": 20.0,
+    "docs_examined_per_returned": 2055.3,
+    "plan": "COLLSCAN",
+    "sort_stage_share_pct": 100.0,
+    "spilled_to_disk": 0
+   },
+   "recommendation_ids": []
+  },
+  {
+   "finding_id": "DL003-841ce51d",
+   "rule_id": "DL003",
+   "title": "Blocking in-memory sort",
+   "severity": "low",
+   "impact": 0.0011,
+   "ns": "sample_mflix.movies",
+   "shape_id": "d445949b22092393",
+   "index_name": null,
+   "summary": "100% of executions sort results in memory after examining 104 index keys or documents on average; no index returns them in the requested order.",
+   "evidence": {
+    "executions": 158,
+    "p50_ms": 0.6,
+    "p95_ms": 3.02,
+    "total_ms": 174.4,
+    "share_of_query_time_pct": 0.1,
+    "avg_docs_examined": 103.6,
+    "avg_keys_examined": 103.6,
+    "avg_returned": 10.3,
+    "docs_examined_per_returned": 10.1,
+    "plan": "IXSCAN { _fts: \"text\", _ftsx: 1 }",
+    "sort_stage_share_pct": 100.0,
+    "spilled_to_disk": 0
+   },
+   "recommendation_ids": []
+  }
+ ],
+ "recommendations": [
+  {
+   "rec_id": "R-15f030a3",
+   "kind": "create_index",
+   "ns": "sample_mflix.movies",
+   "title": "Create index { tomatoes.viewer.numReviews: -1 } on sample_mflix.movies",
+   "rationale": "ESR order for sort on tomatoes.viewer.numReviews desc: equality fields first, then the sort, then the range gives { tomatoes.viewer.numReviews: -1 }.",
+   "keys": [
+    [
+     "tomatoes.viewer.numReviews",
+     -1
+    ]
+   ],
+   "index_name": "tomatoes.viewer.numReviews_-1",
+   "alternatives": [],
+   "shape_ids": [
+    "25272e3f15c138f5"
+   ],
+   "verifiable": true
+  },
+  {
+   "rec_id": "R-286b377f",
+   "kind": "create_index",
+   "ns": "sample_airbnb.listingsAndReviews",
+   "title": "Create index { last_review: -1, bathrooms: 1, bedrooms: 1 } on sample_airbnb.listingsAndReviews",
+   "rationale": "ESR order for sort on last_review desc; range on bathrooms, bedrooms: equality fields first, then the sort, then the range gives { last_review: -1, bathrooms: 1, bedrooms: 1 }.",
+   "keys": [
+    [
+     "last_review",
+     -1
+    ],
+    [
+     "bathrooms",
+     1
+    ],
+    [
+     "bedrooms",
+     1
+    ]
+   ],
+   "index_name": "last_review_-1_bathrooms_1_bedrooms_1",
+   "alternatives": [
+    [
+     [
+      "bathrooms",
+      1
+     ],
+     [
+      "bedrooms",
+      1
+     ],
+     [
+      "last_review",
+      -1
+     ]
+    ]
+   ],
+   "shape_ids": [
+    "d71c7b1489d162ac"
+   ],
+   "verifiable": true
+  },
+  {
+   "rec_id": "R-33a1501d",
+   "kind": "create_index",
+   "ns": "sample_mflix.movies",
+   "title": "Create index { cast: 1, tomatoes.viewer.numReviews: -1 } on sample_mflix.movies",
+   "rationale": "ESR order for equality on cast; sort on tomatoes.viewer.numReviews desc: equality fields first, then the sort, then the range gives { cast: 1, tomatoes.viewer.numReviews: -1 }.",
+   "keys": [
+    [
+     "cast",
+     1
+    ],
+    [
+     "tomatoes.viewer.numReviews",
+     -1
+    ]
+   ],
+   "index_name": "cast_1_tomatoes.viewer.numReviews_-1",
+   "alternatives": [],
+   "shape_ids": [
+    "d92e930f9a42d5ae",
+    "f1e2c7804a9722af"
+   ],
+   "verifiable": true
+  },
+  {
+   "rec_id": "R-44ddbb33",
+   "kind": "create_index",
+   "ns": "sample_mflix.movies",
+   "title": "Create index { title: 1, year: -1 } on sample_mflix.movies",
+   "rationale": "ESR order for equality on title; sort on year desc: equality fields first, then the sort, then the range gives { title: 1, year: -1 }.",
+   "keys": [
+    [
+     "title",
+     1
+    ],
+    [
+     "year",
+     -1
+    ]
+   ],
+   "index_name": "title_1_year_-1",
+   "alternatives": [],
+   "shape_ids": [
+    "7d3d6fb9e5d66962"
+   ],
+   "verifiable": true
+  },
+  {
+   "rec_id": "R-75113161",
+   "kind": "create_index",
+   "ns": "sample_mflix.movies",
+   "title": "Create index { year: 1 } on sample_mflix.movies",
+   "rationale": "ESR order for range on year: equality fields first, then the sort, then the range gives { year: 1 }.",
+   "keys": [
+    [
+     "year",
+     1
+    ]
+   ],
+   "index_name": "year_1",
+   "alternatives": [],
+   "shape_ids": [
+    "740b9cc34b48881b"
+   ],
+   "verifiable": true
+  },
+  {
+   "rec_id": "R-7d140d0d",
+   "kind": "create_index",
+   "ns": "sample_mflix.movies",
+   "title": "Create index { title: 1, runtime: 1 } on sample_mflix.movies",
+   "rationale": "ESR order for sort on title asc; range on runtime: equality fields first, then the sort, then the range gives { title: 1, runtime: 1 }.",
+   "keys": [
+    [
+     "title",
+     1
+    ],
+    [
+     "runtime",
+     1
+    ]
+   ],
+   "index_name": "title_1_runtime_1",
+   "alternatives": [
+    [
+     [
+      "runtime",
+      1
+     ],
+     [
+      "title",
+      1
+     ]
+    ]
+   ],
+   "shape_ids": [
+    "27bf62fad7238970"
+   ],
+   "verifiable": true
+  },
+  {
+   "rec_id": "R-9037b7c2",
+   "kind": "create_index",
+   "ns": "sample_mflix.movies",
+   "title": "Create index { genres: 1 } on sample_mflix.movies",
+   "rationale": "ESR order for equality on genres: equality fields first, then the sort, then the range gives { genres: 1 }.",
+   "keys": [
+    [
+     "genres",
+     1
+    ]
+   ],
+   "index_name": "genres_1",
+   "alternatives": [],
+   "shape_ids": [
+    "0ec7593ad8216a42"
+   ],
+   "verifiable": true
+  },
+  {
+   "rec_id": "R-99f35867",
+   "kind": "create_index",
+   "ns": "sample_mflix.comments",
+   "title": "Create index { movie_id: 1 } on sample_mflix.comments",
+   "rationale": "$lookup matches movie_id once per input document; an index turns each match from a collection scan into an index seek.",
+   "keys": [
+    [
+     "movie_id",
+     1
+    ]
+   ],
+   "index_name": "movie_id_1",
+   "alternatives": [],
+   "shape_ids": [
+    "531a4673884dc34d",
+    "4caa64082937cafe"
+   ],
+   "verifiable": true
+  },
+  {
+   "rec_id": "R-a2f61b92",
+   "kind": "create_index",
+   "ns": "sample_mflix.movies",
+   "title": "Create index { title: 1, imdb.rating: -1 } on sample_mflix.movies",
+   "rationale": "ESR order for equality on title; sort on imdb.rating desc: equality fields first, then the sort, then the range gives { title: 1, imdb.rating: -1 }.",
+   "keys": [
+    [
+     "title",
+     1
+    ],
+    [
+     "imdb.rating",
+     -1
+    ]
+   ],
+   "index_name": "title_1_imdb.rating_-1",
+   "alternatives": [],
+   "shape_ids": [
+    "619e23f6c82861c1"
+   ],
+   "verifiable": true
+  },
+  {
+   "rec_id": "R-eeb5db93",
+   "kind": "create_index",
+   "ns": "sample_mflix.movies",
+   "title": "Create index { cast: 1 } on sample_mflix.movies",
+   "rationale": "ESR order for equality on cast: equality fields first, then the sort, then the range gives { cast: 1 }.",
+   "keys": [
+    [
+     "cast",
+     1
+    ]
+   ],
+   "index_name": "cast_1",
+   "alternatives": [],
+   "shape_ids": [
+    "ffe565d399f16958"
+   ],
+   "verifiable": true
+  },
+  {
+   "rec_id": "R-eedbe772",
+   "kind": "create_index",
+   "ns": "sample_mflix.movies",
+   "title": "Create index { genres: 1, tomatoes.viewer.numReviews: -1 } on sample_mflix.movies",
+   "rationale": "ESR order for equality on genres; sort on tomatoes.viewer.numReviews desc: equality fields first, then the sort, then the range gives { genres: 1, tomatoes.viewer.numReviews: -1 }.",
+   "keys": [
+    [
+     "genres",
+     1
+    ],
+    [
+     "tomatoes.viewer.numReviews",
+     -1
+    ]
+   ],
+   "index_name": "genres_1_tomatoes.viewer.numReviews_-1",
+   "alternatives": [],
+   "shape_ids": [
+    "a2af2104a28220b1"
+   ],
+   "verifiable": true
+  },
+  {
+   "rec_id": "R-f2d72f15",
+   "kind": "create_index",
+   "ns": "sample_restaurants.restaurants",
+   "title": "Create index { cuisine: 1 } on sample_restaurants.restaurants",
+   "rationale": "ESR order for equality on cuisine: equality fields first, then the sort, then the range gives { cuisine: 1 }.",
+   "keys": [
+    [
+     "cuisine",
+     1
+    ]
+   ],
+   "index_name": "cuisine_1",
+   "alternatives": [],
+   "shape_ids": [
+    "6abe0d7a3d978c04"
+   ],
+   "verifiable": true
+  },
+  {
+   "rec_id": "R-fd6311df",
+   "kind": "create_index",
+   "ns": "sample_airbnb.listingsAndReviews",
+   "title": "Create index { address.country: 1, address.market: 1, bedrooms: 1, room_type: 1, address.suburb: 1 } on sample_airbnb.listingsAndReviews",
+   "rationale": "ESR order for equality on address.country, address.market, bedrooms, room_type; range on address.suburb: equality fields first, then the sort, then the range gives { address.country: 1, address.market: 1, bedrooms: 1, room_type: 1, address.suburb: 1 }.",
+   "keys": [
+    [
+     "address.country",
+     1
+    ],
+    [
+     "address.market",
+     1
+    ],
+    [
+     "bedrooms",
+     1
+    ],
+    [
+     "room_type",
+     1
+    ],
+    [
+     "address.suburb",
+     1
+    ]
+   ],
+   "index_name": "address.country_1_address.market_1_bedrooms_1_room_type_1_address.suburb_1",
+   "alternatives": [],
+   "shape_ids": [
+    "442ad32a7637ba6e"
+   ],
+   "verifiable": true
+  }
+ ],
+ "total_ms": 152217.458,
+ "warnings": []
+}

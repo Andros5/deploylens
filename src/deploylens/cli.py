@@ -550,6 +550,53 @@ def evaluate(
     run_evaluation(uri, shadow, options, out, progress=_progress, console=console)
 
 
+@app.command("eval-external")
+def evaluate_external(
+    uri: UriOpt = LAB_URI,
+    shadow: Annotated[str, typer.Option("--shadow", envvar="DEPLOYLENS_SHADOW_URI")] = SHADOW_URI,
+    ops: Annotated[int, typer.Option("--ops", help="Workload operations.")] = 3000,
+    seed: Annotated[int, typer.Option(help="Seed for literals and order.")] = 2026,
+    slowms: Annotated[int, typer.Option(help="Profiler slowms during the workload.")] = 0,
+    verify_fixes: Annotated[bool, typer.Option("--verify/--no-verify")] = True,
+    allow_remote: Annotated[
+        bool, typer.Option(help="Allow a non-local target. It is written to.")
+    ] = False,
+    rescore: Annotated[
+        Path | None,
+        typer.Option(
+            help="Score this scan.json (e.g. from an older version, via `analyze` on the "
+            "saved snapshot.json) against the ground truth in --out. No MongoDB needed."
+        ),
+    ] = None,
+    out: OutOpt = Path("eval/external"),
+) -> None:
+    """Score DeployLens on MongoDB's sample datasets with queries from MongoDB's own code.
+
+    The target must be a throwaway mongod with the sample archive restored: the workload
+    writes to it and the ground-truth oracle builds and drops indexes on it.
+    """
+    from deploylens.evaluation.external import ExternalOptions, run_external
+    from deploylens.evaluation.external import rescore as rescore_scan
+
+    if rescore is not None:
+        res = rescore_scan(out / "results.json", rescore, rescore.parent)
+        s = res["score"]
+        console.print(f"TP {s['tp']}  FP {s['fp']}  FN {s['fn']}  TN {s['tn']}")
+        return
+    options = ExternalOptions(
+        n_ops=ops, seed=seed, slowms=slowms, verify=verify_fixes, allow_remote=allow_remote
+    )
+    try:
+        res = run_external(uri, shadow, options, out, progress=_progress)
+    except ValueError as exc:
+        err.print(f"[red]{exc}[/]")
+        raise typer.Exit(2) from exc
+    s = res["score"]
+    console.print(
+        f"TP {s['tp']}  FP {s['fp']}  FN {s['fn']}  TN {s['tn']}  -> {out / 'results.md'}"
+    )
+
+
 def main() -> None:  # pragma: no cover
     app()
 

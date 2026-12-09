@@ -1,6 +1,25 @@
 # Changelog
 
-## 1.0.0 (unreleased)
+## Unreleased
+
+Found by evaluating on MongoDB's public sample datasets with queries from MongoDB's own
+code (`make eval-external`, docs/evaluation.md "External datasets").
+
+- Fixed: `scan` could not write `snapshot.json`/`scan.json` when a captured query had an
+  ObjectId or Decimal128 literal, and date literals came back as strings, so a later
+  `verify` replayed them wrongly. Commands are now stored as MongoDB Extended JSON.
+- DL007 understands correlated `$lookup` sub-pipelines (`let` with a leading
+  `$expr: {$eq: ["$field", "$$var"]}` match) and adds a `$sort` that directly follows the
+  match to the recommended index.
+- DL001 no longer reports shapes with no filter and no sort (whole-collection counts and
+  reports), and DL002 leaves a `$lookup`'s foreign reads to DL007.
+- DL003 reports only sorts an index can provide, or sorts that spilled to disk (not sorts
+  on a text score, `$group` output or inside a `$lookup`).
+- `deploylens eval-external` and `make eval-external`: workload, oracle ground truth and
+  scoring on the sample datasets; `--rescore` scores another analysis of the saved
+  snapshot.
+
+## 1.0.0 (2026-12-09)
 
 First release.
 

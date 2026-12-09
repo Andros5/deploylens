@@ -7,10 +7,12 @@ connection, which keeps it pure and testable.
 
 from __future__ import annotations
 
-from datetime import datetime
-from typing import Any, Literal
+from datetime import UTC, datetime
+from typing import Annotated, Any, Literal
 
-from pydantic import BaseModel, ConfigDict, Field
+from bson import json_util
+from bson.json_util import RELAXED_JSON_OPTIONS
+from pydantic import BaseModel, BeforeValidator, ConfigDict, Field, PlainSerializer
 
 SCHEMA_VERSION = 1
 
@@ -21,6 +23,61 @@ CommandName = Literal[
     "find", "aggregate", "count", "distinct", "update", "delete", "insert", "other"
 ]
 Source = Literal["profiler", "log"]
+
+
+# Literal values in captured commands keep their BSON types (ObjectId, datetime,
+# Decimal128, ...) so a replay sends the same query. In JSON they are written as
+# MongoDB Extended JSON wrappers ({"$oid": ...}) and read back into BSON types. Only
+# single-key wrappers are decoded, so a query operator such as {"$regex": ...,
+# "$options": ...} is never mistaken for one.
+_EJSON_OPTIONS = RELAXED_JSON_OPTIONS.with_options(tz_aware=True, tzinfo=UTC)
+_EJSON_WRAPPERS = frozenset(
+    {
+        "$oid",
+        "$date",
+        "$numberDecimal",
+        "$numberLong",
+        "$binary",
+        "$uuid",
+        "$timestamp",
+        "$regularExpression",
+        "$minKey",
+        "$maxKey",
+    }
+)
+
+
+def _to_ejson(value: Any) -> Any:
+    if isinstance(value, dict):
+        return {str(k): _to_ejson(v) for k, v in value.items()}
+    if isinstance(value, list | tuple):
+        return [_to_ejson(v) for v in value]
+    if value is None or isinstance(value, str | int | float | bool):
+        return value
+    try:
+        return _to_ejson(json_util.default(value, json_options=_EJSON_OPTIONS))
+    except TypeError:
+        return str(value)
+
+
+def _from_ejson(value: Any) -> Any:
+    if isinstance(value, dict):
+        if len(value) == 1 and next(iter(value)) in _EJSON_WRAPPERS:
+            try:
+                return json_util.object_hook(dict(value), json_options=_EJSON_OPTIONS)
+            except Exception:  # not a valid wrapper: keep it as written
+                return value
+        return {k: _from_ejson(v) for k, v in value.items()}
+    if isinstance(value, list):
+        return [_from_ejson(v) for v in value]
+    return value
+
+
+BsonDoc = Annotated[
+    dict[str, Any],
+    BeforeValidator(_from_ejson),
+    PlainSerializer(_to_ejson, when_used="json"),
+]
 
 
 class _Model(BaseModel):
@@ -38,7 +95,7 @@ class Operation(_Model):
     source: Source
     ns: str
     command_name: CommandName
-    command: dict[str, Any] = Field(description="Command body with literal values (for replay)")
+    command: BsonDoc = Field(description="Command body with literal values (for replay)")
     millis: float
     keys_examined: int = 0
     docs_examined: int = 0
@@ -167,7 +224,7 @@ class ShapeStats(_Model):
     plans: dict[str, int]
     sort_stage_count: int
     used_disk_count: int
-    samples: list[dict[str, Any]] = Field(default_factory=list)
+    samples: list[BsonDoc] = Field(default_factory=list)
 
     @property
     def docs_per_returned(self) -> float:

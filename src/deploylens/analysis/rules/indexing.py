@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
+from typing import Any
 
 from deploylens.analysis.esr import (
     Predicates,
@@ -20,6 +21,7 @@ from deploylens.analysis.rules.base import (
     is_grouping,
     performance_severity,
     predicates_of,
+    raw_filter_and_sort,
 )
 from deploylens.models import ShapeStats
 
@@ -95,6 +97,14 @@ def _examines_foreign_documents(ctx: RuleContext, stats: ShapeStats) -> bool:
     return info is not None and stats.avg_docs_examined > 1.5 * max(info.count, 1)
 
 
+def _reads_everything_by_design(stats: ShapeStats) -> bool:
+    """No filter and no sort an index could serve: a report over the whole collection
+    (count of everything, $group with no leading $match). No index makes it cheaper, so
+    a finding would only be noise."""
+    filter_doc, sort = raw_filter_and_sort(stats)
+    return not filter_doc and not sort
+
+
 def dl001_collection_scan(ctx: RuleContext) -> list[Draft]:
     t = ctx.thresholds
     drafts: list[Draft] = []
@@ -107,6 +117,8 @@ def dl001_collection_scan(ctx: RuleContext) -> list[Draft]:
             continue
         if _examines_foreign_documents(ctx, stats):
             continue  # the work is in the $lookup's foreign collection: DL007's finding
+        if _reads_everything_by_design(stats):
+            continue
         impact = ctx.impact_of(stats)
         rec = esr_recommendation(ctx, stats)
         drafts.append(
@@ -142,6 +154,8 @@ def dl002_inefficient_index(ctx: RuleContext) -> list[Draft]:
             continue
         if max(stats.docs_per_returned, stats.keys_per_returned) < t.min_waste_ratio:
             continue
+        if _examines_foreign_documents(ctx, stats):
+            continue  # the examined entries belong to the $lookup's foreign collection
         impact = ctx.impact_of(stats)
         rec = esr_recommendation(ctx, stats)
         drafts.append(
@@ -174,6 +188,10 @@ def dl003_in_memory_sort(ctx: RuleContext) -> list[Draft]:
         work = max(stats.avg_docs_examined, stats.keys_examined / max(stats.count, 1))
         if work < t.min_sort_docs and stats.used_disk_count == 0:
             continue
+        if not raw_filter_and_sort(stats)[1] and stats.used_disk_count == 0:
+            # The sort is not one an index can provide: on a computed value (text score,
+            # $group output) or inside a $lookup. Only a spill to disk is still reported.
+            continue
         impact = ctx.impact_of(stats)
         rec = esr_recommendation(ctx, stats)
         evidence = _evidence(stats, impact)
@@ -199,6 +217,61 @@ def dl003_in_memory_sort(ctx: RuleContext) -> list[Draft]:
     return drafts
 
 
+def _correlated_fields(match: Any, variables: set[str]) -> list[str]:
+    """Foreign fields compared for equality with a `let` variable in a $lookup
+    sub-pipeline's leading {$match: {$expr: {$eq: ["$field", "$$var"]}}} (or an $and
+    of such comparisons). MongoDB can use an index on those fields since 5.0."""
+    if not isinstance(match, Mapping):
+        return []
+    expr = match.get("$expr")
+    if not isinstance(expr, Mapping):
+        return []
+    clauses = expr.get("$and") if "$and" in expr else [expr]
+    fields: list[str] = []
+    for clause in clauses if isinstance(clauses, list) else []:
+        if not isinstance(clause, Mapping) or not isinstance(clause.get("$eq"), list):
+            continue
+        args = clause["$eq"]
+        if len(args) != 2 or not all(isinstance(a, str) for a in args):
+            continue
+        field = next((a for a in args if a.startswith("$") and not a.startswith("$$")), None)
+        var = next((a for a in args if a.startswith("$$")), None)
+        if field and var and var[2:].split(".")[0] in variables and field[1:] not in fields:
+            fields.append(field[1:])
+    return fields
+
+
+def lookup_index_keys(lookup: Mapping[str, Any]) -> list[tuple[str, int]]:
+    """The index a $lookup needs on its foreign collection, or [] when it needs none.
+
+    localField/foreignField: the foreign field. A correlated sub-pipeline (`let` and
+    `pipeline`): the fields of its leading $expr equality match, then the sort that
+    directly follows it."""
+    foreign_field = lookup.get("foreignField")
+    if isinstance(foreign_field, str):
+        return [(foreign_field, 1)]
+    let = lookup.get("let")
+    pipeline = lookup.get("pipeline")
+    if not isinstance(let, Mapping) or not isinstance(pipeline, list) or not pipeline:
+        return []
+    first = pipeline[0]
+    if not isinstance(first, Mapping) or "$match" not in first:
+        return []
+    fields = _correlated_fields(first["$match"], {str(k) for k in let})
+    if not fields:
+        return []
+    keys = [(f, 1) for f in fields]
+    if len(pipeline) > 1 and isinstance(pipeline[1], Mapping):
+        sort = pipeline[1].get("$sort")
+        if isinstance(sort, Mapping):
+            keys += [
+                (str(k), 1 if v >= 0 else -1)
+                for k, v in sort.items()
+                if isinstance(v, int) and str(k) not in fields
+            ]
+    return keys
+
+
 def dl007_unindexed_lookup(ctx: RuleContext) -> list[Draft]:
     t = ctx.thresholds
     drafts: list[Draft] = []
@@ -213,10 +286,11 @@ def dl007_unindexed_lookup(ctx: RuleContext) -> list[Draft]:
             lookup = stage["$lookup"]
             if not isinstance(lookup, Mapping):
                 continue
-            foreign_field = lookup.get("foreignField")
             from_coll = lookup.get("from")
-            if not isinstance(foreign_field, str) or not isinstance(from_coll, str):
+            keys = lookup_index_keys(lookup)
+            if not keys or not isinstance(from_coll, str):
                 continue
+            foreign_field = keys[0][0]
             foreign_ns = f"{db}.{from_coll}"
             coll = ctx.collections.get(foreign_ns)
             if coll is None:
@@ -226,7 +300,6 @@ def dl007_unindexed_lookup(ctx: RuleContext) -> list[Draft]:
             if stats.avg_docs_examined < t.min_docs_examined:
                 continue
             impact = ctx.impact_of(stats)
-            keys = [(foreign_field, 1)]
             evidence = _evidence(stats, impact)
             evidence["foreign_collection"] = foreign_ns
             evidence["foreign_collection_docs"] = coll.count
@@ -250,7 +323,12 @@ def dl007_unindexed_lookup(ctx: RuleContext) -> list[Draft]:
                             title=f"Create index {format_keys(keys)} on {foreign_ns}",
                             rationale=(
                                 f"$lookup matches {foreign_field} once per input document; an "
-                                "index turns each match from a collection scan into an index seek."
+                                "index turns each match from a collection scan into an index seek"
+                                + (
+                                    " and returns the joined documents already sorted."
+                                    if len(keys) > 1
+                                    else "."
+                                )
                             ),
                             keys=keys,
                             index_name=index_name(keys),

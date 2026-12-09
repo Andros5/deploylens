@@ -83,8 +83,27 @@ An LLM reading the same raw profiler entries (qwen3.5:2b, same three seeds) reac
 precision and 27% recall, and flagged problems in both healthy controls on every seed.
 
 These scenarios were written by the author, so treat the 100% as "no regressions on known
-problems", not as accuracy in the wild. [docs/evaluation.md](docs/evaluation.md) covers the
-method, the LLM baseline and the threats to validity.
+problems", not as accuracy in the wild.
+
+### On data and queries the author did not design
+MongoDB's public sample datasets (`sample_mflix`, `sample_airbnb`, `sample_restaurants`)
+with 31 query templates copied from MongoDB's own code for them (the MFlix course app, the
+Node.js Quick Start, driver docs), scored against an oracle that measures every candidate
+index built from each query's fields (`make eval-external`):
+
+| | v1.0.0 | after fixing what it found |
+|---|---|---|
+| Precision / recall, MongoDB 9.0 | 68% / 100% | **88% / 100%** |
+| Precision / recall, MongoDB 8.0 | 73% / 100% | **94% / 100%** |
+| Recommended index within 25% of the best one measured (9.0) | 11 of 15 | 14 of 15 |
+
+It found two bugs the lab could not: `scan` failed on any query by `_id` (ObjectId literals
+could not be saved), and a correlated `$lookup` (the MFlix movie page) was blamed on the
+wrong index with no fix. Most v1.0.0 false positives were whole-collection reports no index
+can speed up. The fixes were made after seeing this data, so the "after" column is not
+held-out. [docs/evaluation.md](docs/evaluation.md#external-datasets) has the method, every
+miss and the limits; [docs/evaluation.md](docs/evaluation.md) also covers the LLM baseline
+and the threats to validity.
 
 ## Quick start
 
@@ -166,6 +185,7 @@ See [docs/architecture.md](docs/architecture.md) and the decision records in
 make sync lint test cov          # ruff, mypy --strict, ~100 tests, >= 90% branch coverage on analysis
 make up test-integration         # live tests against the lab
 make eval                        # held-out evaluation (+ LLM baseline if Ollama is running)
+make eval-external               # MongoDB sample datasets, queries from MongoDB's own code
 ```
 
 CI runs lint, unit tests on Python 3.11 and 3.13, integration tests against MongoDB 8.0

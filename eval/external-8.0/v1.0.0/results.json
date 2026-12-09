@@ -1,0 +1,2052 @@
+{
+ "tool_version": "1.0.0",
+ "finished_at": "2026-12-09T21:28:40+00:00",
+ "server_version": "8.0.40",
+ "options": {
+  "n_ops": 3000,
+  "seed": 2026,
+  "slowms": 0,
+  "rounds": 5,
+  "oracle_runs": 15,
+  "verify": true,
+  "allow_remote": false
+ },
+ "thresholds": {
+  "min_speedup": 2.0,
+  "min_saved_ms": 1.0
+ },
+ "workload_seconds": 148.0,
+ "analysis_seconds": 5.97,
+ "operations": 3002,
+ "shapes_captured": 32,
+ "templates": [
+  {
+   "tid": "X01",
+   "name": "home page (sorted by reviews)",
+   "ns": "sample_mflix.movies",
+   "source": "https://github.com/mongodb-university/mflix-python/blob/master/mflix/db.py",
+   "write": false,
+   "executions": 475,
+   "shapes": [
+    "25272e3f15c138f5"
+   ],
+   "rules": [
+    "DL001",
+    "DL003"
+   ],
+   "other_rules": [],
+   "detected": true,
+   "recommendations": [
+    {
+     "rec_id": "R-15f030a3",
+     "verdict": null,
+     "p95_change_pct": null
+    }
+   ],
+   "truth": true,
+   "oracle": {
+    "measured": true,
+    "base_ms": 13.249,
+    "base_ms_runs": [
+     13.297,
+     13.202
+    ],
+    "plan": {
+     "stages": [
+      "COLLSCAN",
+      "SORT"
+     ],
+     "docs_examined": 21349,
+     "keys_examined": 0,
+     "n_returned": 20
+    },
+    "candidates": 1,
+    "best": {
+     "ns": "sample_mflix.movies",
+     "keys": [
+      [
+       "tomatoes.viewer.numReviews",
+       -1
+      ]
+     ],
+     "ms": 1.391511999827344
+    },
+    "best_ms": 1.392,
+    "speedup": 9.52,
+    "truth": true,
+    "deploylens_indexes": [
+     {
+      "ns": "sample_mflix.movies",
+      "keys": [
+       [
+        "tomatoes.viewer.numReviews",
+        -1
+       ]
+      ],
+      "ms": 1.418199999989156,
+      "exists": false
+     }
+    ]
+   },
+   "good_fix": true
+  },
+  {
+   "tid": "X02",
+   "name": "home page count",
+   "ns": "sample_mflix.movies",
+   "source": "https://github.com/mongodb-university/mflix-python/blob/master/mflix/db.py",
+   "write": false,
+   "executions": 119,
+   "shapes": [
+    "df65613353dba18b"
+   ],
+   "rules": [
+    "DL001"
+   ],
+   "other_rules": [],
+   "detected": true,
+   "recommendations": [],
+   "truth": false,
+   "oracle": {
+    "measured": true,
+    "base_ms": 6.396,
+    "base_ms_runs": [
+     7.025,
+     5.768
+    ],
+    "plan": {
+     "stages": [],
+     "docs_examined": 0,
+     "keys_examined": 0,
+     "n_returned": 0
+    },
+    "candidates": 0,
+    "best": null,
+    "best_ms": null,
+    "speedup": null,
+    "truth": false,
+    "deploylens_indexes": []
+   },
+   "good_fix": false
+  },
+  {
+   "tid": "X03",
+   "name": "search by cast",
+   "ns": "sample_mflix.movies",
+   "source": "https://github.com/mongodb-university/mflix-python/blob/master/mflix/db.py",
+   "write": false,
+   "executions": 237,
+   "shapes": [
+    "d92e930f9a42d5ae"
+   ],
+   "rules": [
+    "DL001",
+    "DL003"
+   ],
+   "other_rules": [],
+   "detected": true,
+   "recommendations": [
+    {
+     "rec_id": "R-33a1501d",
+     "verdict": null,
+     "p95_change_pct": null
+    }
+   ],
+   "truth": true,
+   "oracle": {
+    "measured": true,
+    "base_ms": 13.225,
+    "base_ms_runs": [
+     15.553,
+     10.898
+    ],
+    "plan": {
+     "stages": [
+      "COLLSCAN",
+      "SORT"
+     ],
+     "docs_examined": 21349,
+     "keys_examined": 0,
+     "n_returned": 1
+    },
+    "candidates": 4,
+    "best": {
+     "ns": "sample_mflix.movies",
+     "keys": [
+      [
+       "cast",
+       1
+      ],
+      [
+       "tomatoes.viewer.numReviews",
+       -1
+      ]
+     ],
+     "ms": 0.8518909999111202
+    },
+    "best_ms": 0.852,
+    "speedup": 15.52,
+    "truth": true,
+    "deploylens_indexes": [
+     {
+      "ns": "sample_mflix.movies",
+      "keys": [
+       [
+        "cast",
+        1
+       ],
+       [
+        "tomatoes.viewer.numReviews",
+        -1
+       ]
+      ],
+      "ms": 0.896649999958754,
+      "exists": false
+     }
+    ]
+   },
+   "good_fix": true
+  },
+  {
+   "tid": "X04",
+   "name": "search by cast count",
+   "ns": "sample_mflix.movies",
+   "source": "https://github.com/mongodb-university/mflix-python/blob/master/mflix/db.py",
+   "write": false,
+   "executions": 63,
+   "shapes": [
+    "ffe565d399f16958"
+   ],
+   "rules": [
+    "DL001"
+   ],
+   "other_rules": [],
+   "detected": true,
+   "recommendations": [
+    {
+     "rec_id": "R-eeb5db93",
+     "verdict": null,
+     "p95_change_pct": null
+    }
+   ],
+   "truth": true,
+   "oracle": {
+    "measured": true,
+    "base_ms": 8.764,
+    "base_ms_runs": [
+     8.672,
+     8.856
+    ],
+    "plan": {
+     "stages": [
+      "COLLSCAN"
+     ],
+     "docs_examined": 21349,
+     "keys_examined": 0,
+     "n_returned": 0
+    },
+    "candidates": 1,
+    "best": {
+     "ns": "sample_mflix.movies",
+     "keys": [
+      [
+       "cast",
+       1
+      ]
+     ],
+     "ms": 0.8824389999517734
+    },
+    "best_ms": 0.882,
+    "speedup": 9.93,
+    "truth": true,
+    "deploylens_indexes": [
+     {
+      "ns": "sample_mflix.movies",
+      "keys": [
+       [
+        "cast",
+        1
+       ]
+      ],
+      "ms": 0.8805429999938497,
+      "exists": false
+     }
+    ]
+   },
+   "good_fix": true
+  },
+  {
+   "tid": "X05",
+   "name": "search by genre",
+   "ns": "sample_mflix.movies",
+   "source": "https://github.com/mongodb-university/mflix-python/blob/master/mflix/db.py",
+   "write": false,
+   "executions": 237,
+   "shapes": [
+    "a2af2104a28220b1"
+   ],
+   "rules": [
+    "DL001",
+    "DL003"
+   ],
+   "other_rules": [],
+   "detected": true,
+   "recommendations": [
+    {
+     "rec_id": "R-eedbe772",
+     "verdict": null,
+     "p95_change_pct": null
+    }
+   ],
+   "truth": true,
+   "oracle": {
+    "measured": true,
+    "base_ms": 9.802,
+    "base_ms_runs": [
+     8.663,
+     10.941
+    ],
+    "plan": {
+     "stages": [
+      "COLLSCAN",
+      "SORT"
+     ],
+     "docs_examined": 21349,
+     "keys_examined": 0,
+     "n_returned": 20
+    },
+    "candidates": 4,
+    "best": {
+     "ns": "sample_mflix.movies",
+     "keys": [
+      [
+       "genres",
+       1
+      ],
+      [
+       "tomatoes.viewer.numReviews",
+       -1
+      ]
+     ],
+     "ms": 1.0995469999670604
+    },
+    "best_ms": 1.1,
+    "speedup": 8.91,
+    "truth": true,
+    "deploylens_indexes": [
+     {
+      "ns": "sample_mflix.movies",
+      "keys": [
+       [
+        "genres",
+        1
+       ],
+       [
+        "tomatoes.viewer.numReviews",
+        -1
+       ]
+      ],
+      "ms": 1.0482440000032511,
+      "exists": false
+     }
+    ]
+   },
+   "good_fix": true
+  },
+  {
+   "tid": "X06",
+   "name": "search by genre count",
+   "ns": "sample_mflix.movies",
+   "source": "https://github.com/mongodb-university/mflix-python/blob/master/mflix/db.py",
+   "write": false,
+   "executions": 63,
+   "shapes": [
+    "0ec7593ad8216a42"
+   ],
+   "rules": [
+    "DL001"
+   ],
+   "other_rules": [],
+   "detected": true,
+   "recommendations": [
+    {
+     "rec_id": "R-9037b7c2",
+     "verdict": null,
+     "p95_change_pct": null
+    }
+   ],
+   "truth": true,
+   "oracle": {
+    "measured": true,
+    "base_ms": 6.588,
+    "base_ms_runs": [
+     6.741,
+     6.436
+    ],
+    "plan": {
+     "stages": [
+      "COLLSCAN"
+     ],
+     "docs_examined": 21349,
+     "keys_examined": 0,
+     "n_returned": 0
+    },
+    "candidates": 1,
+    "best": {
+     "ns": "sample_mflix.movies",
+     "keys": [
+      [
+       "genres",
+       1
+      ]
+     ],
+     "ms": 1.0222769999472803
+    },
+    "best_ms": 1.022,
+    "speedup": 6.44,
+    "truth": true,
+    "deploylens_indexes": [
+     {
+      "ns": "sample_mflix.movies",
+      "keys": [
+       [
+        "genres",
+        1
+       ]
+      ],
+      "ms": 1.3370540000323672,
+      "exists": false
+     }
+    ]
+   },
+   "good_fix": true
+  },
+  {
+   "tid": "X07",
+   "name": "full-text search",
+   "ns": "sample_mflix.movies",
+   "source": "https://github.com/mongodb-university/mflix-python/blob/master/mflix/db.py",
+   "write": false,
+   "executions": 158,
+   "shapes": [
+    "d445949b22092393"
+   ],
+   "rules": [
+    "DL003"
+   ],
+   "other_rules": [],
+   "detected": true,
+   "recommendations": [],
+   "truth": false,
+   "oracle": {
+    "measured": true,
+    "base_ms": 0.834,
+    "base_ms_runs": [
+     0.812,
+     0.856
+    ],
+    "plan": {
+     "stages": [
+      "IXSCAN",
+      "SORT",
+      "TEXT_MATCH"
+     ],
+     "docs_examined": 24,
+     "keys_examined": 24,
+     "n_returned": 20
+    },
+    "candidates": 0,
+    "best": null,
+    "best_ms": null,
+    "speedup": null,
+    "truth": false,
+    "deploylens_indexes": []
+   },
+   "good_fix": false
+  },
+  {
+   "tid": "X08",
+   "name": "faceted search",
+   "ns": "sample_mflix.movies",
+   "source": "https://github.com/mongodb-university/mflix-python/blob/master/mflix/db.py",
+   "write": false,
+   "executions": 79,
+   "shapes": [
+    "f1e2c7804a9722af"
+   ],
+   "rules": [
+    "DL001",
+    "DL003"
+   ],
+   "other_rules": [],
+   "detected": true,
+   "recommendations": [
+    {
+     "rec_id": "R-33a1501d",
+     "verdict": null,
+     "p95_change_pct": null
+    }
+   ],
+   "truth": true,
+   "oracle": {
+    "measured": true,
+    "base_ms": 10.207,
+    "base_ms_runs": [
+     11.443,
+     8.971
+    ],
+    "plan": {
+     "stages": [
+      "COLLSCAN",
+      "SORT"
+     ],
+     "docs_examined": 21349,
+     "keys_examined": 0,
+     "n_returned": 3
+    },
+    "candidates": 4,
+    "best": {
+     "ns": "sample_mflix.movies",
+     "keys": [
+      [
+       "cast",
+       1
+      ],
+      [
+       "tomatoes.viewer.numReviews",
+       -1
+      ]
+     ],
+     "ms": 1.036814000144659
+    },
+    "best_ms": 1.037,
+    "speedup": 9.84,
+    "truth": true,
+    "deploylens_indexes": [
+     {
+      "ns": "sample_mflix.movies",
+      "keys": [
+       [
+        "cast",
+        1
+       ],
+       [
+        "tomatoes.viewer.numReviews",
+        -1
+       ]
+      ],
+      "ms": 0.9082560000024387,
+      "exists": false
+     }
+    ]
+   },
+   "good_fix": true
+  },
+  {
+   "tid": "X09",
+   "name": "movie page with comments ($lookup let/pipeline)",
+   "ns": "sample_mflix.movies",
+   "source": "https://github.com/mongodb-university/mflix-python/blob/master/mflix/db.py",
+   "write": false,
+   "executions": 317,
+   "shapes": [
+    "4e79b6008c08e879"
+   ],
+   "rules": [
+    "DL002",
+    "DL003"
+   ],
+   "other_rules": [],
+   "detected": true,
+   "recommendations": [],
+   "truth": true,
+   "oracle": {
+    "measured": true,
+    "base_ms": 11.94,
+    "base_ms_runs": [
+     11.927,
+     11.954
+    ],
+    "plan": {
+     "stages": [
+      "IXSCAN"
+     ],
+     "docs_examined": 1,
+     "keys_examined": 1,
+     "n_returned": 1
+    },
+    "candidates": 4,
+    "best": {
+     "ns": "sample_mflix.comments",
+     "keys": [
+      [
+       "movie_id",
+       1
+      ]
+     ],
+     "ms": 0.9148199999344797
+    },
+    "best_ms": 0.915,
+    "speedup": 13.05,
+    "truth": true,
+    "deploylens_indexes": []
+   },
+   "good_fix": false
+  },
+  {
+   "tid": "X10",
+   "name": "list all genres",
+   "ns": "sample_mflix.movies",
+   "source": "https://github.com/mongodb-university/mflix-python/blob/master/mflix/db.py",
+   "write": false,
+   "executions": 40,
+   "shapes": [
+    "a10fb398569997dd"
+   ],
+   "rules": [
+    "DL001"
+   ],
+   "other_rules": [],
+   "detected": true,
+   "recommendations": [],
+   "truth": false,
+   "oracle": {
+    "measured": true,
+    "base_ms": 21.61,
+    "base_ms_runs": [
+     21.969,
+     21.251
+    ],
+    "plan": {
+     "stages": [
+      "COLLSCAN"
+     ],
+     "docs_examined": 21349,
+     "keys_examined": 0,
+     "n_returned": 21349
+    },
+    "candidates": 0,
+    "best": null,
+    "best_ms": null,
+    "speedup": null,
+    "truth": false,
+    "deploylens_indexes": []
+   },
+   "good_fix": false
+  },
+  {
+   "tid": "X11",
+   "name": "post a comment",
+   "ns": "sample_mflix.comments",
+   "source": "https://github.com/mongodb-university/mflix-python/blob/master/mflix/db.py",
+   "write": true,
+   "executions": 63,
+   "shapes": [
+    "82a2a99e964e667a"
+   ],
+   "rules": [],
+   "other_rules": [],
+   "detected": false,
+   "recommendations": [],
+   "truth": false,
+   "oracle": {
+    "measured": false,
+    "deploylens_indexes": []
+   },
+   "good_fix": false
+  },
+  {
+   "tid": "X12",
+   "name": "edit own comment",
+   "ns": "sample_mflix.comments",
+   "source": "https://github.com/mongodb-university/mflix-python/blob/master/mflix/db.py",
+   "write": true,
+   "executions": 24,
+   "shapes": [
+    "ea61942be7394008"
+   ],
+   "rules": [],
+   "other_rules": [],
+   "detected": false,
+   "recommendations": [],
+   "truth": false,
+   "oracle": {
+    "measured": false,
+    "deploylens_indexes": []
+   },
+   "good_fix": false
+  },
+  {
+   "tid": "X13",
+   "name": "delete own comment",
+   "ns": "sample_mflix.comments",
+   "source": "https://github.com/mongodb-university/mflix-python/blob/master/mflix/db.py",
+   "write": true,
+   "executions": 16,
+   "shapes": [
+    "5ff440cd829d64ca"
+   ],
+   "rules": [],
+   "other_rules": [],
+   "detected": false,
+   "recommendations": [],
+   "truth": false,
+   "oracle": {
+    "measured": false,
+    "deploylens_indexes": []
+   },
+   "good_fix": false
+  },
+  {
+   "tid": "X14",
+   "name": "log in (user by email)",
+   "ns": "sample_mflix.users",
+   "source": "https://github.com/mongodb-university/mflix-python/blob/master/mflix/db.py",
+   "write": false,
+   "executions": 119,
+   "shapes": [
+    "be75d2c3ffd47cb5"
+   ],
+   "rules": [],
+   "other_rules": [],
+   "detected": false,
+   "recommendations": [],
+   "truth": false,
+   "oracle": {
+    "measured": true,
+    "base_ms": 0.531,
+    "base_ms_runs": [
+     0.573,
+     0.49
+    ],
+    "plan": {
+     "stages": [
+      "IXSCAN"
+     ],
+     "docs_examined": 1,
+     "keys_examined": 1,
+     "n_returned": 1
+    },
+    "candidates": 1,
+    "best": {
+     "ns": "sample_mflix.users",
+     "keys": [
+      [
+       "email",
+       1
+      ]
+     ],
+     "ms": 0.5141960000401014
+    },
+    "best_ms": 0.514,
+    "speedup": 1.03,
+    "truth": false,
+    "deploylens_indexes": []
+   },
+   "good_fix": false
+  },
+  {
+   "tid": "X15",
+   "name": "read session",
+   "ns": "sample_mflix.sessions",
+   "source": "https://github.com/mongodb-university/mflix-python/blob/master/mflix/db.py",
+   "write": false,
+   "executions": 119,
+   "shapes": [
+    "d740c407a6ffdb68"
+   ],
+   "rules": [],
+   "other_rules": [],
+   "detected": false,
+   "recommendations": [],
+   "truth": false,
+   "oracle": {
+    "measured": true,
+    "base_ms": 0.461,
+    "base_ms_runs": [
+     0.464,
+     0.458
+    ],
+    "plan": {
+     "stages": [
+      "IXSCAN"
+     ],
+     "docs_examined": 0,
+     "keys_examined": 0,
+     "n_returned": 0
+    },
+    "candidates": 1,
+    "best": {
+     "ns": "sample_mflix.sessions",
+     "keys": [
+      [
+       "user_id",
+       1
+      ]
+     ],
+     "ms": 0.5803660001220123
+    },
+    "best_ms": 0.58,
+    "speedup": 0.79,
+    "truth": false,
+    "deploylens_indexes": []
+   },
+   "good_fix": false
+  },
+  {
+   "tid": "X16",
+   "name": "store session (upsert)",
+   "ns": "sample_mflix.sessions",
+   "source": "https://github.com/mongodb-university/mflix-python/blob/master/mflix/db.py",
+   "write": true,
+   "executions": 40,
+   "shapes": [
+    "ad4fbf22572cee52"
+   ],
+   "rules": [],
+   "other_rules": [],
+   "detected": false,
+   "recommendations": [],
+   "truth": false,
+   "oracle": {
+    "measured": true,
+    "base_ms": 0.544,
+    "base_ms_runs": [
+     0.547,
+     0.54
+    ],
+    "plan": {
+     "stages": [
+      "IXSCAN"
+     ],
+     "docs_examined": 0,
+     "keys_examined": 0,
+     "n_returned": 0
+    },
+    "candidates": 1,
+    "best": {
+     "ns": "sample_mflix.sessions",
+     "keys": [
+      [
+       "user_id",
+       1
+      ]
+     ],
+     "ms": 0.5333430001428496
+    },
+    "best_ms": 0.533,
+    "speedup": 1.02,
+    "truth": false,
+    "deploylens_indexes": []
+   },
+   "good_fix": false
+  },
+  {
+   "tid": "X17",
+   "name": "top 20 commenters report",
+   "ns": "sample_mflix.comments",
+   "source": "https://github.com/mongodb-university/mflix-python/blob/master/mflix/db.py",
+   "write": false,
+   "executions": 16,
+   "shapes": [
+    "1f7909526629d498"
+   ],
+   "rules": [
+    "DL001",
+    "DL003"
+   ],
+   "other_rules": [],
+   "detected": true,
+   "recommendations": [],
+   "truth": false,
+   "oracle": {
+    "measured": true,
+    "base_ms": 8.885,
+    "base_ms_runs": [
+     8.625,
+     9.146
+    ],
+    "plan": {
+     "stages": [
+      "COLLSCAN"
+     ],
+     "docs_examined": 41126,
+     "keys_examined": 0,
+     "n_returned": 234
+    },
+    "candidates": 0,
+    "best": null,
+    "best_ms": null,
+    "speedup": null,
+    "truth": false,
+    "deploylens_indexes": []
+   },
+   "good_fix": false
+  },
+  {
+   "tid": "X18",
+   "name": "findOne by title, best rated",
+   "ns": "sample_mflix.movies",
+   "source": "https://www.mongodb.com/docs/drivers/node/current/usage-examples/find",
+   "write": false,
+   "executions": 119,
+   "shapes": [
+    "619e23f6c82861c1"
+   ],
+   "rules": [
+    "DL001",
+    "DL003"
+   ],
+   "other_rules": [],
+   "detected": true,
+   "recommendations": [
+    {
+     "rec_id": "R-a2f61b92",
+     "verdict": null,
+     "p95_change_pct": null
+    }
+   ],
+   "truth": true,
+   "oracle": {
+    "measured": true,
+    "base_ms": 10.955,
+    "base_ms_runs": [
+     11.487,
+     10.423
+    ],
+    "plan": {
+     "stages": [
+      "COLLSCAN",
+      "SORT"
+     ],
+     "docs_examined": 21349,
+     "keys_examined": 0,
+     "n_returned": 1
+    },
+    "candidates": 4,
+    "best": {
+     "ns": "sample_mflix.movies",
+     "keys": [
+      [
+       "title",
+       1
+      ]
+     ],
+     "ms": 0.9713200001897349
+    },
+    "best_ms": 0.971,
+    "speedup": 11.28,
+    "truth": true,
+    "deploylens_indexes": [
+     {
+      "ns": "sample_mflix.movies",
+      "keys": [
+       [
+        "title",
+        1
+       ],
+       [
+        "imdb.rating",
+        -1
+       ]
+      ],
+      "ms": 0.9712820001368527,
+      "exists": false
+     }
+    ]
+   },
+   "good_fix": true
+  },
+  {
+   "tid": "X19",
+   "name": "short films sorted by title",
+   "ns": "sample_mflix.movies",
+   "source": "https://www.mongodb.com/docs/drivers/node/current/usage-examples/find",
+   "write": false,
+   "executions": 40,
+   "shapes": [
+    "27bf62fad7238970"
+   ],
+   "rules": [
+    "DL001",
+    "DL003"
+   ],
+   "other_rules": [],
+   "detected": true,
+   "recommendations": [
+    {
+     "rec_id": "R-7d140d0d",
+     "verdict": null,
+     "p95_change_pct": null
+    }
+   ],
+   "truth": true,
+   "oracle": {
+    "measured": true,
+    "base_ms": 12.969,
+    "base_ms_runs": [
+     12.017,
+     13.922
+    ],
+    "plan": {
+     "stages": [
+      "COLLSCAN",
+      "SORT"
+     ],
+     "docs_examined": 21349,
+     "keys_examined": 0,
+     "n_returned": 233
+    },
+    "candidates": 4,
+    "best": {
+     "ns": "sample_mflix.movies",
+     "keys": [
+      [
+       "runtime",
+       1
+      ],
+      [
+       "title",
+       1
+      ]
+     ],
+     "ms": 2.939900999990641
+    },
+    "best_ms": 2.94,
+    "speedup": 4.41,
+    "truth": true,
+    "deploylens_indexes": []
+   },
+   "good_fix": false
+  },
+  {
+   "tid": "X20",
+   "name": "latest movie with a title",
+   "ns": "sample_mflix.movies",
+   "source": "https://www.mongodb.com/developer/languages/python/python-quickstart-aggregation",
+   "write": false,
+   "executions": 40,
+   "shapes": [
+    "7d3d6fb9e5d66962"
+   ],
+   "rules": [
+    "DL001",
+    "DL003"
+   ],
+   "other_rules": [],
+   "detected": true,
+   "recommendations": [
+    {
+     "rec_id": "R-44ddbb33",
+     "verdict": null,
+     "p95_change_pct": null
+    }
+   ],
+   "truth": true,
+   "oracle": {
+    "measured": true,
+    "base_ms": 8.096,
+    "base_ms_runs": [
+     8.628,
+     7.563
+    ],
+    "plan": {
+     "stages": [
+      "COLLSCAN",
+      "SORT"
+     ],
+     "docs_examined": 21349,
+     "keys_examined": 0,
+     "n_returned": 1
+    },
+    "candidates": 4,
+    "best": {
+     "ns": "sample_mflix.movies",
+     "keys": [
+      [
+       "title",
+       1
+      ]
+     ],
+     "ms": 1.165554999943197
+    },
+    "best_ms": 1.166,
+    "speedup": 6.95,
+    "truth": true,
+    "deploylens_indexes": [
+     {
+      "ns": "sample_mflix.movies",
+      "keys": [
+       [
+        "title",
+        1
+       ],
+       [
+        "year",
+        -1
+       ]
+      ],
+      "ms": 0.8577920000334416,
+      "exists": false
+     }
+    ]
+   },
+   "good_fix": true
+  },
+  {
+   "tid": "X21",
+   "name": "first 5 movies with their comments",
+   "ns": "sample_mflix.movies",
+   "source": "https://www.mongodb.com/developer/languages/python/python-quickstart-aggregation",
+   "write": false,
+   "executions": 24,
+   "shapes": [
+    "4caa64082937cafe"
+   ],
+   "rules": [
+    "DL007"
+   ],
+   "other_rules": [],
+   "detected": true,
+   "recommendations": [
+    {
+     "rec_id": "R-99f35867",
+     "verdict": null,
+     "p95_change_pct": null
+    }
+   ],
+   "truth": true,
+   "oracle": {
+    "measured": true,
+    "base_ms": 39.794,
+    "base_ms_runs": [
+     46.434,
+     33.154
+    ],
+    "plan": {
+     "stages": [
+      "COLLSCAN",
+      "EQ_LOOKUP"
+     ],
+     "docs_examined": 205635,
+     "keys_examined": 0,
+     "n_returned": 5
+    },
+    "candidates": 1,
+    "best": {
+     "ns": "sample_mflix.comments",
+     "keys": [
+      [
+       "movie_id",
+       1
+      ]
+     ],
+     "ms": 1.2504530000114755
+    },
+    "best_ms": 1.25,
+    "speedup": 31.82,
+    "truth": true,
+    "deploylens_indexes": [
+     {
+      "ns": "sample_mflix.comments",
+      "keys": [
+       [
+        "movie_id",
+        1
+       ]
+      ],
+      "ms": 1.1440880000463949,
+      "exists": false
+     }
+    ]
+   },
+   "good_fix": true
+  },
+  {
+   "tid": "X22",
+   "name": "5 movies with more than 2 comments",
+   "ns": "sample_mflix.movies",
+   "source": "https://www.mongodb.com/developer/languages/python/python-quickstart-aggregation",
+   "write": false,
+   "executions": 16,
+   "shapes": [
+    "531a4673884dc34d"
+   ],
+   "rules": [
+    "DL007"
+   ],
+   "other_rules": [],
+   "detected": true,
+   "recommendations": [
+    {
+     "rec_id": "R-99f35867",
+     "verdict": null,
+     "p95_change_pct": null
+    }
+   ],
+   "truth": true,
+   "oracle": {
+    "measured": true,
+    "base_ms": 6769.141,
+    "base_ms_runs": [
+     6888.411,
+     6649.872
+    ],
+    "plan": {
+     "stages": [
+      "COLLSCAN",
+      "EQ_LOOKUP"
+     ],
+     "docs_examined": 40797984,
+     "keys_examined": 0,
+     "n_returned": 992
+    },
+    "candidates": 1,
+    "best": {
+     "ns": "sample_mflix.comments",
+     "keys": [
+      [
+       "movie_id",
+       1
+      ]
+     ],
+     "ms": 12.916342999687913
+    },
+    "best_ms": 12.916,
+    "speedup": 524.08,
+    "truth": true,
+    "deploylens_indexes": [
+     {
+      "ns": "sample_mflix.comments",
+      "keys": [
+       [
+        "movie_id",
+        1
+       ]
+      ],
+      "ms": 9.342812000340928,
+      "exists": false
+     }
+    ]
+   },
+   "good_fix": true
+  },
+  {
+   "tid": "X23",
+   "name": "movies per year",
+   "ns": "sample_mflix.movies",
+   "source": "https://www.mongodb.com/developer/languages/python/python-quickstart-aggregation",
+   "write": false,
+   "executions": 16,
+   "shapes": [
+    "740b9cc34b48881b"
+   ],
+   "rules": [
+    "DL001",
+    "DL003"
+   ],
+   "other_rules": [],
+   "detected": true,
+   "recommendations": [
+    {
+     "rec_id": "R-75113161",
+     "verdict": null,
+     "p95_change_pct": null
+    }
+   ],
+   "truth": true,
+   "oracle": {
+    "measured": true,
+    "base_ms": 15.303,
+    "base_ms_runs": [
+     15.557,
+     15.049
+    ],
+    "plan": {
+     "stages": [
+      "COLLSCAN"
+     ],
+     "docs_examined": 21349,
+     "keys_examined": 0,
+     "n_returned": 108
+    },
+    "candidates": 1,
+    "best": {
+     "ns": "sample_mflix.movies",
+     "keys": [
+      [
+       "year",
+       1
+      ]
+     ],
+     "ms": 5.480408000039461
+    },
+    "best_ms": 5.48,
+    "speedup": 2.79,
+    "truth": true,
+    "deploylens_indexes": [
+     {
+      "ns": "sample_mflix.movies",
+      "keys": [
+       [
+        "year",
+        1
+       ]
+      ],
+      "ms": 7.015358999979071,
+      "exists": false
+     }
+    ]
+   },
+   "good_fix": true
+  },
+  {
+   "tid": "X24",
+   "name": "average rating per genre",
+   "ns": "sample_mflix.movies",
+   "source": "https://www.mongodb.com/docs/mongodb-shell/run-agg-pipelines",
+   "write": false,
+   "executions": 16,
+   "shapes": [
+    "74926add2e9610eb"
+   ],
+   "rules": [
+    "DL001",
+    "DL003"
+   ],
+   "other_rules": [],
+   "detected": true,
+   "recommendations": [],
+   "truth": false,
+   "oracle": {
+    "measured": true,
+    "base_ms": 26.379,
+    "base_ms_runs": [
+     25.487,
+     27.27
+    ],
+    "plan": {
+     "stages": [
+      "COLLSCAN"
+     ],
+     "docs_examined": 21349,
+     "keys_examined": 0,
+     "n_returned": 21349
+    },
+    "candidates": 0,
+    "best": null,
+    "best_ms": null,
+    "speedup": null,
+    "truth": false,
+    "deploylens_indexes": []
+   },
+   "good_fix": false
+  },
+  {
+   "tid": "X25",
+   "name": "listing by name",
+   "ns": "sample_airbnb.listingsAndReviews",
+   "source": "https://github.com/mongodb-developer/nodejs-quickstart",
+   "write": false,
+   "executions": 158,
+   "shapes": [
+    "580d27f2652450f6"
+   ],
+   "rules": [],
+   "other_rules": [],
+   "detected": false,
+   "recommendations": [],
+   "truth": false,
+   "oracle": {
+    "measured": true,
+    "base_ms": 0.582,
+    "base_ms_runs": [
+     0.614,
+     0.549
+    ],
+    "plan": {
+     "stages": [
+      "IXSCAN"
+     ],
+     "docs_examined": 1,
+     "keys_examined": 1,
+     "n_returned": 1
+    },
+    "candidates": 0,
+    "best": null,
+    "best_ms": null,
+    "speedup": null,
+    "truth": false,
+    "deploylens_indexes": []
+   },
+   "good_fix": false
+  },
+  {
+   "tid": "X26",
+   "name": "min bedrooms and bathrooms, newest reviews",
+   "ns": "sample_airbnb.listingsAndReviews",
+   "source": "https://github.com/mongodb-developer/nodejs-quickstart",
+   "write": false,
+   "executions": 119,
+   "shapes": [
+    "d71c7b1489d162ac"
+   ],
+   "rules": [
+    "DL001",
+    "DL003"
+   ],
+   "other_rules": [],
+   "detected": true,
+   "recommendations": [
+    {
+     "rec_id": "R-286b377f",
+     "verdict": null,
+     "p95_change_pct": null
+    }
+   ],
+   "truth": true,
+   "oracle": {
+    "measured": true,
+    "base_ms": 10.306,
+    "base_ms_runs": [
+     8.954,
+     11.659
+    ],
+    "plan": {
+     "stages": [
+      "COLLSCAN",
+      "SORT"
+     ],
+     "docs_examined": 5555,
+     "keys_examined": 0,
+     "n_returned": 5
+    },
+    "candidates": 15,
+    "best": {
+     "ns": "sample_airbnb.listingsAndReviews",
+     "keys": [
+      [
+       "bedrooms",
+       1
+      ],
+      [
+       "last_review",
+       -1
+      ]
+     ],
+     "ms": 2.4926549999690906
+    },
+    "best_ms": 2.493,
+    "speedup": 4.13,
+    "truth": true,
+    "deploylens_indexes": []
+   },
+   "good_fix": false
+  },
+  {
+   "tid": "X27",
+   "name": "cheapest suburbs in a market",
+   "ns": "sample_airbnb.listingsAndReviews",
+   "source": "https://github.com/mongodb-developer/nodejs-quickstart",
+   "write": false,
+   "executions": 63,
+   "shapes": [
+    "442ad32a7637ba6e"
+   ],
+   "rules": [
+    "DL001",
+    "DL003"
+   ],
+   "other_rules": [],
+   "detected": true,
+   "recommendations": [
+    {
+     "rec_id": "R-fd6311df",
+     "verdict": null,
+     "p95_change_pct": null
+    }
+   ],
+   "truth": true,
+   "oracle": {
+    "measured": true,
+    "base_ms": 14.138,
+    "base_ms_runs": [
+     16.161,
+     12.115
+    ],
+    "plan": {
+     "stages": [
+      "COLLSCAN"
+     ],
+     "docs_examined": 5555,
+     "keys_examined": 0,
+     "n_returned": 1
+    },
+    "candidates": 85,
+    "best": {
+     "ns": "sample_airbnb.listingsAndReviews",
+     "keys": [
+      [
+       "room_type",
+       1
+      ],
+      [
+       "address.market",
+       1
+      ],
+      [
+       "bedrooms",
+       1
+      ]
+     ],
+     "ms": 1.3423010000224167
+    },
+    "best_ms": 1.342,
+    "speedup": 10.53,
+    "truth": true,
+    "deploylens_indexes": [
+     {
+      "ns": "sample_airbnb.listingsAndReviews",
+      "keys": [
+       [
+        "address.country",
+        1
+       ],
+       [
+        "address.market",
+        1
+       ],
+       [
+        "bedrooms",
+        1
+       ],
+       [
+        "room_type",
+        1
+       ],
+       [
+        "address.suburb",
+        1
+       ]
+      ],
+      "ms": 1.529852000203391,
+      "exists": false
+     }
+    ]
+   },
+   "good_fix": true
+  },
+  {
+   "tid": "X28",
+   "name": "update listing by name",
+   "ns": "sample_airbnb.listingsAndReviews",
+   "source": "https://github.com/mongodb-developer/nodejs-quickstart",
+   "write": true,
+   "executions": 40,
+   "shapes": [
+    "2633f00a37d3c288"
+   ],
+   "rules": [],
+   "other_rules": [],
+   "detected": false,
+   "recommendations": [],
+   "truth": false,
+   "oracle": {
+    "measured": true,
+    "base_ms": 0.567,
+    "base_ms_runs": [
+     0.552,
+     0.582
+    ],
+    "plan": {
+     "stages": [
+      "IXSCAN"
+     ],
+     "docs_examined": 1,
+     "keys_examined": 1,
+     "n_returned": 1
+    },
+    "candidates": 0,
+    "best": null,
+    "best_ms": null,
+    "speedup": null,
+    "truth": false,
+    "deploylens_indexes": []
+   },
+   "good_fix": false
+  },
+  {
+   "tid": "X29",
+   "name": "set missing property type",
+   "ns": "sample_airbnb.listingsAndReviews",
+   "source": "https://github.com/mongodb-developer/nodejs-quickstart",
+   "write": true,
+   "executions": 8,
+   "shapes": [
+    "069e66f1c43ed64d"
+   ],
+   "rules": [],
+   "other_rules": [],
+   "detected": false,
+   "recommendations": [],
+   "truth": false,
+   "oracle": {
+    "measured": true,
+    "base_ms": 0.559,
+    "base_ms_runs": [
+     0.561,
+     0.557
+    ],
+    "plan": {
+     "stages": [
+      "IXSCAN"
+     ],
+     "docs_examined": 0,
+     "keys_examined": 0,
+     "n_returned": 0
+    },
+    "candidates": 1,
+    "best": {
+     "ns": "sample_airbnb.listingsAndReviews",
+     "keys": [
+      [
+       "property_type",
+       1
+      ]
+     ],
+     "ms": 0.5379559997891192
+    },
+    "best_ms": 0.538,
+    "speedup": 1.04,
+    "truth": false,
+    "deploylens_indexes": []
+   },
+   "good_fix": false
+  },
+  {
+   "tid": "X30",
+   "name": "first restaurant of a cuisine",
+   "ns": "sample_restaurants.restaurants",
+   "source": "https://www.mongodb.com/docs/languages/python/pymongo-driver/current/crud/query/find",
+   "write": false,
+   "executions": 79,
+   "shapes": [
+    "6abe0d7a3d978c04"
+   ],
+   "rules": [
+    "DL001"
+   ],
+   "other_rules": [],
+   "detected": true,
+   "recommendations": [
+    {
+     "rec_id": "R-f2d72f15",
+     "verdict": null,
+     "p95_change_pct": null
+    }
+   ],
+   "truth": false,
+   "oracle": {
+    "measured": true,
+    "base_ms": 0.688,
+    "base_ms_runs": [
+     0.639,
+     0.738
+    ],
+    "plan": {
+     "stages": [
+      "COLLSCAN"
+     ],
+     "docs_examined": 57,
+     "keys_examined": 0,
+     "n_returned": 1
+    },
+    "candidates": 1,
+    "best": {
+     "ns": "sample_restaurants.restaurants",
+     "keys": [
+      [
+       "cuisine",
+       1
+      ]
+     ],
+     "ms": 0.5492979998962255
+    },
+    "best_ms": 0.549,
+    "speedup": 1.25,
+    "truth": false,
+    "deploylens_indexes": [
+     {
+      "ns": "sample_restaurants.restaurants",
+      "keys": [
+       [
+        "cuisine",
+        1
+       ]
+      ],
+      "ms": 0.5209129999457218,
+      "exists": false
+     }
+    ]
+   },
+   "good_fix": false
+  },
+  {
+   "tid": "X31",
+   "name": "all restaurants of a cuisine",
+   "ns": "sample_restaurants.restaurants",
+   "source": "https://www.mongodb.com/docs/languages/python/pymongo-driver/current/crud/query/find",
+   "write": false,
+   "executions": 79,
+   "shapes": [
+    "6abe0d7a3d978c04"
+   ],
+   "rules": [
+    "DL001"
+   ],
+   "other_rules": [],
+   "detected": true,
+   "recommendations": [
+    {
+     "rec_id": "R-f2d72f15",
+     "verdict": null,
+     "p95_change_pct": null
+    }
+   ],
+   "truth": true,
+   "oracle": {
+    "measured": true,
+    "base_ms": 9.491,
+    "base_ms_runs": [
+     9.547,
+     9.436
+    ],
+    "plan": {
+     "stages": [
+      "COLLSCAN"
+     ],
+     "docs_examined": 25359,
+     "keys_examined": 0,
+     "n_returned": 168
+    },
+    "candidates": 1,
+    "best": {
+     "ns": "sample_restaurants.restaurants",
+     "keys": [
+      [
+       "cuisine",
+       1
+      ]
+     ],
+     "ms": 2.1985779999340593
+    },
+    "best_ms": 2.199,
+    "speedup": 4.32,
+    "truth": true,
+    "deploylens_indexes": [
+     {
+      "ns": "sample_restaurants.restaurants",
+      "keys": [
+       [
+        "cuisine",
+        1
+       ]
+      ],
+      "ms": 2.498743000160175,
+      "exists": false
+     }
+    ]
+   },
+   "good_fix": true
+  }
+ ],
+ "index_usage": [
+  {
+   "ns": "sample_mflix.comments",
+   "index": "_id_",
+   "key": [
+    [
+     "_id",
+     1
+    ]
+   ],
+   "ops": 40
+  },
+  {
+   "ns": "sample_mflix.embedded_movies",
+   "index": "_id_",
+   "key": [
+    [
+     "_id",
+     1
+    ]
+   ],
+   "ops": 0
+  },
+  {
+   "ns": "sample_mflix.movies",
+   "index": "_id_",
+   "key": [
+    [
+     "_id",
+     1
+    ]
+   ],
+   "ops": 317
+  },
+  {
+   "ns": "sample_mflix.movies",
+   "index": "cast_text_fullplot_text_genres_text_title_text",
+   "key": [
+    [
+     "_fts",
+     "text"
+    ],
+    [
+     "_ftsx",
+     1
+    ]
+   ],
+   "ops": 158
+  },
+  {
+   "ns": "sample_mflix.sessions",
+   "index": "user_id_1",
+   "key": [
+    [
+     "user_id",
+     1.0
+    ]
+   ],
+   "ops": 159
+  },
+  {
+   "ns": "sample_mflix.sessions",
+   "index": "_id_",
+   "key": [
+    [
+     "_id",
+     1
+    ]
+   ],
+   "ops": 0
+  },
+  {
+   "ns": "sample_mflix.theaters",
+   "index": "geo index",
+   "key": [
+    [
+     "location.geo",
+     "2dsphere"
+    ]
+   ],
+   "ops": 0
+  },
+  {
+   "ns": "sample_mflix.theaters",
+   "index": "_id_",
+   "key": [
+    [
+     "_id",
+     1
+    ]
+   ],
+   "ops": 0
+  },
+  {
+   "ns": "sample_mflix.users",
+   "index": "email_1",
+   "key": [
+    [
+     "email",
+     1.0
+    ]
+   ],
+   "ops": 120
+  },
+  {
+   "ns": "sample_mflix.users",
+   "index": "_id_",
+   "key": [
+    [
+     "_id",
+     1
+    ]
+   ],
+   "ops": 0
+  },
+  {
+   "ns": "sample_airbnb.listingsAndReviews",
+   "index": "_id_",
+   "key": [
+    [
+     "_id",
+     1
+    ]
+   ],
+   "ops": 0
+  },
+  {
+   "ns": "sample_airbnb.listingsAndReviews",
+   "index": "address.location_2dsphere",
+   "key": [
+    [
+     "address.location",
+     "2dsphere"
+    ]
+   ],
+   "ops": 0
+  },
+  {
+   "ns": "sample_airbnb.listingsAndReviews",
+   "index": "property_type_1_room_type_1_beds_1",
+   "key": [
+    [
+     "property_type",
+     1
+    ],
+    [
+     "room_type",
+     1
+    ],
+    [
+     "beds",
+     1
+    ]
+   ],
+   "ops": 8
+  },
+  {
+   "ns": "sample_airbnb.listingsAndReviews",
+   "index": "name_1",
+   "key": [
+    [
+     "name",
+     1
+    ]
+   ],
+   "ops": 199
+  },
+  {
+   "ns": "sample_restaurants.neighborhoods",
+   "index": "_id_",
+   "key": [
+    [
+     "_id",
+     1
+    ]
+   ],
+   "ops": 0
+  },
+  {
+   "ns": "sample_restaurants.restaurants",
+   "index": "_id_",
+   "key": [
+    [
+     "_id",
+     1
+    ]
+   ],
+   "ops": 0
+  }
+ ],
+ "schema": [
+  {
+   "ns": "sample_mflix.comments",
+   "docs": 41126,
+   "avg_bytes": 284,
+   "p95_bytes": 328,
+   "max_bytes": 348,
+   "max_array": null
+  },
+  {
+   "ns": "sample_mflix.embedded_movies",
+   "docs": 3483,
+   "avg_bytes": 23810,
+   "p95_bytes": 25112,
+   "max_bytes": 27495,
+   "max_array": [
+    "writers",
+    25
+   ]
+  },
+  {
+   "ns": "sample_mflix.movies",
+   "docs": 21349,
+   "avg_bytes": 1598,
+   "p95_bytes": 2407,
+   "max_bytes": 8922,
+   "max_array": [
+    "writers",
+    31
+   ]
+  },
+  {
+   "ns": "sample_mflix.sessions",
+   "docs": 38,
+   "avg_bytes": 101,
+   "p95_bytes": 97,
+   "max_bytes": 540,
+   "max_array": null
+  },
+  {
+   "ns": "sample_mflix.theaters",
+   "docs": 1564,
+   "avg_bytes": 224,
+   "p95_bytes": 243,
+   "max_bytes": 266,
+   "max_array": null
+  },
+  {
+   "ns": "sample_mflix.users",
+   "docs": 185,
+   "avg_bytes": 160,
+   "p95_bytes": 168,
+   "max_bytes": 177,
+   "max_array": null
+  },
+  {
+   "ns": "sample_airbnb.listingsAndReviews",
+   "docs": 5555,
+   "avg_bytes": 16987,
+   "p95_bytes": 64699,
+   "max_bytes": 241578,
+   "max_array": [
+    "reviews",
+    533
+   ]
+  },
+  {
+   "ns": "sample_restaurants.neighborhoods",
+   "docs": 195,
+   "avg_bytes": 17384,
+   "p95_bytes": 69838,
+   "max_bytes": 479686,
+   "max_array": null
+  },
+  {
+   "ns": "sample_restaurants.restaurants",
+   "docs": 25359,
+   "avg_bytes": 419,
+   "p95_bytes": 541,
+   "max_bytes": 694,
+   "max_array": [
+    "grades",
+    9
+   ]
+  }
+ ],
+ "score": {
+  "tp": 16,
+  "fp": 6,
+  "fn": 0,
+  "tn": 6,
+  "precision": 0.7272727272727273,
+  "recall": 1.0,
+  "detected_with_good_fix": 13
+ },
+ "unmapped_findings": [],
+ "collection_findings": [],
+ "verdicts": {},
+ "analyzed_by": "1.0.0"
+}

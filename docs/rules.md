@@ -20,18 +20,25 @@ low below that.
 A shape whose dominant plan is `COLLSCAN`, examining at least `min_docs_examined`
 documents per execution, with at least `min_waste_ratio` examined per returned. Grouping
 pipelines (`$group`, `$count`, `$bucket`, `$facet`, ...) skip the waste check, because
-reading many documents to return few is their purpose.
+reading many documents to return few is their purpose. A shape with no filter and no sort
+(a count of everything, a `$group` with no leading `$match`) is not reported: no index makes
+it cheaper. A `$lookup` whose examined documents are mostly in the foreign collection is left
+to DL007.
 **Fix:** an index in ESR order (below). Verifiable.
 
 ## DL002 Index examines far more than it returns
 An `IXSCAN` plan whose keys or documents examined per returned exceed `min_waste_ratio`.
-Collection scans and grouping pipelines are left to DL001.
+Collection scans and grouping pipelines are left to DL001, and a `$lookup` whose examined
+entries belong to the foreign collection is left to DL007.
 **Fix:** an ESR index that also bounds the extra predicates. Verifiable.
 
 ## DL003 Blocking in-memory sort
 At least `min_sort_share` of executions have a `SORT` stage and examine at least
 `min_sort_docs`. "Examined" means the larger of keys and documents, because when the index
-supplies the filter but not the order, the sort reads index keys.
+supplies the filter but not the order, the sort reads index keys. Only sorts an index can
+provide are reported: a find's sort, or a `$sort` directly after the leading `$match`. A
+sort on a computed value (text score, `$group` output) or inside a `$lookup` is reported
+only when it spills to disk.
 **Fix:** an index whose keys provide the sort after the equality fields. Verifiable.
 
 ## DL004 Redundant prefix index
@@ -44,7 +51,9 @@ must stay under +10% with 95% confidence.
 
 ## DL005 Unused index
 `$indexStats.accesses.ops == 0` on a collection that did receive operations during the
-capture. Indexes already reported as redundant (DL004) are skipped.
+capture. Indexes already reported as redundant (DL004) are skipped, and so are the indexes
+DL004 never calls redundant (`_id`, unique, sparse, partial, TTL, collation, text, hashed,
+geo): they often serve a rare feature that a short capture does not see.
 **Fix:** hide, then drop. Verified as in DL004.
 
 ## DL006 Unanchored or case-insensitive regex
@@ -55,10 +64,13 @@ A regex predicate that cannot use tight index bounds, examining at least
 search.
 
 ## DL007 `$lookup` without an index on the foreign field
-A pipeline `$lookup` with `localField`/`foreignField` whose foreign collection has no index
-starting with `foreignField`.
-**Fix:** `{ foreignField: 1 }` on the foreign collection. Verifiable: the shadow copies both
-collections.
+A pipeline `$lookup` whose foreign collection has no index starting with the join field.
+The join field is `foreignField`, or, for a correlated sub-pipeline (`let` and
+`pipeline`), each field its leading `$match: {$expr: {$eq: ["$field", "$$var"]}}` compares
+with a `let` variable (MongoDB can use an index there since 5.0).
+**Fix:** `{ foreignField: 1 }` on the foreign collection; for a sub-pipeline, the joined
+fields followed by a `$sort` that directly follows the match, so the joined documents also
+come back in order. Verifiable: the shadow copies both collections.
 
 ## DL008 Unbounded array growth
 From the schema sample: an array field whose P95 length ≥ 500 or max ≥ 1,000 (high at

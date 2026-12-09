@@ -42,7 +42,7 @@ test-integration: ## Integration tests against the lab (make up first)
 	$(UV) run pytest -m integration
 
 # ---------------------------------------------------------------- lab
-.PHONY: up down demo eval baseline clean
+.PHONY: up down demo eval eval-external baseline clean
 up: ## Start the lab: target on :27017, shadow on :27030 (about 0.9 GB)
 	$(UV) run deploylens lab up
 
@@ -54,6 +54,10 @@ demo: ## Lab up, all 13 scenarios, scan, verify, HTML report in deploylens-out/
 
 eval: ## Evaluation on held-out seeds; writes eval/results/
 	$(UV) run deploylens eval --seeds $(SEEDS) --baseline
+
+eval-external: ## MongoDB sample datasets + queries from MongoDB's own code (downloads 400 MB once); writes eval/external/
+	bash scripts/load_sample_data.sh
+	$(UV) run deploylens eval-external
 
 baseline: ## Re-run only the LLM baseline on saved packs (no MongoDB needed)
 	$(UV) run deploylens eval --baseline-only eval/results/baseline_packs
