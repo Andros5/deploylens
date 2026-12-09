@@ -25,7 +25,7 @@ jobs:
       - name: Install Ollama and pull the model
         run: |
           curl -fsSL https://ollama.com/install.sh | sh
-          (ollama serve > ollama.log 2>&1 &)
+          (OLLAMA_CONTEXT_LENGTH=16384 ollama serve > ollama.log 2>&1 &)
           for i in $(seq 1 30); do curl -s localhost:11434/api/version && break; sleep 1; done
           ollama pull "${{ inputs.model }}"
           nproc; free -h
@@ -55,7 +55,7 @@ jobs:
           git config user.name "Andrés Rubio Ramos"
           git config user.email "126770515+Andros5@users.noreply.github.com"
           git checkout --orphan llm-results
-          git rm -rq --cached .
+          git rm -rqf --cached .
           git add -f llm-out
           git commit -qm "LLM results from run ${{ github.run_id }}"
           git push -f origin llm-results

@@ -19,7 +19,9 @@ not, recommend the right index, and are its fixes real when measured?
   verified is reported with the median P95 change.
 - **Baseline.** The same evaluation runs against `qwen3.5:2b` reading what a person would
   paste into a chatbot: the 300 slowest profiler entries (as many as fit in 12,000
-  characters), each collection's indexes, its size and newest document. The model must
+  characters), each collection's indexes, its size and newest document. The prompt is
+  about 6,000 tokens, so Ollama needs a context of at least 8k
+  (`OLLAMA_CONTEXT_LENGTH=16384`; the default 4k rejects it). The model must
   answer with problems from the same taxonomy. It runs only after all measurements
   (ADR 0005), from saved packs.
 - **Reproduce.** `make up && make eval` (MongoDB 9.0, full scale, about 2 minutes plus the
