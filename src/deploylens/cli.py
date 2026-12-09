@@ -528,7 +528,14 @@ def evaluate(
 
     if baseline_only is not None:
         run_baseline_only(
-            baseline_only, EvalOptions(llm_url=llm_url, llm_model=llm_model), out, console
+            baseline_only,
+            EvalOptions(
+                seeds=[int(x) for x in seeds.split(",") if x.strip()],
+                llm_url=llm_url,
+                llm_model=llm_model,
+            ),
+            out,
+            console,
         )
         return
 

@@ -230,12 +230,15 @@ def run_baseline_only(
 ) -> list[ScenarioScore]:
     """Replay saved packs through the model (for example on a laptop after a cloud run)."""
     console = console or Console()
-    packs = load_packs(packs_dir)
+    packs = [p for p in load_packs(packs_dir) if int(p["seed"]) in options.seeds]
     scores = run_baseline(packs, options, lambda m: console.print(f"[dim]· {m}[/]"), console)
     results_path = out / "results.json"
     if results_path.exists() and scores:
         results = json.loads(results_path.read_text(encoding="utf-8"))
-        results["baseline"] = _block(scores) | {"model": options.llm_model}
+        results["baseline"] = _block(scores) | {
+            "model": options.llm_model,
+            "seeds": sorted({int(p["seed"]) for p in packs}),
+        }
         results["timings_s"]["baseline_s"] = round(sum(p.get("seconds", 0.0) for p in packs), 1)
         results_path.write_text(json.dumps(results, indent=1, default=str), encoding="utf-8")
         (out / "results.md").write_text(_markdown(results), encoding="utf-8")
@@ -363,7 +366,8 @@ def _markdown(results: dict[str, Any]) -> str:
     if b:
         lines += [
             "",
-            f"## Baseline: {b['model']} reading raw profiler entries",
+            f"## Baseline: {b['model']} reading raw profiler entries"
+            + (f" (seeds {b['seeds']})" if b.get("seeds") else ""),
             "",
             "| | precision | recall | TP | FP | FN |",
             "|---|---:|---:|---:|---:|---:|",

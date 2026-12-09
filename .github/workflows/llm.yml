@@ -10,6 +10,9 @@ on:
       model:
         description: Ollama model
         default: qwen3.5:2b
+      seeds:
+        description: Held-out seeds whose packs the model reads
+        default: "101,202,303"
 
 permissions:
   contents: write  # pushes the results to the llm-results branch
@@ -37,7 +40,7 @@ jobs:
         run: |
           tar xzf eval/baseline_packs.tgz -C eval/results
           uv run deploylens eval --baseline-only eval/results/baseline_packs \
-            --llm-model "${{ inputs.model }}" --out eval/results
+            --llm-model "${{ inputs.model }}" --seeds "${{ inputs.seeds }}" --out eval/results
       - name: Report with LLM explanations
         run: |
           mkdir -p deploylens-out
