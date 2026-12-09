@@ -79,8 +79,8 @@ The 13 lab scenarios include 2 healthy controls, on MongoDB 9.0 (full output in
 | Verifiable fixes verified on the shadow | 18 / 18 |
 | Median P95 change of verified index fixes | **−95%** |
 
-An LLM reading the same raw profiler entries (qwen3.5:2b, seed 101) reached 25% precision
-and 27% recall, and flagged problems in both healthy controls.
+An LLM reading the same raw profiler entries (qwen3.5:2b, same three seeds) reached 25%
+precision and 27% recall, and flagged problems in both healthy controls on every seed.
 
 These scenarios were written by the author, so treat the 100% as "no regressions on known
 problems", not as accuracy in the wild. [docs/evaluation.md](docs/evaluation.md) covers the

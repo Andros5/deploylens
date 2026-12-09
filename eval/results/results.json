@@ -757,79 +757,117 @@
  "baseline": {
   "precision": 0.25,
   "recall": 0.2727272727272727,
-  "tp": 3,
-  "fp": 9,
-  "fn": 8,
+  "tp": 9,
+  "fp": 27,
+  "fn": 24,
   "per_rule": {
    "DL001": {
     "tp": 0,
     "fp": 0,
-    "fn": 1,
+    "fn": 3,
     "precision": null,
     "recall": 0.0
    },
    "DL003": {
     "tp": 0,
     "fp": 0,
-    "fn": 2,
+    "fn": 6,
     "precision": null,
     "recall": 0.0
    },
    "DL004": {
     "tp": 0,
     "fp": 0,
-    "fn": 1,
+    "fn": 3,
     "precision": null,
     "recall": 0.0
    },
    "DL005": {
     "tp": 0,
     "fp": 0,
-    "fn": 1,
+    "fn": 3,
     "precision": null,
     "recall": 0.0
    },
    "DL006": {
-    "tp": 2,
-    "fp": 4,
+    "tp": 6,
+    "fp": 18,
     "fn": 0,
-    "precision": 0.3333333333333333,
+    "precision": 0.25,
     "recall": 1.0
    },
    "DL007": {
-    "tp": 1,
-    "fp": 5,
+    "tp": 3,
+    "fp": 9,
     "fn": 0,
-    "precision": 0.16666666666666666,
+    "precision": 0.25,
     "recall": 1.0
    },
    "DL008": {
     "tp": 0,
     "fp": 0,
-    "fn": 1,
+    "fn": 3,
     "precision": null,
     "recall": 0.0
    },
    "DL009": {
     "tp": 0,
     "fp": 0,
-    "fn": 1,
+    "fn": 3,
     "precision": null,
     "recall": 0.0
    },
    "DL010": {
     "tp": 0,
     "fp": 0,
-    "fn": 1,
+    "fn": 3,
     "precision": null,
     "recall": 0.0
    }
   },
-  "false_positives_on_healthy": 2,
+  "false_positives_on_healthy": 6,
   "scenarios": [
    {
     "sid": "S01",
     "seed": 101,
+    "tp": [],
+    "fp": [
+     [
+      "DL007",
+      "orders"
+     ]
+    ],
+    "fn": [
+     [
+      "DL001",
+      "orders"
+     ]
+    ],
+    "keys_correct": 0,
+    "keys_expected": 0
+   },
+   {
+    "sid": "S01",
+    "seed": 202,
+    "tp": [],
+    "fp": [
+     [
+      "DL007",
+      "orders"
+     ]
+    ],
+    "fn": [
+     [
+      "DL001",
+      "orders"
+     ]
+    ],
+    "keys_correct": 0,
+    "keys_expected": 0
+   },
+   {
+    "sid": "S01",
+    "seed": 303,
     "tp": [],
     "fp": [
      [
@@ -866,12 +904,88 @@
     "keys_expected": 0
    },
    {
+    "sid": "S02",
+    "seed": 202,
+    "tp": [],
+    "fp": [
+     [
+      "DL006",
+      "orders"
+     ]
+    ],
+    "fn": [
+     [
+      "DL004",
+      "orders"
+     ]
+    ],
+    "keys_correct": 0,
+    "keys_expected": 0
+   },
+   {
+    "sid": "S02",
+    "seed": 303,
+    "tp": [],
+    "fp": [
+     [
+      "DL006",
+      "orders"
+     ]
+    ],
+    "fn": [
+     [
+      "DL004",
+      "orders"
+     ]
+    ],
+    "keys_correct": 0,
+    "keys_expected": 0
+   },
+   {
     "sid": "S03",
     "seed": 101,
     "tp": [],
     "fp": [
      [
       "DL007",
+      "orders"
+     ]
+    ],
+    "fn": [
+     [
+      "DL005",
+      "orders"
+     ]
+    ],
+    "keys_correct": 0,
+    "keys_expected": 0
+   },
+   {
+    "sid": "S03",
+    "seed": 202,
+    "tp": [],
+    "fp": [
+     [
+      "DL006",
+      "orders"
+     ]
+    ],
+    "fn": [
+     [
+      "DL005",
+      "orders"
+     ]
+    ],
+    "keys_correct": 0,
+    "keys_expected": 0
+   },
+   {
+    "sid": "S03",
+    "seed": 303,
+    "tp": [],
+    "fp": [
+     [
+      "DL006",
       "orders"
      ]
     ],
@@ -904,8 +1018,74 @@
     "keys_expected": 0
    },
    {
+    "sid": "S04",
+    "seed": 202,
+    "tp": [],
+    "fp": [
+     [
+      "DL006",
+      "posts"
+     ]
+    ],
+    "fn": [
+     [
+      "DL008",
+      "posts"
+     ]
+    ],
+    "keys_correct": 0,
+    "keys_expected": 0
+   },
+   {
+    "sid": "S04",
+    "seed": 303,
+    "tp": [],
+    "fp": [
+     [
+      "DL006",
+      "posts"
+     ]
+    ],
+    "fn": [
+     [
+      "DL008",
+      "posts"
+     ]
+    ],
+    "keys_correct": 0,
+    "keys_expected": 0
+   },
+   {
     "sid": "S05",
     "seed": 101,
+    "tp": [
+     [
+      "DL007",
+      "customers"
+     ]
+    ],
+    "fp": [],
+    "fn": [],
+    "keys_correct": 0,
+    "keys_expected": 0
+   },
+   {
+    "sid": "S05",
+    "seed": 202,
+    "tp": [
+     [
+      "DL007",
+      "customers"
+     ]
+    ],
+    "fp": [],
+    "fn": [],
+    "keys_correct": 0,
+    "keys_expected": 0
+   },
+   {
+    "sid": "S05",
+    "seed": 303,
     "tp": [
      [
       "DL007",
@@ -932,6 +1112,34 @@
     "keys_expected": 0
    },
    {
+    "sid": "S06",
+    "seed": 202,
+    "tp": [
+     [
+      "DL006",
+      "products"
+     ]
+    ],
+    "fp": [],
+    "fn": [],
+    "keys_correct": 0,
+    "keys_expected": 0
+   },
+   {
+    "sid": "S06",
+    "seed": 303,
+    "tp": [
+     [
+      "DL006",
+      "products"
+     ]
+    ],
+    "fp": [],
+    "fn": [],
+    "keys_correct": 0,
+    "keys_expected": 0
+   },
+   {
     "sid": "S07",
     "seed": 101,
     "tp": [
@@ -946,8 +1154,74 @@
     "keys_expected": 0
    },
    {
+    "sid": "S07",
+    "seed": 202,
+    "tp": [
+     [
+      "DL006",
+      "customers"
+     ]
+    ],
+    "fp": [],
+    "fn": [],
+    "keys_correct": 0,
+    "keys_expected": 0
+   },
+   {
+    "sid": "S07",
+    "seed": 303,
+    "tp": [
+     [
+      "DL006",
+      "customers"
+     ]
+    ],
+    "fp": [],
+    "fn": [],
+    "keys_correct": 0,
+    "keys_expected": 0
+   },
+   {
     "sid": "S08",
     "seed": 101,
+    "tp": [],
+    "fp": [
+     [
+      "DL007",
+      "reports"
+     ]
+    ],
+    "fn": [
+     [
+      "DL009",
+      "reports"
+     ]
+    ],
+    "keys_correct": 0,
+    "keys_expected": 0
+   },
+   {
+    "sid": "S08",
+    "seed": 202,
+    "tp": [],
+    "fp": [
+     [
+      "DL007",
+      "reports"
+     ]
+    ],
+    "fn": [
+     [
+      "DL009",
+      "reports"
+     ]
+    ],
+    "keys_correct": 0,
+    "keys_expected": 0
+   },
+   {
+    "sid": "S08",
+    "seed": 303,
     "tp": [],
     "fp": [
      [
@@ -984,8 +1258,84 @@
     "keys_expected": 0
    },
    {
+    "sid": "S09",
+    "seed": 202,
+    "tp": [],
+    "fp": [
+     [
+      "DL006",
+      "orders"
+     ]
+    ],
+    "fn": [
+     [
+      "DL003",
+      "orders"
+     ]
+    ],
+    "keys_correct": 0,
+    "keys_expected": 0
+   },
+   {
+    "sid": "S09",
+    "seed": 303,
+    "tp": [],
+    "fp": [
+     [
+      "DL006",
+      "orders"
+     ]
+    ],
+    "fn": [
+     [
+      "DL003",
+      "orders"
+     ]
+    ],
+    "keys_correct": 0,
+    "keys_expected": 0
+   },
+   {
     "sid": "S10",
     "seed": 101,
+    "tp": [],
+    "fp": [
+     [
+      "DL006",
+      "orders"
+     ]
+    ],
+    "fn": [
+     [
+      "DL003",
+      "orders"
+     ]
+    ],
+    "keys_correct": 0,
+    "keys_expected": 0
+   },
+   {
+    "sid": "S10",
+    "seed": 202,
+    "tp": [],
+    "fp": [
+     [
+      "DL006",
+      "orders"
+     ]
+    ],
+    "fn": [
+     [
+      "DL003",
+      "orders"
+     ]
+    ],
+    "keys_correct": 0,
+    "keys_expected": 0
+   },
+   {
+    "sid": "S10",
+    "seed": 303,
     "tp": [],
     "fp": [
      [
@@ -1017,6 +1367,34 @@
     "keys_expected": 0
    },
    {
+    "sid": "S11",
+    "seed": 202,
+    "tp": [],
+    "fp": [],
+    "fn": [
+     [
+      "DL010",
+      "events"
+     ]
+    ],
+    "keys_correct": 0,
+    "keys_expected": 0
+   },
+   {
+    "sid": "S11",
+    "seed": 303,
+    "tp": [],
+    "fp": [],
+    "fn": [
+     [
+      "DL010",
+      "events"
+     ]
+    ],
+    "keys_correct": 0,
+    "keys_expected": 0
+   },
+   {
     "sid": "S12",
     "seed": 101,
     "tp": [],
@@ -1031,12 +1409,68 @@
     "keys_expected": 0
    },
    {
+    "sid": "S12",
+    "seed": 202,
+    "tp": [],
+    "fp": [
+     [
+      "DL007",
+      "orders"
+     ]
+    ],
+    "fn": [],
+    "keys_correct": 0,
+    "keys_expected": 0
+   },
+   {
+    "sid": "S12",
+    "seed": 303,
+    "tp": [],
+    "fp": [
+     [
+      "DL006",
+      "orders"
+     ]
+    ],
+    "fn": [],
+    "keys_correct": 0,
+    "keys_expected": 0
+   },
+   {
     "sid": "S13",
     "seed": 101,
     "tp": [],
     "fp": [
      [
-      "DL007",
+      "DL006",
+      "products"
+     ]
+    ],
+    "fn": [],
+    "keys_correct": 0,
+    "keys_expected": 0
+   },
+   {
+    "sid": "S13",
+    "seed": 202,
+    "tp": [],
+    "fp": [
+     [
+      "DL006",
+      "products"
+     ]
+    ],
+    "fn": [],
+    "keys_correct": 0,
+    "keys_expected": 0
+   },
+   {
+    "sid": "S13",
+    "seed": 303,
+    "tp": [],
+    "fp": [
+     [
+      "DL006",
       "products"
      ]
     ],
@@ -1045,14 +1479,11 @@
     "keys_expected": 0
    }
   ],
-  "model": "qwen3.5:2b",
-  "seeds": [
-   101
-  ]
+  "model": "qwen3.5:2b"
  },
  "timings_s": {
   "scan_s": 3.1,
   "verify_s": 21.0,
-  "baseline_s": 935.0
+  "baseline_s": 8065.1
  }
 }

@@ -19,11 +19,11 @@ Recommended index keys matching ground truth: 12/12.
 False positives on healthy controls: 0.
 Verified fixes: 18/18 (100%); median P95 change of verified index fixes: -95.0%.
 
-## Baseline: qwen3.5:2b reading raw profiler entries (seeds [101])
+## Baseline: qwen3.5:2b reading raw profiler entries
 
 | | precision | recall | TP | FP | FN |
 |---|---:|---:|---:|---:|---:|
 | DeployLens | 100% | 100% | 33 | 0 | 0 |
-| LLM baseline | 25% | 27% | 3 | 9 | 8 |
+| LLM baseline | 25% | 27% | 9 | 27 | 24 |
 
-Time: scan 3.1 s, verify 21.0 s, baseline 935.0 s.
+Time: scan 3.1 s, verify 21.0 s, baseline 8065.1 s.

@@ -59,21 +59,23 @@ not, recommend the right index, and are its fixes real when measured?
 
 ### LLM baseline
 <!-- BASELINE -->
-`qwen3.5:2b` (Ollama, 16k context, thinking off) read the packs of seed 101 on a free
-GitHub runner (`llm` workflow). That is one held-out seed, 13 scenarios and 11 seeded
-problems. DeployLens found 11 of 11 on the same seed.
+`qwen3.5:2b` (Ollama, 16k context, thinking off) read the packs of the three held-out
+seeds (101, 202, 303) on a free GitHub runner (`llm` workflow): 39 scenario runs and 33
+seeded problems, the same ones DeployLens was scored on.
 
 | | precision | recall | TP | FP | FN | false positives on healthy controls |
 |---|---:|---:|---:|---:|---:|---:|
-| DeployLens | 100% | 100% | 11 | 0 | 0 | 0 |
-| LLM reads raw logs | 25% | 27% | 3 | 9 | 8 | 2 |
+| DeployLens | 100% | 100% | 33 | 0 | 0 | 0 |
+| LLM reads raw logs | 25% | 27% | 9 | 27 | 24 | 6 |
 
-The model found the three problems that are visible in a single query: the `$lookup`, and
-the two regexes. It missed everything that needs aggregation or a second source: index
+The result was the same on every seed. The model found the three problems per seed that are
+visible in a single query: the `$lookup`, and the two regexes (recall 100% on DL006 and DL007,
+0% on every other rule). It missed everything that needs aggregation or a second source: index
 usage counts (unused index), prefix comparison between indexes (redundant index),
 document sizes and array lengths, insert patterns, and in-memory sorts. It reported an
-unindexed `$lookup` or a slow regex in 9 scenarios that have neither, including both
-healthy controls. It took about 72 s per scenario on two CPUs, against a few hundred
+unindexed `$lookup` or a slow regex in 9 scenarios per seed that have neither, including
+both healthy controls on every seed. The three seeds took 8,065 s on two CPUs (about 3.5 min
+per scenario run), against a few hundred
 milliseconds for the DeployLens analysis.
 
 ### LLM explanations
@@ -92,6 +94,14 @@ DeployLens now also rejects explanations that suggest an index when none is reco
 or that use a collection or index name not in the facts. Hidden-index verdicts are given
 to the model as "same plan" instead of latencies. The lesson matches ADR 0004: numbers can
 be checked mechanically, but claims need their own checks, or a template.
+
+The second run showed one more failure: the model copied the prompt's own instruction
+("do not suggest one") into two explanations. The instruction was reworded and texts that
+repeat prompt phrases are now rejected. In the third run, 15 of 16 explanations were
+accepted and one was replaced by the template because it quoted a number (1204.4) that is
+not in the facts. Some accepted texts still contain weak causal claims (for example, calling
+a redundant index "slow"). A 2B model is a writing aid here, not a source of truth, which is
+why the report marks every explanation as "LLM, numbers checked" or "template".
 
 ## Threats to validity
 - **The author wrote the scenarios.** The rules were tuned on them, and held-out seeds vary
