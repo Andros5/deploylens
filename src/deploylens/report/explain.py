@@ -34,6 +34,8 @@ SYSTEM_PROMPT = (
     "You explain MongoDB performance findings to a developer. Write 2 to 4 plain sentences: "
     "what is slow, why, and what the recommended change does. Use only the facts given. "
     "Do not invent numbers: every number you write must appear in the facts. "
+    "If the facts contain no recommendation, say that no automatic fix is proposed and do not "
+    "suggest one. Copy names (collections, indexes, fields) exactly as written. "
     "No markdown, no lists, no headings."
 )
 
@@ -129,9 +131,17 @@ def facts_for(
             }
             for r in recs
         ]
+    else:
+        facts["recommendations"] = "none: no automatic fix is proposed for this finding"
     if verification is not None:
         v: dict[str, Any] = {"verdict": verification.verdict, "reason": verification.reason}
-        if verification.comparisons:
+        same_plan = bool(
+            verification.comparisons
+            and all(c.before.plan == c.after.plan for c in verification.comparisons)
+        )
+        if same_plan and any(r.kind == "hide_index" for r in recs):
+            v["effect"] = "every affected query keeps the same plan with the index hidden"
+        elif verification.comparisons:
             c = verification.comparisons[0]
             v["p95_before_ms"] = c.before.p95_ms
             v["p95_after_ms"] = c.after.p95_ms
@@ -182,7 +192,18 @@ def template_text(
     recs = [r for r in recommendations if r.rec_id in finding.recommendation_ids]
     for r in recs:
         parts.append(f"Recommendation: {r.title.rstrip('.')}.")
-    if verification is not None and verification.comparisons:
+    same_plan = bool(
+        verification is not None
+        and verification.comparisons
+        and all(c.before.plan == c.after.plan for c in verification.comparisons)
+        and any(r.kind == "hide_index" for r in recs)
+    )
+    if verification is not None and same_plan:
+        parts.append(
+            f"With the index hidden on the shadow copy every affected query kept the same plan, "
+            f"verdict: {verification.verdict}."
+        )
+    elif verification is not None and verification.comparisons:
         c = verification.comparisons[0]
         parts.append(
             f"On the shadow copy P95 went from {c.before.p95_ms:g} ms to {c.after.p95_ms:g} ms "
@@ -194,9 +215,30 @@ def template_text(
 
 
 def _clean(text: str) -> str:
+    """Strip think blocks and markdown emphasis, but keep underscores inside names such as
+    dl_s09.orders or status_1."""
     text = _THINK.sub("", text)
-    text = re.sub(r"[*_`#]+", "", text)
+    text = re.sub(r"[*`#]+", "", text)
+    text = re.sub(r"(?<!\w)_+|_+(?!\w)", "", text)
     return " ".join(text.split())
+
+
+_INDEX_ADVICE = re.compile(r"\b(create|add|build)\b[^.]*\bindex\b", re.IGNORECASE)
+
+
+def unsupported_claims(text: str, facts: dict[str, Any]) -> list[str]:
+    """Cheap checks for advice the facts do not support (numbers are checked separately)."""
+    problems: list[str] = []
+    recs = facts.get("recommendations")
+    if not isinstance(recs, list):
+        recs = []
+    if not any("keys" in r for r in recs) and _INDEX_ADVICE.search(text):
+        problems.append("suggests creating an index, but no index is recommended")
+    known = json.dumps(facts, default=str)
+    for name in re.findall(r"\b[a-z][a-z0-9]*_[A-Za-z0-9_.]+\b", text):
+        if name.rstrip(".") not in known:
+            problems.append(f"unknown name {name}")
+    return problems
 
 
 def explain_findings(
@@ -224,6 +266,11 @@ def explain_findings(
             continue
         text = _clean(raw)
         bad = unsupported_numbers(text, facts)
+        claims = unsupported_claims(text, facts)
+        if text and not bad and claims:
+            note = "LLM text rejected: " + "; ".join(claims[:3])
+            out.append(Explanation(finding.finding_id, fallback, "template", note))
+            continue
         if not text:
             out.append(Explanation(finding.finding_id, fallback, "template", "empty LLM answer"))
         elif bad:

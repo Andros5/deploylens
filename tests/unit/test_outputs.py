@@ -231,3 +231,35 @@ def test_openai_client_disables_thinking_and_falls_back() -> None:
     assert client.complete("s", "u") == "ok"
     assert seen[0]["reasoning_effort"] == "none" and "reasoning_effort" not in seen[1]
     assert client.complete("s", "u") == "ok" and "reasoning_effort" not in seen[2]
+
+
+def test_clean_keeps_names_and_claims_are_checked(
+    scan: ScanResult, ver: VerificationReport
+) -> None:
+    from deploylens.report.explain import _clean, unsupported_claims
+
+    assert _clean("Create **index** on dl_s09.orders, hide _status_1_") == (
+        "Create index on dl_s09.orders, hide status_1"
+    )
+    verdicts = {r.rec_id: r for r in ver.results}
+    lonely = next(f for f in scan.findings if not f.recommendation_ids)
+    facts = facts_for(lonely, scan.recommendations, None)
+    assert facts["recommendations"].startswith("none")
+    assert unsupported_claims("Create a new index on email.", facts)
+    assert not unsupported_claims("No automatic fix is proposed.", facts)
+    bad = FakeLLM("Add an index on the email field to fix it.")
+    out = explain_findings([lonely], scan.recommendations, verdicts, bad)
+    assert out[0].source == "template" and "no index is recommended" in out[0].note
+    dl001 = next(f for f in scan.findings if f.rule_id == "DL001" and f.recommendation_ids)
+    f2 = facts_for(dl001, scan.recommendations, None)
+    assert unsupported_claims("Hide dl_s99.nothing now.", f2) == ["unknown name dl_s99.nothing"]
+
+
+def test_hide_index_template_mentions_plan_not_latency(
+    scan: ScanResult, ver: VerificationReport
+) -> None:
+    verdicts = {r.rec_id: r for r in ver.results}
+    f = next(f for f in scan.findings if f.rule_id == "DL004")
+    v = verdicts[f.recommendation_ids[0]]
+    assert "same plan" in template_text(f, scan.recommendations, v)
+    assert "p95_before_ms" not in facts_for(f, scan.recommendations, v)["verification"]
