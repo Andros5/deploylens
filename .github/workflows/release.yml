@@ -23,15 +23,21 @@ jobs:
           name: dist
           path: dist/
 
-  pypi:
+  github-release:
     needs: [build]
     runs-on: ubuntu-latest
-    environment: pypi
     permissions:
-      id-token: write  # PyPI Trusted Publishing: no API token stored anywhere
+      contents: write  # creates the GitHub release and attaches the wheel and sdist
     steps:
+      - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         with:
           name: dist
           path: dist/
-      - uses: pypa/gh-action-pypi-publish@release/v1
+      - name: Create the release from docs/releases/<tag>.md
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "${GITHUB_REF_NAME}" dist/* \
+            --title "DeployLens ${GITHUB_REF_NAME#v}" \
+            --notes-file "docs/releases/${GITHUB_REF_NAME}.md"

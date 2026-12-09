@@ -19,4 +19,5 @@ First release.
 - Docker lab with 13 scenarios and ground truth, `lab demo`, and an evaluation harness with
   an LLM baseline.
 - CI: lint, unit tests (Python 3.11 and 3.13), integration tests against MongoDB 8.0 and
-  9.0, end-to-end demo, PyPI release through Trusted Publishing.
+  9.0, end-to-end demo, and a release workflow that builds the package and attaches it
+  to the GitHub release.

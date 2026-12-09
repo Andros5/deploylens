@@ -91,7 +91,9 @@ method, the LLM baseline and the threats to validity.
 Requirements: Docker, [uv](https://docs.astral.sh/uv/), and optionally
 [Ollama](https://ollama.com) with `ollama pull qwen3.5:2b` for explanations.
 
-Install the CLI with `pip install deploylens` (or `uvx deploylens`). The lab and the
+Install the CLI from GitHub with
+`uv tool install git+https://github.com/Andros5/deploylens@v1.0.0` (or `pip install` the
+same URL, or the wheel attached to the GitHub release). The lab and the
 evaluation are easiest from a clone:
 
 ```bash
