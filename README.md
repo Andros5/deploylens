@@ -8,6 +8,8 @@ before/after replay on a shadow copy.**
 ![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-3776AB)
 ![License Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue)
 
+![DeployLens demo: scan, verify on a shadow, report, evaluation](docs/media/demo.gif)
+
 Most MongoDB advisors stop at "consider adding an index". DeployLens goes one step further:
 it builds the index on a **shadow copy**, replays the queries it captured from your
 workload, and reports whether P95 latency actually improved, with a 95% confidence
@@ -160,6 +162,15 @@ make eval                        # held-out evaluation (+ LLM baseline if Ollama
 
 CI runs lint, unit tests on Python 3.11 and 3.13, integration tests against MongoDB 8.0
 and 9.0, and the end-to-end demo.
+
+## Out of scope for v1.0 (future work)
+
+- Sharded-cluster analysis beyond shard-key advice (per-shard skew, chunk balance).
+- Measuring the write cost of a new index during verification.
+- Atlas Admin API integration (Performance Advisor, `$queryStats` on M10+) as an extra
+  source.
+- A web UI beyond the static report.
+- Automatic schema rewrites for the advisory rules (DL006, DL008–DL010).
 
 ## License
 

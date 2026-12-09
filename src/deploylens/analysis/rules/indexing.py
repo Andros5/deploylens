@@ -84,6 +84,17 @@ def esr_recommendation(ctx: RuleContext, stats: ShapeStats) -> DraftRecommendati
     )
 
 
+def _examines_foreign_documents(ctx: RuleContext, stats: ShapeStats) -> bool:
+    """A $lookup's foreign reads are counted in the outer command's docsExamined. When a
+    pipeline examines more documents than its own collection holds, the scan is mostly
+    foreign, and calling it a collection scan of this collection would mislead."""
+    pipeline = stats.shape.pipeline or []
+    if not any("$lookup" in stage for stage in pipeline):
+        return False
+    info = ctx.collections.get(stats.shape.ns)
+    return info is not None and stats.avg_docs_examined > 1.5 * max(info.count, 1)
+
+
 def dl001_collection_scan(ctx: RuleContext) -> list[Draft]:
     t = ctx.thresholds
     drafts: list[Draft] = []
@@ -94,6 +105,8 @@ def dl001_collection_scan(ctx: RuleContext) -> list[Draft]:
             continue
         if stats.docs_per_returned < t.min_waste_ratio and not is_grouping(stats):
             continue
+        if _examines_foreign_documents(ctx, stats):
+            continue  # the work is in the $lookup's foreign collection: DL007's finding
         impact = ctx.impact_of(stats)
         rec = esr_recommendation(ctx, stats)
         drafts.append(
