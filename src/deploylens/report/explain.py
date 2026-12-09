@@ -59,24 +59,34 @@ class OpenAICompatibleClient:
         model: str = DEFAULT_MODEL,
         api_key: str | None = None,
         timeout: float = 60.0,
+        reasoning_effort: str | None = "none",
     ) -> None:
         self.base_url = base_url.rstrip("/")
         self.model = model
+        # Thinking models (qwen3.5) spend minutes "thinking" on a CPU before a 3-sentence
+        # answer. "none" turns it off on Ollama; servers that reject the field get a retry
+        # without it.
+        self.reasoning_effort = reasoning_effort
         headers = {"Authorization": f"Bearer {api_key}"} if api_key else {}
         self._http = httpx.Client(timeout=timeout, headers=headers)
 
     def complete(self, system: str, user: str) -> str:
-        response = self._http.post(
-            f"{self.base_url}/chat/completions",
-            json={
-                "model": self.model,
-                "temperature": 0,
-                "messages": [
-                    {"role": "system", "content": system},
-                    {"role": "user", "content": user},
-                ],
-            },
-        )
+        body: dict[str, Any] = {
+            "model": self.model,
+            "temperature": 0,
+            "messages": [
+                {"role": "system", "content": system},
+                {"role": "user", "content": user},
+            ],
+        }
+        if self.reasoning_effort is not None:
+            body["reasoning_effort"] = self.reasoning_effort
+        url = f"{self.base_url}/chat/completions"
+        response = self._http.post(url, json=body)
+        if response.status_code == 400 and "reasoning_effort" in body:
+            body.pop("reasoning_effort")
+            self.reasoning_effort = None
+            response = self._http.post(url, json=body)
         response.raise_for_status()
         content = response.json()["choices"][0]["message"]["content"]
         return str(content or "")

@@ -8,7 +8,7 @@ before/after replay on a shadow copy.**
 ![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-3776AB)
 ![License Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue)
 
-![DeployLens demo: scan, verify on a shadow, report, evaluation](docs/media/demo.gif)
+![DeployLens demo: scan, verify on a shadow, report, evaluation](https://raw.githubusercontent.com/Andros5/deploylens/main/docs/media/demo.gif)
 
 Most MongoDB advisors stop at "consider adding an index". DeployLens goes one step further:
 it builds the index on a **shadow copy**, replays the queries it captured from your
@@ -87,6 +87,9 @@ method, the LLM baseline and the threats to validity.
 
 Requirements: Docker, [uv](https://docs.astral.sh/uv/), and optionally
 [Ollama](https://ollama.com) with `ollama pull qwen3.5:2b` for explanations.
+
+Install the CLI with `pip install deploylens` (or `uvx deploylens`). The lab and the
+evaluation are easiest from a clone:
 
 ```bash
 git clone https://github.com/Andros5/deploylens && cd deploylens

@@ -210,3 +210,24 @@ def test_run_baseline_with_fake_model() -> None:
     scores = run_baseline(packs, EvalOptions(), lambda m: None, Console(), client=fake)
     assert scores[0].tp == [("DL001", "orders")] and fake.calls == 1
     assert "seconds" in packs[0]
+
+
+def test_openai_client_disables_thinking_and_falls_back() -> None:
+    import httpx
+
+    from deploylens.report.explain import OpenAICompatibleClient
+
+    seen: list[dict[str, object]] = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        body = json.loads(request.content)
+        seen.append(body)
+        if "reasoning_effort" in body and len(seen) == 1:
+            return httpx.Response(400, json={"error": "unknown field"})
+        return httpx.Response(200, json={"choices": [{"message": {"content": "ok"}}]})
+
+    client = OpenAICompatibleClient("http://llm.test/v1")
+    client._http = httpx.Client(transport=httpx.MockTransport(handler))
+    assert client.complete("s", "u") == "ok"
+    assert seen[0]["reasoning_effort"] == "none" and "reasoning_effort" not in seen[1]
+    assert client.complete("s", "u") == "ok" and "reasoning_effort" not in seen[2]
